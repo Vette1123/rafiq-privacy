@@ -78,6 +78,15 @@ for (const f of files) {
     const href = attr(m[0], 'href');
     if (href) hreflangs.push({ f, lang: m[1], href });
   }
+  // Every feature and reciter page has an English twin (features/en/x) and says so in all three hreflangs.
+  if (/^(features|reciters)\//.test(f)) {
+    const tags = [...h.matchAll(/<link rel="alternate"[^>]*hreflang="([^"]+)"/g)].map((m) => m[1]);
+    for (const l of ['ar', 'en', 'x-default']) if (!tags.includes(l)) bad(f, `no hreflang ${l}`);
+    const en = /^(features|reciters)\/en(\/|$)/.test(f);
+    const twin = en ? f.replace(/^(features|reciters)\/en\//, '$1/') : f.replace(/^(features|reciters)\//, '$1/en/');
+    if (!fs.existsSync(path.join(repo, twin))) bad(f, `no twin page ${twin}`);
+    if (!new RegExp(`<html[^>]*lang="${en ? 'en' : 'ar'}"`).test(h)) bad(f, `html lang should be ${en ? 'en' : 'ar'}`);
+  }
   for (const m of h.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt="/.test(m[0])) bad(f, `img without alt: ${m[0].slice(0, 80)}`);
     if (!/\bwidth="/.test(m[0]) || !/\bheight="/.test(m[0])) bad(f, `img without width/height: ${m[0].slice(0, 80)}`);

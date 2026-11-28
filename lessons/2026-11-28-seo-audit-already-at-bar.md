@@ -31,3 +31,6 @@ noindex, AI crawlers allowed, Lighthouse 100 on all four categories. The only ch
 - No aggregateRating: the App Store lookup returns 0 ratings. Add it only from real public numbers.
 - Rafiq has no associatedDomains or intent filters, so no assetlinks or apple-app-site-association for it.
 - Run `node scripts/build-pages.mjs` after any partial change, then `node --test scripts/`.
+- Superseded the same day: the feature and reciter pages now have English twins under `features/en` and
+  `reciters/en` (see the app repo's `lessons/2026-11-28-english-site-pages.md`). Arabic-only was never a rule, only
+  "do not copy masareef's FAQ".

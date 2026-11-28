@@ -50,7 +50,7 @@
     "moreH": "More inside",
     "moreP": "Rafiq also carries:",
     "more": ["Audio recitations and lectures", "Tasbih counter", "The 99 Names of Allah", "Du'as, searchable by any word", "Stories of the Companions", "Stories of the Prophets", "Umrah and Hajj, step by step", "Khatma planner", "Home screen widgets", "Share a verse as an image, or a video with its recitation"],
-    "hubs": [["See every Rafiq feature","https://www.mohamedgado.com/projects/rafiq/features"]],
+    "hubs": [["Listen to the Quran with 42 reciters","https://www.mohamedgado.com/projects/rafiq/reciters/en"],["See every Rafiq feature","https://www.mohamedgado.com/projects/rafiq/features/en"]],
     "privH": "No ads. No account. Nothing to sign up for.",
     "privP": "Rafiq works the moment you open it. Prayer times are calculated on your phone and the Quran text is built in.",
     "priv": ["No account or sign-in", "No ads", "Prayer times calculated on the device", "The Quran text works offline"],
