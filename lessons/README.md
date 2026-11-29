@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-11-29 | [IndexNow ping removed](2026-11-29-indexnow-ping-removed.md) | Only the deploy that makes a page live announces it. |
 | 2026-11-01 | [Install page indexable](2026-11-01-go-page-indexable.md) | The install page becomes indexable, in two languages. |
 | 2026-11-05 | [Install page story](2026-11-05-go-page-story.md) | The install page tells the app's story. |
 | 2026-11-06 | [One header, sticky, visits](2026-11-06-one-header-sticky-analytics.md) | One header, one remembered language, visits counted. |
