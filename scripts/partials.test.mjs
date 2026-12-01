@@ -316,3 +316,16 @@ test('a reciter or feature page loads its images from the host that served it', 
   assert.equal(localImages(html, 'go.html'), html);
   assert.equal(localImages(ar, 'reciters/mishary.html'), ar);
 });
+
+// The portfolio keeps gaming handles out of the Person entity (config/site.ts); every page of this
+// site names the same @id, so the handle must not come back in through its JSON-LD.
+test('no page ties Mohamed Gado to a gaming handle in JSON-LD', async () => {
+  const fs = await import('node:fs');
+  const { PERSON_SAME_AS } = await import('./social.mjs');
+  assert.ok(!PERSON_SAME_AS.some((u) => /tiktok/.test(u)), 'PERSON_SAME_AS');
+  for (const f of ['index.html', 'go.html', 'go-ar.html', 'delete-account.html', 'delete-data.html', 'terms.html']) {
+    const url = new URL('../' + f, import.meta.url);
+    if (!fs.existsSync(url)) continue;
+    for (const m of fs.readFileSync(url, 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.ok(!m[1].includes('tiktok.com/@vetteop'), f);
+  }
+});

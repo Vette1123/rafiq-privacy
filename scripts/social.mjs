@@ -12,7 +12,7 @@ export const SOCIAL = [
   { key: 'group', who: 'chat', url: 'https://www.facebook.com/groups/rafiqapp' },
   { key: 'messenger', who: 'chat', url: 'https://m.me/rafiq.global' },
   { key: 'telegram', who: 'app', url: 'https://t.me/rafiqcompanion' },
-  { key: 'tiktok', who: 'owner', url: 'https://www.tiktok.com/@vetteop' },
+  { key: 'tiktok', who: 'gaming', url: 'https://www.tiktok.com/@vetteop' },
   { key: 'x', who: 'owner', url: 'https://x.com/Sadge1996' },
   { key: 'linkedin', who: 'owner', url: 'https://www.linkedin.com/in/mgado' },
   // Mohamed Gado's portfolio: the site these pages live on. Not a profile, so no sameAs.
