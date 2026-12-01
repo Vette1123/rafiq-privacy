@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-01 | [Reciter pages play al-Fatiha](2026-12-01-reciter-player.md) | A check over an empty list passes: assert the count. Verify playback in real time, not by seeking. |
 | 2026-11-29 | [IndexNow ping removed](2026-11-29-indexnow-ping-removed.md) | Only the deploy that makes a page live announces it. |
 | 2026-11-01 | [Install page indexable](2026-11-01-go-page-indexable.md) | The install page becomes indexable, in two languages. |
 | 2026-11-05 | [Install page story](2026-11-05-go-page-story.md) | The install page tells the app's story. |
