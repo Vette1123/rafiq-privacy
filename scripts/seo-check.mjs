@@ -6,6 +6,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+// The portfolio copies these two to www under go-img/ (portfolio-v1 lib/app-pages.mjs, `common`).
+const SERVED_AS = { 'go-img/site-og.jpg': 'og.jpg', 'go-img/icon.png': 'icon.png' };
+const exists = (p) => fs.existsSync(path.join(repo, SERVED_AS[p] ?? p));
 const walk = (d) =>
   fs.readdirSync(path.join(repo, d), { withFileTypes: true }).flatMap((e) => {
     const rel = path.posix.join(d, e.name);
@@ -55,7 +58,7 @@ for (const f of files) {
   if (img && !/^https:\/\//.test(img)) bad(f, 'og:image not absolute');
   else if (img) {
     const local = img.replace(/^https:\/\/[^/]+(\/rafiq-privacy|\/projects\/rafiq)?\//, '');
-    if (!fs.existsSync(path.join(repo, local))) bad(f, `og:image file missing: ${local}`);
+    if (!exists(local)) bad(f, `og:image file missing: ${local}`);
   }
   if (!/rel="icon"/.test(h)) bad(f, 'no favicon link');
   if (!/rel="apple-touch-icon"/.test(h)) bad(f, 'no apple-touch-icon link');
@@ -95,7 +98,7 @@ for (const f of files) {
     const p = m[2].replace(/\/$/, '');
     if (p === '') continue; // the project page lives in the portfolio repo
     if (['go-img', 'audio', 'fonts'].some((d) => p.startsWith(d + '/'))) {
-      if (!fs.existsSync(path.join(repo, p))) bad(f, `broken asset link ${p}`);
+      if (!exists(p)) bad(f, `broken asset link ${p}`);
       continue;
     }
     const cands = p === 'privacy' ? ['index.html'] : [p + '.html', p + '/index.html'];
