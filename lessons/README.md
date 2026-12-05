@@ -24,3 +24,4 @@
 | 2026-11-23 | [The deploy check stops spending the Worker quota](2026-11-23-verify-spends-no-quota.md) | Static files are free; only changed audio goes through the metered Worker. Tally by user agent first. |
 | 2026-11-28 | [SEO audit: already at the bar](2026-11-28-seo-audit-already-at-bar.md) | Canonical host is mohamedgado.com; use seo-check.mjs not grep; no rating or FAQ schema without real data. |
 | 2026-12-01 | [The Person entity carries no gaming handle](2026-12-01-one-person-entity.md) | Pages that share an @id are one entity: their sameAs lists add up. |
+| 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | The reading-column cap lives in every grid that holds .prose; fix the partial and rebuild |

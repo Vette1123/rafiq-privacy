@@ -86,7 +86,7 @@ test('theme: every tap target reaches 44px, and the policy contents ride beside 
   assert.match(doc, /\.toc a\s*\{[^}]*padding-block:\s*10px/);
   const wide = doc.match(/@media \(min-width: 1100px\) \{([^]*?)\n\}/)?.[1] ?? '';
   assert.match(wide, /\.prose > \.toc\s*\{[^}]*position:\s*sticky/);
-  assert.match(wide, /grid-template-columns:\s*minmax\(0, 72ch\)/);
+  assert.match(wide, /grid-template-columns:\s*minmax\(0, 62ch\)/);
 });
 
 // ---- 6 Nov: one header, one remembered language, sticky header, visits counted (ported from masareef-privacy)

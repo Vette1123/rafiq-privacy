@@ -1,0 +1,43 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "*.html",
+          "features/**",
+          "partials/theme.css",
+          "reciters/**"
+        ],
+        "createdAt": "2026-12-05T07:59:23.661Z",
+        "reason": "Deliberate hero grid shared with the install page; see the .head::after/.hero::after comments in partials/theme.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "*.html",
+          "features/**",
+          "reciters/**"
+        ],
+        "createdAt": "2026-12-05T07:59:23.779Z",
+        "reason": "Static-only: .switch buttons carry 0 16px padding at 44px height, details rows pad their summary 18px, .table-scroll cells pad 12px 16px; the rendered scan at 1280 and 390 does not fire"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "go-ar.html",
+          "go.html",
+          "go.template.html",
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T07:59:23.876Z",
+        "reason": "Static-only misread (kicker inside h1, tile h2); the rendered scan at 1280 and 390 does not fire"
+      }
+    ]
+  }
+}
