@@ -1,7 +1,7 @@
 // Range for audio. Workers static assets answer every request with the whole file,
 // and a player needs a byte range: iOS's AVPlayer will not stream without one, and an
 // āyah two hours into a surah would mean downloading everything before it. So the
-// requests under /audio/ and /recitations/ (wrangler.jsonc, run_worker_first) come
+// requests under /audio/ and /recitations/ (cloudflare.config.ts, runWorkerFirst) come
 // here; everything else, the fonts included, never runs any code.
 //
 // Every audio file's size is in the manifest stage writes (MANIFEST). A file over PART

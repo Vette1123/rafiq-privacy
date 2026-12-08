@@ -38,7 +38,9 @@ export function sources(argv = process.argv.slice(2)) {
     ['recitations', rec, (f) => f.endsWith('.mp3')],
   ];
   // The app's minimum supported versions (rafiq lib/updates/minVersion.ts).
-  const config = { path: 'config.json', file: join(ROOT, 'cdn', 'config.json') };
+  // cdn/app-config.json is served at /config.json. Not named config.json on disk: cf detects a
+  // config.json as a Hugo site and runs hugo instead of building the Worker.
+  const config = { path: 'config.json', file: join(ROOT, 'cdn', 'app-config.json') };
   return [
     config,
     ...trees.flatMap(([top, dir, keep]) =>

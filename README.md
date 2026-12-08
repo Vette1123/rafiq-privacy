@@ -201,3 +201,7 @@ never keeps a stale layer.
 ## Install page
 
 `go.html` and `go-ar.html` are generated: edit `go.template.html` or `go.copy.json`, then run `node scripts/build-go.mjs`. The look shared by every page (theme, the one header, language and theme switches, footer) lives in `partials/`; after editing one run `node scripts/build-go.mjs` and `node scripts/build-pages.mjs` (both take `--check`), and `node --test scripts/partials.test.mjs`.
+
+## CDN Worker tooling
+
+`cdn/` deploys with `cf` 1.0: `cdn/cloudflare.config.ts` is the config, `.github/workflows/cdn.yml` runs `pnpm exec cf deploy` there after `cdn/stage.mjs` writes `.cdn-dist/`. `cdn/wrangler.config.ts` points cf's Wrangler bundler at that folder, so the `wrangler` dependency stays for bundling only; nothing calls wrangler directly. The app's `/config.json` is `cdn/app-config.json` on disk, because cf treats a `config.json` as a Hugo site.

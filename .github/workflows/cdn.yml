@@ -1,7 +1,7 @@
 # Publishes everything the app downloads to Cloudflare (rafiq-cdn.boogado.workers.dev),
 # its one host for them: audio/ and fonts/ from here, the recitations from
 # Vette1123/rafiq-recitations. Then proves every file is there byte for byte, and that
-# audio answers a byte range. cdn/wrangler.jsonc says what runs code and what does not.
+# audio answers a byte range. cdn/cloudflare.config.ts says what runs code and what does not.
 #
 # A push to rafiq-recitations does not trigger this; run it by hand (workflow_dispatch)
 # after adding a recitation, or wait for the weekly verify to flag the gap.
@@ -28,6 +28,9 @@ jobs:
         with:
           repository: Vette1123/rafiq-recitations
           path: _recitations
+      - uses: pnpm/action-setup@v5
+        with:
+          package_json_file: cdn/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -45,6 +48,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx -y wrangler@4 deploy
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec cf deploy
       - name: Verify every file, byte for byte
         run: node cdn/verify.mjs --tries 6 --recitations _recitations --since prev-hashes.json

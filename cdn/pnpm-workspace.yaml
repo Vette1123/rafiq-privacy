@@ -1,0 +1,10 @@
+# Standalone: cdn/ is the one folder here with a package.json (the repo root is a GitHub
+# Pages site). cf bundles the Worker through wrangler, so esbuild and workerd binaries.
+packages: []
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+# Owner, 2026-12-08: "bypass that max age, install it" for cf 1.0.0 (published the same day).
+# ponytail: restore by deleting this line once cf 1.0 is a day old (after 2026-12-09 19:10 UTC).
+minimumReleaseAge: 0

@@ -1,0 +1,15 @@
+{
+  "name": "rafiq-cdn",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.3",
+  "scripts": {
+    "deploy": "cf deploy",
+    "dev": "cf dev",
+    "test": "node --test worker.test.mjs verify.test.mjs"
+  },
+  "devDependencies": {
+    "cf": "^1.0.0",
+    "wrangler": "^4.171.0"
+  }
+}

@@ -25,3 +25,4 @@
 | 2026-11-28 | [SEO audit: already at the bar](2026-11-28-seo-audit-already-at-bar.md) | Canonical host is mohamedgado.com; use seo-check.mjs not grep; no rating or FAQ schema without real data. |
 | 2026-12-01 | [The Person entity carries no gaming handle](2026-12-01-one-person-entity.md) | Pages that share an @id are one entity: their sameAs lists add up. |
 | 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | The reading-column cap lives in every grid that holds .prose; fix the partial and rebuild |
+| 2026-12-09 | [cf CLI migration](2026-12-09-cf-cli-migration.md) | A config.json beside a Worker makes cf run hugo; read what cf deploy delegates to. |
