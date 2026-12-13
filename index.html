@@ -66,7 +66,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق رفيق",
         "url": "https://www.mohamedgado.com/projects/rafiq/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-13",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -180,7 +180,7 @@
           Only the optional Cloud sync for supporters stores your data on a server of ours. This page explains what it keeps on your device, what leaves it, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-11">11 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-13">13 December 2026</time></b> · Covers app version
           <b>1.96.1</b> and later · Package <code>com.mohamedgado.rafiq</code> · Support Rafiq and Cloud sync are in version 1.108.0 and later
         </p>
         </div>
@@ -286,7 +286,7 @@
           Every data source the app uses is a public API or a file host run by someone else, and your
           device talks to those directly. The only servers of ours are a Cloudflare worker that serves
           audio and font files (section 17) and, for supporters who opt in, the Cloud sync server
-          described here.
+          described here. The same server passes on a problem report or idea when you send one (below).
         </p>
 
         <h3>Support Rafiq (optional)</h3>
@@ -333,6 +333,28 @@
           Most of the app also works with no network at all: prayer times can be computed on the
           device, and adhkar, duas, tasbih, the Hijri calendar and the full Qur'an text are bundled
           inside the app.
+        </p>
+
+        <h3 id="en-reports">Problem reports and ideas (optional)</h3>
+        <p>
+          <strong>Settings, then Feedback</strong> lets you report a problem or suggest an idea. Nothing
+          is sent until you tap <strong>Send</strong>. A report carries the message you type, up to
+          three screenshots you pick, a reply email if you give one (when you are signed in, your
+          account email is filled in and you can remove it), a line with the app version, system,
+          phone model, language and the screen you came from, the technical details that screen lets
+          you open and read first, and the random analytics id from section 10. It never includes
+          your city, coordinates, bookmarks, notes or anything you recited.
+        </p>
+        <p>
+          Screenshots come through the system photo picker, so the app sees only the pictures you
+          choose and is never given access to your photo library. They are made smaller on your
+          phone before upload.
+        </p>
+        <p>
+          Our server, <code>rafiq-api.boogado.workers.dev</code>, passes the report to a private
+          <strong>Telegram</strong> channel that only the developer reads, and keeps nothing but a
+          counter that limits how often reports can be sent. The report stays in that channel so we
+          can follow it up. To have it deleted, email us (section 19).
         </p>
 
         <h2 id="en-3">3. What stays on your device</h2>
@@ -754,7 +776,8 @@
             camera, contacts, SMS, call logs, your storage or photos, your installed-app list,
             physical-activity recognition, or background location. Precise location, the microphone
             and activity recognition arrived through libraries and are stripped from the manifest at
-            build time.
+            build time. Screenshots you attach to a report come through the system photo picker,
+            which needs no permission (section 2).
           </p>
         </div>
 
@@ -828,6 +851,10 @@
             <strong>Analytics events</strong> are held by PostHog and Expo under their own retention
             windows, keyed to the random per-install identifier from section 10, and deleted on
             request.
+          </li>
+          <li>
+            <strong>Problem reports and ideas</strong> stay in the private Telegram channel until we
+            delete them, which we do on request (section 19).
           </li>
           <li>
             <strong>Images you shared</strong> live wherever you sent them, so delete them from that
@@ -975,6 +1002,19 @@
                 <td>Your account email and name, your app data and your subscription status</td>
               </tr>
               <tr>
+                <td>
+                  <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
+                  (<code>rafiq-api.boogado.workers.dev</code>, our own server)
+                </td>
+                <td>Problem reports and ideas, only when you tap Send (section 2)</td>
+                <td>The report you send: message, screenshots you picked, optional reply email, device line, technical details, random analytics id</td>
+              </tr>
+              <tr>
+                <td><a href="https://telegram.org/privacy" rel="noopener">Telegram</a></td>
+                <td>Delivers each report to a private channel only the developer reads. Our server sends it, not your device</td>
+                <td>The same report</td>
+              </tr>
+              <tr>
                 <td><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
                 <td>Subscription status for Support Rafiq</td>
                 <td>Your purchase from the store and a random subscriber id; your account id if you sign in</td>
@@ -1062,7 +1102,7 @@
           يبقى على جهازك، وما يغادره، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-11">١١ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-13">١٣ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.96.1</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.rafiq</code> · دعم رفيق والمزامنة السحابية متاحان من الإصدار 1.108.0
         </p>
         </div>
@@ -1165,7 +1205,7 @@
         <p>
           كل مصادر بيانات التطبيق واجهات عامة أو مضيفو ملفات يديرها غيرنا، وجهازك يتصل بها مباشرة.
           والخادمان الوحيدان لنا هما عامل Cloudflare الذي يقدّم ملفات الصوت والخطوط (القسم ١٧)،
-          وخادم المزامنة السحابية الموضّح هنا للداعمين الذين يختارونها.
+          وخادم المزامنة السحابية الموضّح هنا للداعمين الذين يختارونها. والخادم نفسه ينقل بلاغ المشكلة أو الاقتراح حين ترسله (أدناه).
         </p>
 
         <h3>ادعم رفيق (اختياري)</h3>
@@ -1210,6 +1250,25 @@
         <p>
           ومعظم التطبيق يعمل كذلك بلا إنترنت: مواقيت الصلاة يمكن حسابها على الجهاز، والأذكار والأدعية
           والتسبيح والتقويم الهجري ونص القرآن الكريم كامل مضمَّنة داخل التطبيق.
+        </p>
+
+        <h3 id="ar-reports">بلاغات المشكلات والاقتراحات (اختيارية)</h3>
+        <p>
+          من <strong>الإعدادات ثم ملاحظاتك</strong> يمكنك الإبلاغ عن مشكلة أو اقتراح فكرة. ولا يُرسل
+          شيء حتى تضغط <strong>إرسال</strong>. ويحمل البلاغ الرسالة التي تكتبها، وحتى ثلاث لقطات شاشة
+          تختارها، وبريدًا للرد إن أضفته (وإن كنت مسجّل الدخول يُملأ بريد حسابك ويمكنك حذفه)، وسطرًا فيه
+          إصدار التطبيق والنظام وطراز الهاتف واللغة والشاشة التي جئت منها، والتفاصيل التقنية التي تتيح
+          لك الشاشة فتحها وقراءتها أولًا، والمعرّف العشوائي للتحليلات المذكور في القسم ١٠. ولا يحمل أبدًا
+          مدينتك ولا إحداثياتك ولا علاماتك المرجعية ولا ملاحظاتك ولا شيئًا مما تلوته.
+        </p>
+        <p>
+          تأتي لقطات الشاشة عبر منتقي الصور في النظام، فلا يرى التطبيق إلا الصور التي تختارها، ولا
+          يُمنح الوصول إلى مكتبة صورك. وتُصغَّر على هاتفك قبل رفعها.
+        </p>
+        <p>
+          ينقل خادمنا <code>rafiq-api.boogado.workers.dev</code> البلاغ إلى قناة خاصة على
+          <strong>تيليجرام</strong> لا يقرؤها إلا المطوّر، ولا يحتفظ إلا بعدّاد يحدّ من عدد مرات الإرسال.
+          ويبقى البلاغ في تلك القناة لنتابعه، ولحذفه راسلنا بالبريد (القسم ١٩).
         </p>
 
         <h2 id="ar-3">٣. ما يبقى على جهازك</h2>
@@ -1598,7 +1657,8 @@
             هذه هي القائمة الكاملة. لا يطلب رفيق الموقع الدقيق ولا الميكروفون ولا الكاميرا ولا جهات
             الاتصال ولا الرسائل ولا سجل المكالمات ولا تخزينك أو صورك ولا قائمة تطبيقاتك ولا تتبّع النشاط
             البدني ولا الموقع في الخلفية. والموقع الدقيق والميكروفون وتتبّع النشاط دخلت مع المكتبات،
-            وتُزال من ملف البيان وقت البناء.
+            وتُزال من ملف البيان وقت البناء. ولقطات الشاشة التي ترفقها ببلاغ تأتي عبر منتقي الصور في
+            النظام، ولا يحتاج إلى إذن (القسم ٢).
           </p>
         </div>
 
@@ -1666,6 +1726,10 @@
           <li>
             <strong>أحداث القياس</strong> تحتفظ بها PostHog وExpo وفق سياساتهما، مرتبطة بالمعرّف
             العشوائي المذكور في القسم ١٠، وتُحذف بناءً على طلبك.
+          </li>
+          <li>
+            <strong>بلاغات المشكلات والاقتراحات</strong> تبقى في قناة تيليجرام الخاصة حتى نحذفها، ونحذفها
+            بناءً على طلبك (القسم ١٩).
           </li>
           <li>
             <strong>الصور التي شاركتَها</strong> توجد حيث أرسلتَها، فاحذفها من مكانها.
@@ -1805,6 +1869,19 @@
                 </td>
                 <td>المزامنة السحابية، فقط إن فعّلتَها: تحفظ حسابك ونسخة بيانات تطبيقك (القسم ٢)</td>
                 <td>بريد حسابك واسمك وبيانات تطبيقك وحال اشتراكك</td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
+                  (<code>rafiq-api.boogado.workers.dev</code>، خادمنا)
+                </td>
+                <td>بلاغات المشكلات والاقتراحات، فقط حين تضغط إرسال (القسم ٢)</td>
+                <td>البلاغ الذي ترسله: الرسالة، ولقطات الشاشة التي اخترتها، وبريد الرد إن أضفته، وسطر الجهاز، والتفاصيل التقنية، والمعرّف العشوائي للتحليلات</td>
+              </tr>
+              <tr>
+                <td><a href="https://telegram.org/privacy" rel="noopener">تيليجرام</a></td>
+                <td>يوصل كل بلاغ إلى قناة خاصة لا يقرؤها إلا المطوّر. خادمنا يرسله، لا جهازك</td>
+                <td>البلاغ نفسه</td>
               </tr>
               <tr>
                 <td><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
