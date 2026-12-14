@@ -86,15 +86,19 @@ function bodyStream(length) {
     : new TransformStream();
 }
 
-/** The split files' sizes, read once per isolate (a few KB; stage.mjs writes it). */
+/**
+ * The split files' sizes (a few KB; stage.mjs writes it). Only the parsed object is
+ * kept for the isolate, never the read in flight: Workers will not settle a promise in
+ * any request but the one that made it, so a player that cancelled the request holding
+ * the read left every later request awaiting it to throw, a 500 (2026-12-14). Requests
+ * that race the first read each make their own; it is a static asset, so that is free.
+ */
 let sizes;
-function sizesOf(env, origin) {
-  sizes ??= env.ASSETS.fetch(new Request(new URL(MANIFEST, origin))).then((r) => {
-    if (r.status !== 200) throw new Error(`${MANIFEST}: HTTP ${r.status}`);
-    return r.json();
-  });
-  sizes.catch(() => (sizes = undefined)); // a failed read is retried, not kept
-  return sizes;
+async function sizesOf(env, origin) {
+  if (sizes) return sizes;
+  const r = await env.ASSETS.fetch(new Request(new URL(MANIFEST, origin)));
+  if (r.status !== 200) throw new Error(`${MANIFEST}: HTTP ${r.status}`);
+  return (sizes = await r.json());
 }
 
 export default {

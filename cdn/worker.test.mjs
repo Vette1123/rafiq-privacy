@@ -177,3 +177,31 @@ test('a recitation never changes, so it caches for a year; a dhikr clip can be r
   assert.equal(cacheControl('/recitations/saud-aljumah/1446/020.mp3'), 'public, max-age=31536000, immutable');
   assert.equal(cacheControl('/audio/adhkar/morning-01.mp3'), 'public, max-age=86400');
 });
+
+// 2026-12-14: an AVPlayer range request got a 500 in 3 ms. The manifest read was cached
+// as a promise; the request that started it ended first, and Workers never settles a
+// promise in a request other than the one that created it, so every later request that
+// awaited it threw. Only a finished manifest may be shared between requests.
+test('a request does not wait on a manifest read another request started', async () => {
+  const { default: fresh } = await import(`./worker.mjs?orphan=${Date.now()}`);
+  let first = true;
+  const orphanEnv = {
+    ASSETS: {
+      fetch(req) {
+        if (new URL(req.url).pathname === MANIFEST && first) {
+          first = false;
+          return new Promise(() => {}); // the request that owned it is gone
+        }
+        return env.ASSETS.fetch(req);
+      },
+    },
+  };
+  fresh.fetch(new Request('https://cdn.test/audio/hisn/20.mp3'), orphanEnv);
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('second request hung on the first one\'s manifest read')), 500).unref());
+  const res = await Promise.race([
+    fresh.fetch(new Request('https://cdn.test/audio/hisn/20.mp3', { headers: { range: 'bytes=0-1' } }), orphanEnv),
+    timeout,
+  ]);
+  assert.equal(res.status, 206);
+  assert.deepEqual(new Uint8Array(await res.arrayBuffer()), SMALL.subarray(0, 2));
+});

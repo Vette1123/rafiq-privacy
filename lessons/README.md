@@ -26,3 +26,4 @@
 | 2026-12-01 | [The Person entity carries no gaming handle](2026-12-01-one-person-entity.md) | Pages that share an @id are one entity: their sameAs lists add up. |
 | 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | The reading-column cap lives in every grid that holds .prose; fix the partial and rebuild |
 | 2026-12-09 | [cf CLI migration](2026-12-09-cf-cli-migration.md) | A config.json beside a Worker makes cf run hugo; read what cf deploy delegates to. |
+| 2026-12-14 | [The CDN Worker shares the manifest, never the read](2026-12-14-cdn-orphaned-manifest-promise.md) | Never keep a pending promise in module scope in a Worker; cache the resolved value. |
