@@ -66,7 +66,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق رفيق",
         "url": "https://www.mohamedgado.com/projects/rafiq/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-13",
+        "dateModified": "2026-12-17",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -118,6 +118,16 @@
       return null; // private browsing can block storage
     }
   }
+  // The language this tab last showed. sessionStorage: it ends with the tab, so a fresh visit
+  // later follows the phone again.
+  function shownLang() {
+    try {
+      var v = sessionStorage.getItem("rafiq-privacy-shown");
+      return v === "ar" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
@@ -130,6 +140,11 @@
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || "")) return served;
     // Someone who opened the Arabic install URL asked for Arabic, whatever their phone's locale.
     if (alt && served === "ar") return "ar";
+    // The language this tab was last SHOWN carries to the next page, so a link never changes it:
+    // only the toggle (stored above) does. Without this, an English page on an Arabic-locale phone
+    // flipped to Arabic the moment a nav link opened a two-language page.
+    var shown = shownLang();
+    if (shown) return shown;
     return (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
   }
   var lang = pick();
@@ -138,6 +153,11 @@
     root.style.visibility = "hidden";
     location.replace(alt + location.search + location.hash);
     return;
+  }
+  try {
+    sessionStorage.setItem("rafiq-privacy-shown", lang);
+  } catch (e) {
+    // Blocked storage: the next page falls back to the phone language.
   }
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
@@ -180,7 +200,7 @@
           Only the optional Cloud sync for supporters stores your data on a server of ours. This page explains what it keeps on your device, what leaves it, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-13">13 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-17">17 December 2026</time></b> · Covers app version
           <b>1.96.1</b> and later · Package <code>com.mohamedgado.rafiq</code> · Support Rafiq and Cloud sync are in version 1.108.0 and later
         </p>
         </div>
@@ -557,7 +577,7 @@
         <p>
           A name or dedication you type into a greeting stays on your device and is only baked into
           the image you chose to share. The QR code printed on a card holds one fixed link,
-          <code>vette1123.github.io/rafiq-privacy/go</code>, which sends an iPhone to the App Store
+          <code>rafiq.mohamedgado.com</code>, which sends an iPhone to the App Store
           and any other phone to Google Play. It carries no identifier and cannot be traced back to
           you.
         </p>
@@ -1102,7 +1122,7 @@
           يبقى على جهازك، وما يغادره، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-13">١٣ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-17">١٧ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.96.1</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.rafiq</code> · دعم رفيق والمزامنة السحابية متاحان من الإصدار 1.108.0
         </p>
         </div>
@@ -1452,7 +1472,7 @@
         <p>
           والاسم أو الإهداء الذي تكتبه في التهنئة يبقى على جهازك، ولا يظهر إلا داخل الصورة التي اخترت
           مشاركتها. ورمز QR المطبوع على البطاقة يحمل رابطًا ثابتًا واحدًا،
-          <code>vette1123.github.io/rafiq-privacy/go</code>، يوجّه الآيفون إلى App Store وأي هاتف آخر
+          <code>rafiq.mohamedgado.com</code>، يوجّه الآيفون إلى App Store وأي هاتف آخر
           إلى جوجل بلاي. لا يحمل أي معرّف ولا يمكن تتبّعه إليك.
         </p>
 
@@ -2004,7 +2024,7 @@
           <li><a href="https://www.mohamedgado.com/"><img src="https://www.mohamedgado.com/projects/rafiq/go-img/app-mohamedgado.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Mohamed Gado</b><small>Portfolio: apps, case studies and writing</small></span></a></li>
         </ul>
       </nav>
-      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free · No ads · No account</p>
+      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free · No ads · No account needed</p>
     </footer><!--/partial:footer.en.html--></div>
     <div id="foot-ar"><!--partial:footer.ar.html--><footer class="sitefoot wrap" lang="ar" dir="rtl" data-place="footer">
       <div class="sf-brand">
@@ -2052,7 +2072,7 @@
           <li><a href="https://www.mohamedgado.com/" hreflang="en"><img src="https://www.mohamedgado.com/projects/rafiq/go-img/app-mohamedgado.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b lang="en">Mohamed Gado</b><small>معرض الأعمال: التطبيقات ودراسات الحالة والمقالات</small></span></a></li>
         </ul>
       </nav>
-      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/" lang="en">Mohamed Gado</a> · مجاني · بلا إعلانات · بلا حساب</p>
+      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/" lang="en">Mohamed Gado</a> · مجاني · بلا إعلانات · بلا حاجة لحساب</p>
     </footer><!--/partial:footer.ar.html--></div>
 
     <!--partial:lang.js--><script>

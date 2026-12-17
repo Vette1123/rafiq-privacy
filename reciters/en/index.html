@@ -56,6 +56,16 @@
       return null; // private browsing can block storage
     }
   }
+  // The language this tab last showed. sessionStorage: it ends with the tab, so a fresh visit
+  // later follows the phone again.
+  function shownLang() {
+    try {
+      var v = sessionStorage.getItem("rafiq-privacy-shown");
+      return v === "ar" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
@@ -68,6 +78,11 @@
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || "")) return served;
     // Someone who opened the Arabic install URL asked for Arabic, whatever their phone's locale.
     if (alt && served === "ar") return "ar";
+    // The language this tab was last SHOWN carries to the next page, so a link never changes it:
+    // only the toggle (stored above) does. Without this, an English page on an Arabic-locale phone
+    // flipped to Arabic the moment a nav link opened a two-language page.
+    var shown = shownLang();
+    if (shown) return shown;
     return (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
   }
   var lang = pick();
@@ -76,6 +91,11 @@
     root.style.visibility = "hidden";
     location.replace(alt + location.search + location.hash);
     return;
+  }
+  try {
+    sessionStorage.setItem("rafiq-privacy-shown", lang);
+  } catch (e) {
+    // Blocked storage: the next page falls back to the phone language.
   }
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";
@@ -270,7 +290,7 @@
           <li><a href="https://www.mohamedgado.com/"><img src="https://www.mohamedgado.com/projects/rafiq/go-img/app-mohamedgado.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Mohamed Gado</b><small>Portfolio: apps, case studies and writing</small></span></a></li>
         </ul>
       </nav>
-      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free · No ads · No account</p>
+      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free · No ads · No account needed</p>
     </footer><!--/partial:footer.en.html-->
     <!--partial:lang.js--><script>
 // The language pill, the same two buttons on every page. A two-language page flips in place;

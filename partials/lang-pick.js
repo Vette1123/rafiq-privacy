@@ -17,6 +17,16 @@
       return null; // private browsing can block storage
     }
   }
+  // The language this tab last showed. sessionStorage: it ends with the tab, so a fresh visit
+  // later follows the phone again.
+  function shownLang() {
+    try {
+      var v = sessionStorage.getItem("rafiq-privacy-shown");
+      return v === "ar" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
@@ -29,6 +39,11 @@
     if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || "")) return served;
     // Someone who opened the Arabic install URL asked for Arabic, whatever their phone's locale.
     if (alt && served === "ar") return "ar";
+    // The language this tab was last SHOWN carries to the next page, so a link never changes it:
+    // only the toggle (stored above) does. Without this, an English page on an Arabic-locale phone
+    // flipped to Arabic the moment a nav link opened a two-language page.
+    var shown = shownLang();
+    if (shown) return shown;
     return (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
   }
   var lang = pick();
@@ -37,6 +52,11 @@
     root.style.visibility = "hidden";
     location.replace(alt + location.search + location.hash);
     return;
+  }
+  try {
+    sessionStorage.setItem("rafiq-privacy-shown", lang);
+  } catch (e) {
+    // Blocked storage: the next page falls back to the phone language.
   }
   root.lang = lang;
   root.dir = lang === "ar" ? "rtl" : "ltr";

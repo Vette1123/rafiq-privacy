@@ -17,9 +17,9 @@ const PAGES = {
   '404.html': [...SITE, 'footer.en.html'],
 };
 
-// The generated Arabic pages (made in the app repo) carry the same footer markers: refresh them too.
-for (const dir of ['features', 'reciters']) {
-  for (const f of fs.readdirSync(path.join(repo, dir)).filter((n) => n.endsWith('.html'))) PAGES[`${dir}/${f}`] = [...SITE, 'footer.ar.html'];
+// The generated Arabic pages (made in the app repo; the English ones under */en) carry the same footer markers: refresh them too.
+for (const [dir, footer] of [["features", "footer.ar.html"], ["reciters", "footer.ar.html"], ["features/en", "footer.en.html"], ["reciters/en", "footer.en.html"]]) {
+  for (const f of fs.readdirSync(path.join(repo, dir)).filter((n) => n.endsWith('.html'))) PAGES[`${dir}/${f}`] = [...SITE, footer];
 }
 
 const build = (html, require) =>
