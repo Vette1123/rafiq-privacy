@@ -66,7 +66,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق رفيق",
         "url": "https://www.mohamedgado.com/projects/rafiq/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-19",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -200,7 +200,7 @@
           Only the optional Cloud sync for supporters stores your data on a server of ours. This page explains what it keeps on your device, what leaves it, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-17">17 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-19">19 December 2026</time></b> · Covers app version
           <b>1.96.1</b> and later · Package <code>com.mohamedgado.rafiq</code> · Support Rafiq and Cloud sync are in version 1.108.0 and later
         </p>
         </div>
@@ -372,9 +372,19 @@
         </p>
         <p>
           Our server, <code>rafiq-api.boogado.workers.dev</code>, passes the report to a private
-          <strong>Telegram</strong> channel that only the developer reads, and keeps nothing but a
-          counter that limits how often reports can be sent. The report stays in that channel so we
-          can follow it up. To have it deleted, email us (section 19).
+          <strong>Telegram</strong> chat that only the developer reads. Each report is also a
+          conversation: we can answer it, and you read the answer and write back inside the app.
+          For that, our server keeps the text of the messages, the report's number, type and
+          language, and a one-way hash of a random key that stays on your phone, so only your
+          phone can open the conversation. It does not keep your reply email or the technical
+          details. Pictures sent by either side are stored in Telegram, not on our server.
+        </p>
+        <p>
+          A conversation is deleted from our server 180 days after its last message, or 30 days
+          after it is closed. The report stays in the Telegram chat so we can follow it up. To have
+          either deleted sooner, email us with the report's number (section 19). The app looks for
+          an answer by itself while a conversation is open. No push service is used and no push
+          token is collected.
         </p>
 
         <h2 id="en-3">3. What stays on your device</h2>
@@ -873,8 +883,9 @@
             request.
           </li>
           <li>
-            <strong>Problem reports and ideas</strong> stay in the private Telegram channel until we
-            delete them, which we do on request (section 19).
+            <strong>Problem reports and ideas</strong>: the conversation is deleted from our server
+            180 days after its last message, or 30 days after it is closed. The copy in the private
+            Telegram chat stays until we delete it, which we do on request (section 19).
           </li>
           <li>
             <strong>Images you shared</strong> live wherever you sent them, so delete them from that
@@ -1026,13 +1037,13 @@
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-api.boogado.workers.dev</code>, our own server)
                 </td>
-                <td>Problem reports and ideas, only when you tap Send (section 2)</td>
+                <td>Problem reports and ideas and the replies to them, only when you tap Send, and the check for an answer while a conversation is open (section 2)</td>
                 <td>The report you send: message, screenshots you picked, optional reply email, device line, technical details, random analytics id</td>
               </tr>
               <tr>
                 <td><a href="https://telegram.org/privacy" rel="noopener">Telegram</a></td>
-                <td>Delivers each report to a private channel only the developer reads. Our server sends it, not your device</td>
-                <td>The same report</td>
+                <td>Delivers each report and reply to a private chat only the developer reads, and stores the pictures. Our server sends them, not your device</td>
+                <td>The same report, and what you write in its conversation</td>
               </tr>
               <tr>
                 <td><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
@@ -1122,7 +1133,7 @@
           يبقى على جهازك، وما يغادره، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-17">١٧ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.96.1</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.rafiq</code> · دعم رفيق والمزامنة السحابية متاحان من الإصدار 1.108.0
         </p>
         </div>
@@ -1286,9 +1297,17 @@
           يُمنح الوصول إلى مكتبة صورك. وتُصغَّر على هاتفك قبل رفعها.
         </p>
         <p>
-          ينقل خادمنا <code>rafiq-api.boogado.workers.dev</code> البلاغ إلى قناة خاصة على
-          <strong>تيليجرام</strong> لا يقرؤها إلا المطوّر، ولا يحتفظ إلا بعدّاد يحدّ من عدد مرات الإرسال.
-          ويبقى البلاغ في تلك القناة لنتابعه، ولحذفه راسلنا بالبريد (القسم ١٩).
+          ينقل خادمنا <code>rafiq-api.boogado.workers.dev</code> البلاغ إلى محادثة خاصة على
+          <strong>تيليجرام</strong> لا يقرؤها إلا المطوّر. وكل بلاغ محادثة أيضًا: نردّ عليه، فتقرأ الرد
+          وتكتب لنا من داخل التطبيق. ولهذا يحتفظ خادمنا بنص الرسائل، ورقم البلاغ ونوعه ولغته، وبصمة
+          مشفّرة باتجاه واحد لمفتاح عشوائي يبقى على هاتفك، فلا يفتح المحادثة إلا هاتفك. ولا يحتفظ ببريد
+          الرد ولا بالتفاصيل التقنية. أما الصور من الطرفين فتُحفظ في تيليجرام لا على خادمنا.
+        </p>
+        <p>
+          تُحذف المحادثة من خادمنا بعد ١٨٠ يومًا من آخر رسالة فيها، أو بعد ٣٠ يومًا من إغلاقها. ويبقى
+          البلاغ في محادثة تيليجرام لنتابعه. ولحذف أي منهما قبل ذلك راسلنا بالبريد واذكر رقم البلاغ
+          (القسم ١٩). ويبحث التطبيق عن الرد بنفسه ما دامت المحادثة مفتوحة، ولا نستخدم خدمة إشعارات
+          عن بُعد ولا نجمع رمزًا لها.
         </p>
 
         <h2 id="ar-3">٣. ما يبقى على جهازك</h2>
@@ -1748,8 +1767,9 @@
             العشوائي المذكور في القسم ١٠، وتُحذف بناءً على طلبك.
           </li>
           <li>
-            <strong>بلاغات المشكلات والاقتراحات</strong> تبقى في قناة تيليجرام الخاصة حتى نحذفها، ونحذفها
-            بناءً على طلبك (القسم ١٩).
+            <strong>بلاغات المشكلات والاقتراحات</strong>: تُحذف المحادثة من خادمنا بعد ١٨٠ يومًا من آخر
+            رسالة فيها، أو بعد ٣٠ يومًا من إغلاقها. وتبقى النسخة في محادثة تيليجرام الخاصة حتى نحذفها،
+            ونحذفها بناءً على طلبك (القسم ١٩).
           </li>
           <li>
             <strong>الصور التي شاركتَها</strong> توجد حيث أرسلتَها، فاحذفها من مكانها.
@@ -1895,13 +1915,13 @@
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-api.boogado.workers.dev</code>، خادمنا)
                 </td>
-                <td>بلاغات المشكلات والاقتراحات، فقط حين تضغط إرسال (القسم ٢)</td>
+                <td>بلاغات المشكلات والاقتراحات والردود عليها، فقط حين تضغط إرسال، والبحث عن الرد ما دامت المحادثة مفتوحة (القسم ٢)</td>
                 <td>البلاغ الذي ترسله: الرسالة، ولقطات الشاشة التي اخترتها، وبريد الرد إن أضفته، وسطر الجهاز، والتفاصيل التقنية، والمعرّف العشوائي للتحليلات</td>
               </tr>
               <tr>
                 <td><a href="https://telegram.org/privacy" rel="noopener">تيليجرام</a></td>
-                <td>يوصل كل بلاغ إلى قناة خاصة لا يقرؤها إلا المطوّر. خادمنا يرسله، لا جهازك</td>
-                <td>البلاغ نفسه</td>
+                <td>يوصل كل بلاغ وكل رد إلى محادثة خاصة لا يقرؤها إلا المطوّر، ويحفظ الصور. خادمنا يرسلها، لا جهازك</td>
+                <td>البلاغ نفسه، وما تكتبه في محادثته</td>
               </tr>
               <tr>
                 <td><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
