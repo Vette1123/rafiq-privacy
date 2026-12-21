@@ -200,7 +200,7 @@
           Only the optional Cloud sync for supporters stores your data on a server of ours. This page explains what it keeps on your device, what leaves it, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-19">19 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-21">21 December 2026</time></b> · Covers app version
           <b>1.96.1</b> and later · Package <code>com.mohamedgado.rafiq</code> · Support Rafiq and Cloud sync are in version 1.108.0 and later
         </p>
         </div>
@@ -305,7 +305,7 @@
         <p>
           Every data source the app uses is a public API or a file host run by someone else, and your
           device talks to those directly. The only servers of ours are a Cloudflare worker that serves
-          audio and font files (section 17) and, for supporters who opt in, the Cloud sync server
+          audio, font and mosque map files (section 17) and, for supporters who opt in, the Cloud sync server
           described here. The same server passes on a problem report or idea when you send one (below).
         </p>
 
@@ -462,7 +462,7 @@
           no location history, no movement profile and no advertising use.
         </p>
         <p>
-          The coordinates of the place you set, detected or searched for, are used in four ways:
+          The coordinates of the place you set, detected or searched for, are used in five ways:
         </p>
         <ul>
           <li>
@@ -482,6 +482,14 @@
           <li>
             Used <strong>on the device</strong> to compute prayer times locally with the open-source
             adhan library, which is what keeps prayer times and home widgets correct while offline.
+          </li>
+          <li>
+            Used <strong>on the device</strong> to list nearby mosques, only when you open that
+            screen. The app downloads a map file from our own server on Cloudflare for the whole
+            degree of latitude and longitude you are in, a square about 100 km wide, and measures
+            the distances on your phone. The request holds that square's number, never your
+            coordinates. Tapping a mosque opens it in your maps app. The mosque data is ©
+            <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.
           </li>
         </ul>
         <p>
@@ -1133,7 +1141,7 @@
           يبقى على جهازك، وما يغادره، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-21">٢١ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.96.1</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.rafiq</code> · دعم رفيق والمزامنة السحابية متاحان من الإصدار 1.108.0
         </p>
         </div>
@@ -1377,7 +1385,7 @@
           التقريبي فقط، بدقة نحو كيلومتر، ونسخ iOS تطلب تحديدًا منخفض الدقة. ورفيق لا يطلب الموقع في
           الخلفية أبدًا، ولا يوجد سجل مواقع ولا ملف تحرّكات ولا أي استخدام إعلاني.
         </p>
-        <p>وتُستخدم إحداثيات المكان الذي حدّدته أو اكتشفته أو بحثت عنه في أربعة أوجه:</p>
+        <p>وتُستخدم إحداثيات المكان الذي حدّدته أو اكتشفته أو بحثت عنه في خمسة أوجه:</p>
         <ul>
           <li>
             تُرسل إلى <strong>واجهة Aladhan</strong> لحساب مواقيت الصلاة والتقويم الشهري للمواقيت
@@ -1395,6 +1403,13 @@
           <li>
             تُستخدم <strong>على الجهاز</strong> لحساب المواقيت محليًا عبر مكتبة adhan مفتوحة المصدر،
             وهذا ما يجعل المواقيت والودجات صحيحة بلا اتصال.
+          </li>
+          <li>
+            تُستخدم <strong>على الجهاز</strong> لعرض المساجد القريبة، حين تفتح شاشتها فقط. ينزّل
+            التطبيق من خادمنا على Cloudflare ملف خريطة للدرجة الكاملة من خطي الطول والعرض التي أنت
+            فيها، وهي مربّع عرضه نحو 100 كم، ثم يحسب المسافات على هاتفك. ولا يحمل الطلب إلا رقم ذلك
+            المربّع، لا إحداثياتك. والضغط على مسجد يفتحه في تطبيق الخرائط. وبيانات المساجد ©
+            <a href="https://www.openstreetmap.org/copyright" rel="noopener">مساهمو OpenStreetMap</a>.
           </li>
         </ul>
         <p>
