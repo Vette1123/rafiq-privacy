@@ -6,7 +6,7 @@
   "scripts": {
     "deploy": "cf deploy",
     "dev": "cf dev",
-    "test": "node --test worker.test.mjs verify.test.mjs"
+    "test": "node --test worker.test.mjs verify.test.mjs mosques.test.mjs"
   },
   "devDependencies": {
     "cf": "^1.0.0",

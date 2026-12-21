@@ -10,7 +10,7 @@ name: CDN
 on:
   push:
     branches: [main]
-    paths: ['audio/**', 'fonts/**', 'cdn/**', '.github/workflows/cdn.yml']
+    paths: ['audio/**', 'fonts/**', 'mosques/**', 'cdn/**', '.github/workflows/cdn.yml']
   workflow_dispatch:
   # Weekly: re-verify, so a file lost at the edge is noticed by a red run, not by a user.
   schedule:
@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
       - name: Test the Worker
-        run: node --test cdn/worker.test.mjs cdn/verify.test.mjs
+        run: node --test cdn/worker.test.mjs cdn/verify.test.mjs cdn/mosques.test.mjs
       - name: Stage audio/, fonts/ and the recitations
         run: node cdn/stage.mjs --recitations _recitations
       # The hashes live before this deploy, a static file (no Worker request). verify.mjs

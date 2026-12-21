@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Stage everything the app downloads into .cdn-dist for the Worker to serve:
 //   audio/, fonts/          from this repo
+//   mosques/                map tiles, written by cdn/mosques.mjs
 //   recitations/            the .mp3 files of Vette1123/rafiq-recitations
 //                           (--recitations <checkout>, default ../rafiq-recitations)
 // The site pages are not here: mohamedgado.com serves them. Fails before a deploy
@@ -35,6 +36,7 @@ export function sources(argv = process.argv.slice(2)) {
   const trees = [
     ['audio', join(ROOT, 'audio'), () => true],
     ['fonts', join(ROOT, 'fonts'), () => true],
+    ['mosques', join(ROOT, 'mosques'), (f) => f.endsWith('.json')],
     ['recitations', rec, (f) => f.endsWith('.mp3')],
   ];
   // The app's minimum supported versions (rafiq lib/updates/minVersion.ts).
