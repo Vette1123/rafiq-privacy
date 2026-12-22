@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-22 | [Policy date in step](2026-12-22-policy-date-in-step.md) | A policy edit moves three dates; `check:legal` in portfolio-v1 compares them. |
 | 2026-12-17 | [Nav keeps language](2026-12-17-nav-keeps-language.md) | A shown language is remembered for the session; the phone locale is only a first-visit guess. |
 | 2026-12-01 | [Reciter pages play al-Fatiha](2026-12-01-reciter-player.md) | A check over an empty list passes: assert the count. Verify playback in real time, not by seeking. |
 | 2026-11-29 | [IndexNow ping removed](2026-11-29-indexnow-ping-removed.md) | Only the deploy that makes a page live announces it. |
