@@ -6,10 +6,11 @@
   "scripts": {
     "deploy": "cf deploy",
     "dev": "cf dev",
-    "test": "node --test worker.test.mjs verify.test.mjs mosques.test.mjs"
+    "test": "node --test worker.test.mjs verify.test.mjs mosques.test.mjs mushafs.test.mjs"
   },
   "devDependencies": {
     "cf": "^1.0.0",
+    "sharp": "0.35.6",
     "wrangler": "^4.171.0"
   }
 }
