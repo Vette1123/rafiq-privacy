@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-23 | [Adhkar text pages](2026-12-23-adhkar-text-pages.md) | A new page family gets a link from `/go` and `/go-ar` the day it ships; hand-kept JSON is edited in place |
 | 2026-12-22 | [Policy date in step](2026-12-22-policy-date-in-step.md) | A policy edit moves three dates; `check:legal` in portfolio-v1 compares them. |
 | 2026-12-17 | [Nav keeps language](2026-12-17-nav-keeps-language.md) | A shown language is remembered for the session; the phone locale is only a first-visit guess. |
 | 2026-12-01 | [Reciter pages play al-Fatiha](2026-12-01-reciter-player.md) | A check over an empty list passes: assert the count. Verify playback in real time, not by seeking. |
