@@ -1,0 +1,56 @@
+# Builds the page images and page data of the app's muṣḥafs (cdn/mushafs.mjs) and keeps them as
+# the assets of the release `mushafs-v1`: one <book>.tar of pages and one <book>.json of where
+# every āyah sits (the app's `pnpm gen:mushafs` reads that one). cdn.yml deploys the pages.
+#
+# The pages are served as immutable: a change to a page already out needs v2 in the path here,
+# in cdn/stage.mjs and in the app, never new bytes under v1.
+name: Muṣḥaf pages
+on:
+  push:
+    paths: ['cdn/mushafs.mjs', '.github/workflows/mushafs.yml']
+  workflow_dispatch:
+concurrency:
+  group: mushafs
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: mushafs-v1
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" || gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest=false --title "Muṣḥaf pages v1" \
+            --notes "Page images and page data for the Rafiq app, built by cdn/mushafs.mjs. Sources and terms are in that file."
+  build:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [madani1441, warsh, qaloun, douri, shubah, naskh15, taj16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v5
+        with:
+          package_json_file: cdn/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+        working-directory: cdn
+      - run: node cdn/mushafs.mjs --out out --book ${{ matrix.book }}
+      - name: Keep the book in the release
+        run: |
+          mv "out/$BOOK/book.json" "$BOOK.json"
+          files=("$BOOK.json")
+          if ls "out/$BOOK"/*.png > /dev/null 2>&1; then
+            tar -cf "$BOOK.tar" -C out "$BOOK"
+            files+=("$BOOK.tar")
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
+        env:
+          BOOK: ${{ matrix.book }}

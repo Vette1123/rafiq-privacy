@@ -1,6 +1,6 @@
 # Publishes everything the app downloads to Cloudflare (rafiq-cdn.boogado.workers.dev),
 # its one host for them: audio/ and fonts/ from here, the recitations from
-# Vette1123/rafiq-recitations. Then proves every file is there byte for byte, and that
+# Vette1123/rafiq-recitations, the muṣḥaf pages from the release `mushafs-v1`. Then proves every file is there byte for byte, and that
 # audio answers a byte range. cdn/cloudflare.config.ts says what runs code and what does not.
 #
 # A push to rafiq-recitations does not trigger this; run it by hand (workflow_dispatch)
@@ -35,9 +35,15 @@ jobs:
         with:
           node-version: 22
       - name: Test the Worker
-        run: node --test cdn/worker.test.mjs cdn/verify.test.mjs cdn/mosques.test.mjs
-      - name: Stage audio/, fonts/ and the recitations
-        run: node cdn/stage.mjs --recitations _recitations
+        run: node --test cdn/worker.test.mjs cdn/verify.test.mjs cdn/mosques.test.mjs cdn/mushafs.test.mjs
+      - name: Fetch the muṣḥaf pages (built by mushafs.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download mushafs-v1 -p '*.tar' -D _tars
+          mkdir -p _mushafs && for t in _tars/*.tar; do tar -xf "$t" -C _mushafs; done
+      - name: Stage audio/, fonts/, the recitations and the muṣḥaf pages
+        run: node cdn/stage.mjs --recitations _recitations --mushafs _mushafs
       # The hashes live before this deploy, a static file (no Worker request). verify.mjs
       # reads only the audio that changed through the Worker; a 404 (first run) means all.
       - name: Save the live audio hashes
@@ -52,4 +58,4 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec cf deploy
       - name: Verify every file, byte for byte
-        run: node cdn/verify.mjs --tries 6 --recitations _recitations --since prev-hashes.json
+        run: node cdn/verify.mjs --tries 6 --recitations _recitations --mushafs _mushafs --since prev-hashes.json
