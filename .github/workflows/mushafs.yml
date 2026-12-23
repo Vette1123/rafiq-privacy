@@ -7,8 +7,15 @@
 name: Muṣḥaf pages
 on:
   push:
+    # A branch builds; the merge to main only deploys. Building again there would swap the
+    # release's files while cdn.yml downloads them.
+    branches-ignore: [main]
     paths: ['cdn/mushafs.mjs', '.github/workflows/mushafs.yml']
   workflow_dispatch:
+    inputs:
+      books:
+        description: 'JSON list of the books to build'
+        default: '["madani1441","warsh","qaloun","douri","shubah","naskh15","taj16"]'
 concurrency:
   group: mushafs
 permissions:
@@ -31,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        book: [madani1441, warsh, qaloun, douri, shubah, naskh15, taj16]
+        book: ${{ fromJSON(inputs.books || '["madani1441","warsh","qaloun","douri","shubah","naskh15","taj16"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v5

@@ -53,6 +53,15 @@ test('the Ḥafṣ ranges follow merges, splits and an unnumbered basmalah', () 
   assert.deepEqual(out, { 1: [2, 2, 3, 3, 3, 3], 2: [1, 2, 3, 3] });
 });
 
+test("al-Mulk in al-Dūrī is counted as its page prints it, not as the map says", () => {
+  const same = (ayah) => ({ surah: 67, ayah, duri: { ayah } });
+  const out = hafsRanges(
+    [{ ...same(1), warsh: { ayah: 1 } }, { ...same(2), warsh: { ayah: 2, ayah_last: 3 } }, { ...same(3), warsh: { ayah: 4 } }],
+    'duri'
+  );
+  assert.deepEqual(out, { 67: [1, 1, 2, 2, 2, 2, 3, 3] });
+});
+
 test('the tables hold what they claim', () => {
   assert.equal(HAFS_COUNTS.reduce((a, b) => a + b, 0), 6236);
   assert.equal(juzRefs(false).length, 30);

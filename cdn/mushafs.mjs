@@ -141,11 +141,14 @@ export function toLines(rects) {
 /**
  * Printed āyah → the Ḥafṣ āyāt it covers, for one edition of quran.ws's map (which runs the
  * other way). Only surahs where the two counts differ are kept.
+ *
+ * The map gives al-Mulk 30 āyāt in al-Dūrī. The page itself prints 31, ending 67:9 of Ḥafṣ at
+ * «نذير» and again at «كبير» as Warsh does, and the page's own boxes agree, so Warsh's rows stand in.
  */
 export function hafsRanges(ayahs, edition) {
   const by = {};
   for (const e of ayahs) {
-    const n = e[edition];
+    const n = e[edition === 'duri' && e.surah === 67 ? 'warsh' : edition];
     if (!n || n.ayah < 1) continue; // the basmalah of al-Fātiḥah, unnumbered outside the Kūfī count
     for (let k = n.ayah; k <= (n.ayah_last ?? n.ayah); k++) {
       const cur = ((by[e.surah] ??= [])[k - 1] ??= [e.ayah, e.ayah]);
