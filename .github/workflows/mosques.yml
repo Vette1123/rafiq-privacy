@@ -1,0 +1,46 @@
+# Rebuilds the nearby-mosques tiles from OpenStreetMap on the 2nd of every month
+# (cdn/mosques.mjs), commits what changed and has cdn.yml deploy it. A phone keeps a tile for a day.
+#
+# A download that comes back short stops the run and leaves the live tiles as they are.
+name: Mosque tiles
+on:
+  schedule:
+    - cron: '41 3 2 * *'
+  workflow_dispatch:
+concurrency:
+  group: mosques
+permissions:
+  contents: write
+  actions: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test cdn/mosques.test.mjs
+      - name: Build, three tries
+        run: |
+          for wait in 60 300 0; do
+            node cdn/mosques.mjs && exit 0
+            sleep "$wait"
+          done
+          exit 1
+      - name: Publish what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add mosques/v1
+          if git diff --cached --quiet; then echo 'No mosque changed.'; exit 0; fi
+          sed -i "s/Downloaded [0-9-]*\./Downloaded $(date -u +%F)./" mosques/README.md
+          git add mosques/README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(mosques): refresh the map tiles from OpenStreetMap"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with this token starts no workflow; asking for one by name does.
+          gh workflow run cdn.yml --ref main

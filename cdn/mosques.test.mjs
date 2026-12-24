@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import test from 'node:test';
 
-import { dedupe, literal, parse, tiles } from './mosques.mjs';
+import { countIn, dedupe, literal, parse, refuseLoss, tiles } from './mosques.mjs';
 
 const at = (lat, lon, name = '', ar = '', en = '') => ({ lat, lon, name, ar, en });
 
@@ -26,4 +27,15 @@ test('a building and its point are one mosque; two names side by side are two', 
 test('tiles floor south and west of zero, and keep only names that differ', () => {
   assert.deepEqual(tiles([at(-0.5, -0.25, 'A', 'A', 'B')]), { '-1_-1': [[50000, 75000, 'A', '', 'B']] });
   assert.deepEqual(tiles([at(30.5, 31.25)]), { '30_31': [[50000, 25000]] });
+});
+
+test('a rebuild that loses more than three in a hundred is refused; the first one is not', () => {
+  assert.throws(() => refuseLoss(96_999, 100_000), /nothing written/);
+  assert.doesNotThrow(() => refuseLoss(97_000, 100_000));
+  assert.doesNotThrow(() => refuseLoss(250_000, 0));
+});
+
+test('the tiles in the repo are counted row by row, and a missing folder is none', () => {
+  assert.ok(countIn(join(import.meta.dirname, '..', 'mosques', 'v1')) > 250_000);
+  assert.equal(countIn(join(import.meta.dirname, 'no-such-folder')), 0);
 });
