@@ -2,19 +2,17 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { countIn, dedupe, literal, parse, refuseLoss, tiles } from './mosques.mjs';
+import { countIn, dedupe, parse, refuseLoss, tiles } from './mosques.mjs';
 
 const at = (lat, lon, name = '', ar = '', en = '') => ({ lat, lon, name, ar, en });
 
-test('a literal loses its quotes, language tag and line breaks', () => {
-  assert.equal(literal('"مسجد النور"@ar'), 'مسجد النور');
-  assert.equal(literal('"The \\"Blue\\"\\nMosque"'), 'The "Blue" Mosque');
-  assert.equal(literal(''), '');
-});
-
-test('a row without a point is dropped and a repeated element counts once', () => {
-  const tsv = 'h\n<a>\t"X"\t\t\tPOINT(31.2 30.1)\n<a>\t"Y"\t\t\tPOINT(31.2 30.1)\n<b>\t"Z"\t\t\t\n';
-  assert.deepEqual(parse(tsv), [at(30.1, 31.2, 'X')]);
+test('names lose their line breaks, a row with no place is dropped, and the order is fixed', () => {
+  const row = (more) => ({ osm_type: 'N', osm_id: 2, name: null, ar: null, en: null, lon: 31.2, lat: 30.1, ...more });
+  const json = JSON.stringify({
+    result: [row({ osm_type: 'W', name: 'B' }), row({ name: 'مسجد\n النور ' }), row({ lat: null }), row({ osm_id: 1, name: 'A' })],
+  });
+  assert.deepEqual(parse(json).map((m) => m.name), ['A', 'مسجد النور', 'B']);
+  assert.deepEqual(parse(json)[1], { name: 'مسجد النور', ar: '', en: '', lon: 31.2, lat: 30.1 });
 });
 
 test('a building and its point are one mosque; two names side by side are two', () => {
