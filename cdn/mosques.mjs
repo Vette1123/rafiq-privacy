@@ -2,7 +2,7 @@
 // Build mosques/v1/<lat>_<lon>.json, the tiles behind Rafiq's «Nearby mosques».
 //
 //   node cdn/mosques.mjs            # download, build, replace mosques/v1
-//   node cdn/mosques.mjs --in f.tsv # build from a saved download
+//   node cdn/mosques.mjs --in f.json # build from a saved download
 //
 // .github/workflows/mosques.yml runs it on the 2nd of every month and publishes what changed.
 //
@@ -10,8 +10,9 @@
 // failed 15 of 16 requests. And a phone asks for a one-degree square, never for the
 // places around a point, so nobody learns where its reader is standing.
 //
-// Data: © OpenStreetMap contributors, ODbL 1.0, read through QLever's OSM endpoint. The
-// tiles are a derived database under the same licence (mosques/README.md).
+// Data: © OpenStreetMap contributors, ODbL 1.0, read through Geofabrik's Postpass. The tiles
+// are a derived database under the same licence (mosques/README.md). QLever's endpoint gave
+// the same mosques until 2026-12-24, and answers GitHub's runners with a 403.
 //
 // Tile shape: [[lat, lon, name?, ar?, en?], …]. lat and lon count 1e-5 degrees (about a
 // metre) from the tile's south-west corner; `ar` / `en` only where they differ from `name`.
@@ -19,7 +20,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 
 const OUT = join(import.meta.dirname, '..', 'mosques', 'v1');
-const ENDPOINT = 'https://qlever.dev/api/osm-planet';
+const ENDPOINT = 'https://postpass.geofabrik.de/api/interpreter';
 /** 296,588 on 2026-12-21. Far fewer means a broken read, not a world with fewer mosques. */
 const MIN_MOSQUES = 250_000;
 /** Nobody reads the monthly run, so a rebuild that loses more than this share is refused. */
@@ -27,32 +28,24 @@ const MAX_LOSS = 0.03;
 const E5 = 1e5;
 const SAME_PLACE_M = 60;
 
-const QUERY = `PREFIX osmkey: <https://www.openstreetmap.org/wiki/Key:>
-PREFIX geo: <http://www.opengis.net/ont/geosparql#>
-PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
-SELECT ?m ?name ?ar ?en (geof:centroid(?g) AS ?c) WHERE {
-  ?m osmkey:amenity "place_of_worship" . ?m osmkey:religion "muslim" .
-  ?m geo:hasGeometry/geo:asWKT ?g .
-  OPTIONAL { ?m osmkey:name ?name } OPTIONAL { ?m osmkey:name:ar ?ar } OPTIONAL { ?m osmkey:name:en ?en }
-}`;
+/** `@>` uses the server's index on tags. With `tags->>'amenity' = …` it read the whole planet. */
+const QUERY = `SELECT osm_type, osm_id, tags->>'name' AS name, tags->>'name:ar' AS ar, tags->>'name:en' AS en,
+  ST_X(ST_Centroid(geom)) AS lon, ST_Y(ST_Centroid(geom)) AS lat
+FROM postpass_pointpolygon
+WHERE tags @> '{"amenity":"place_of_worship","religion":"muslim"}'::jsonb`;
 
-/** A TSV literal («"…"», maybe with @lang) as clean text; '' when absent. */
-export function literal(cell = '') {
-  const m = /^"([\s\S]*)"(?:@[\w-]+|\^\^\S+)?$/.exec(cell.trim());
-  if (!m) return '';
-  return m[1].replace(/\\[tnr]/g, ' ').replace(/\\(["\\])/g, '$1').replace(/\s+/g, ' ').trim();
-}
+const clean = (text) => (text ?? '').replace(/\s+/g, ' ').trim();
 
-/** Rows of the download. An element with several values for a key comes twice: the first stays. */
-export function parse(tsv) {
-  const seen = new Map();
-  for (const line of tsv.split('\n').slice(1)) {
-    const [id, name, ar, en, wkt] = line.split('\t');
-    const p = /POINT\(([-\d.]+) ([-\d.]+)\)/.exec(wkt ?? '');
-    if (!p || seen.has(id)) continue;
-    seen.set(id, { name: literal(name), ar: literal(ar), en: literal(en), lon: Number(p[1]), lat: Number(p[2]) });
-  }
-  return [...seen.values()];
+/**
+ * The download's rows, names on one line; one with no place on the map is dropped. Sorted here
+ * because which of two twins stays depends on the order, and ORDER BY took the query from 18
+ * seconds to over three minutes.
+ */
+export function parse(json) {
+  return JSON.parse(json)
+    .result.filter((m) => Number.isFinite(m.lat) && Number.isFinite(m.lon))
+    .sort((a, b) => (a.osm_type < b.osm_type ? -1 : a.osm_type > b.osm_type ? 1 : a.osm_id - b.osm_id))
+    .map((m) => ({ name: clean(m.name), ar: clean(m.ar), en: clean(m.en), lon: m.lon, lat: m.lat }));
 }
 
 const metres = (a, b) =>
@@ -115,9 +108,10 @@ export function refuseLoss(next, before) {
 async function download() {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
-    headers: { 'content-type': 'application/sparql-query', accept: 'text/tab-separated-values' },
-    body: QUERY,
-    signal: AbortSignal.timeout(55_000),
+    headers: { 'user-agent': 'nearby-mosques-tiles (monthly)' },
+    body: new URLSearchParams({ 'options[geojson]': 'false', data: QUERY }),
+    // 18 s on 2026-12-24. A large query can stand in Postpass's queue first.
+    signal: AbortSignal.timeout(300_000),
   });
   if (!res.ok) throw new Error(`${ENDPOINT}: HTTP ${res.status}`);
   return res.text();
