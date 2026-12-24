@@ -4,6 +4,8 @@
 //   node cdn/mosques.mjs            # download, build, replace mosques/v1
 //   node cdn/mosques.mjs --in f.tsv # build from a saved download
 //
+// .github/workflows/mosques.yml runs it on the 2nd of every month and publishes what changed.
+//
 // Why tiles of our own and not a live lookup: on 2026-12-21 the public Overpass servers
 // failed 15 of 16 requests. And a phone asks for a one-degree square, never for the
 // places around a point, so nobody learns where its reader is standing.
@@ -13,13 +15,15 @@
 //
 // Tile shape: [[lat, lon, name?, ar?, en?], …]. lat and lon count 1e-5 degrees (about a
 // metre) from the tile's south-west corner; `ar` / `en` only where they differ from `name`.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OUT = join(import.meta.dirname, '..', 'mosques', 'v1');
 const ENDPOINT = 'https://qlever.dev/api/osm-planet';
 /** 296,588 on 2026-12-21. Far fewer means a broken read, not a world with fewer mosques. */
 const MIN_MOSQUES = 250_000;
+/** Nobody reads the monthly run, so a rebuild that loses more than this share is refused. */
+const MAX_LOSS = 0.03;
 const E5 = 1e5;
 const SAME_PLACE_M = 60;
 
@@ -97,6 +101,17 @@ export function tiles(list) {
   return out;
 }
 
+/** The mosques in the tiles already here; 0 when there are none. */
+export function countIn(dir) {
+  if (!existsSync(dir)) return 0;
+  return readdirSync(dir).reduce((n, f) => n + JSON.parse(readFileSync(join(dir, f), 'utf8')).length, 0);
+}
+
+/** Throws when `next` mosques would replace far more of them. */
+export function refuseLoss(next, before) {
+  if (next < before * (1 - MAX_LOSS)) throw new Error(`${next} mosques would replace ${before}: nothing written`);
+}
+
 async function download() {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
@@ -113,6 +128,7 @@ if (process.argv[1]?.endsWith('mosques.mjs')) {
   const all = parse(at > 0 ? readFileSync(process.argv[at + 1], 'utf8') : await download());
   if (all.length < MIN_MOSQUES) throw new Error(`only ${all.length} mosques, expected at least ${MIN_MOSQUES}: nothing written`);
   const list = dedupe(all);
+  refuseLoss(list.length, countIn(OUT));
   const byTile = Object.entries(tiles(list));
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
