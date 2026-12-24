@@ -57,7 +57,7 @@
     <link rel="icon" href="https://vette1123.github.io/rafiq-privacy/icon.png" type="image/png" />
     <!--partial:theme.css--><style>:root{--bg: #f4f6fa;--bg-2: #e6ebf3;--ink: #0d1a2e;--soft: #44506a;--faint: #4f5a72;--gold: #8a6414;--gold-2: #e0bd6a;--line: rgba(13,26,46,0.1);--panel: #ffffff;--band: #0b1a33;--band-ink: #f4f1e8;--band-soft: #c3cad8;--glow-a: rgba(196,150,52,0.15);--glow-b: rgba(37,99,235,0.1);--grid: rgba(13,26,46,0.06);--fog: rgba(196,150,52,0.16);--ui: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;--display: ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;--arabic: "SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--ease: cubic-bezier(0.16,1,0.3,1);color-scheme: light dark}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg: #07101f;--bg-2: #0c1a30;--ink: #f3f1ea;--soft: #bcc5d4;--faint: #9ba6b8;--gold: #e0bd6a;--line: rgba(243,241,234,0.1);--panel: #0f1f38;--band: #0d1f3b;--band-ink: #f4f1e8;--band-soft: #c3cad8;--glow-a: rgba(224,189,106,0.12);--glow-b: rgba(59,130,246,0.17);--grid: rgba(243,241,234,0.05);--fog: rgba(224,189,106,0.22);color-scheme: dark}}:root[data-theme="dark"]{--bg: #07101f;--bg-2: #0c1a30;--ink: #f3f1ea;--soft: #bcc5d4;--faint: #9ba6b8;--gold: #e0bd6a;--line: rgba(243,241,234,0.1);--panel: #0f1f38;--band: #0d1f3b;--band-ink: #f4f1e8;--band-soft: #c3cad8;--glow-a: rgba(224,189,106,0.12);--glow-b: rgba(59,130,246,0.17);--grid: rgba(243,241,234,0.05);--fog: rgba(224,189,106,0.22);color-scheme: dark}:root[data-theme="light"]{color-scheme: light}*{box-sizing: border-box}html{-webkit-text-size-adjust: 100%;text-size-adjust: 100%;overflow-x: clip;scrollbar-color: color-mix(in srgb,var(--gold) 45%,var(--line)) transparent}body{margin: 0;background: var(--bg);color: var(--ink);font: 16px/1.6 var(--ui);-webkit-font-smoothing: antialiased}html[lang="ar"] body,[lang="ar"]{font-family: var(--arabic)}::selection{background: color-mix(in srgb,var(--gold) 30%,transparent);color: var(--ink)}body::before{content: "";position: fixed;inset: 0;z-index: -1;pointer-events: none}body::before{background: radial-gradient(60vmax 45vmax at 88% -8%,var(--glow-a),transparent 62%),radial-gradient(55vmax 40vmax at -12% 38%,var(--glow-b),transparent 62%),radial-gradient(50vmax 38vmax at 70% 115%,var(--glow-a),transparent 62%)}img{max-width: 100%;height: auto;display: block}a{color: inherit;text-underline-offset: 3px;text-decoration-thickness: 1px}h1,h2,h3{margin: 0;text-wrap: balance}p,li,dd,summary,figcaption{text-wrap: pretty}p{margin: 0}:focus-visible{outline: 3px solid var(--gold);outline-offset: 3px;border-radius: 10px}.wrap{width: 100%;max-width: 1180px;margin-inline: auto;padding-left: max(20px,env(safe-area-inset-left));padding-right: max(20px,env(safe-area-inset-right))}.skip{position: absolute;inset-inline-start: 12px;top: -60px;z-index: 10;padding: 10px 16px;border-radius: 999px;background: var(--panel);border: 1px solid var(--gold);text-decoration: none;font-weight: 600}.skip:focus{top: 12px}html:not([lang="ar"]) .top-in>[lang="ar"],html[lang="ar"] .top-in>[lang="en"]{display: none}.top-in{display: flex;justify-content: space-between;align-items: center;gap: 12px;padding-block: max(18px,env(safe-area-inset-top)) 18px}.top{position: sticky;top: 0;z-index: 30;isolation: isolate;transition: transform 240ms var(--ease)}.top::before{content: "";position: absolute;inset: 0;z-index: -1;pointer-events: none;opacity: 0;background: var(--bg);box-shadow: 0 1px 0 var(--line),0 12px 32px -24px rgba(4,10,24,0.5);transition: opacity 200ms var(--ease)}.top-stuck .top::before{opacity: 1}.top-hidden .top{transform: translateY(-100%)}:root{--top-h: 80px;--top-on: 0px}.top-stuck:not(.top-hidden){--top-on: var(--top-h)}.brand{display: inline-flex;align-items: center;gap: 12px;min-height: 44px;font-weight: 700;font-size: 18px;text-decoration: none;white-space: nowrap}.brand img{width: 40px;height: 40px;border-radius: 10px}.brand small{font-weight: 500;color: var(--faint);font-size: 15px}.brand[lang="ar"]{font-family: var(--arabic)}.brand small[lang="en"]{font-family: var(--ui)}.tools{display: flex;align-items: center;gap: 8px}.theme{width: 44px;height: 44px;display: grid;place-items: center;padding: 0;border-radius: 999px;border: 1px solid var(--line);background: var(--panel);color: var(--ink);cursor: pointer;transition: border-color 200ms var(--ease),transform 160ms var(--ease);-webkit-tap-highlight-color: transparent}.theme:active{transform: scale(0.94)}.switch{display: inline-flex;border: 1px solid var(--line);border-radius: 999px;background: var(--panel);overflow: hidden}.switch button{appearance: none;border: 0;background: transparent;color: var(--soft);font: 600 14px var(--ui);min-width: 44px;min-height: 44px;padding: 0 16px;cursor: pointer;transition: background-color 200ms var(--ease),color 200ms var(--ease),transform 160ms var(--ease);-webkit-tap-highlight-color: transparent}.switch button[lang="ar"]{font-family: var(--arabic)}.switch button:active{transform: scale(0.97)}.switch button:focus-visible{outline-offset: -3px;border-radius: 999px}html:not([lang="ar"]) #btn-en,html[lang="ar"] #btn-ar{background: var(--gold);color: var(--bg)}@media (hover: hover) and (pointer: fine){.theme:hover{border-color: var(--gold)}html:not([lang="ar"]) #btn-ar:hover,html[lang="ar"] #btn-en:hover{color: var(--ink)}}@media (max-width: 420px){.top-in{gap: 8px}.brand{gap: 10px}.brand img{width: 36px;height: 36px}.brand small{display: none}.switch button{padding: 0 12px;font-size: 13px}}.theme svg{width: 20px;height: 20px}.theme .sun{display: none}:root[data-theme="dark"] .theme .sun{display: block}:root[data-theme="dark"] .theme .moon{display: none}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme .sun{display: block}:root:not([data-theme="light"]) .theme .moon{display: none}}.crumbs ol{list-style: none;margin: 0;padding: 0;display: flex;flex-wrap: wrap;gap: 4px 8px;font-size: 14px;color: var(--faint)}.crumbs li{display: inline-flex;align-items: center;gap: 8px}.crumbs li + li::before{content: "";width: 5px;height: 5px;border-top: 1.5px solid currentColor;border-inline-end: 1.5px solid currentColor;transform: rotate(45deg);opacity: 0.7}[dir="rtl"] .crumbs li + li::before{transform: rotate(-45deg)}.crumbs a{color: var(--soft);text-decoration: none;padding-block: 15px}.crumbs a:hover{color: var(--gold)}.crumbs [aria-current]{color: var(--ink);font-weight: 600}.head{position: relative;isolation: isolate;padding-block: 28px 48px}.head::before,.head::after{content: "";position: absolute;z-index: -1;pointer-events: none;inset-inline: calc(50% - 50vw)}.head::after,.hero::after{top: -140px;bottom: -40px;background-image: linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size: 56px 56px;background-position: center top;-webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 75%),var(--rise);mask-image: radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 75%),var(--rise);-webkit-mask-composite: source-in;mask-composite: intersect}:root{--rise: linear-gradient(transparent,#000 160px)}.head::before{top: -120px;bottom: -160px;background: radial-gradient(min(900px,80vw) 420px at 22% 30%,var(--glow-a),transparent 70%),radial-gradient(min(800px,70vw) 380px at 80% 10%,var(--glow-b),transparent 70%);-webkit-mask-image: linear-gradient(transparent,#000 160px,#000 55%,transparent 92%);mask-image: linear-gradient(transparent,#000 160px,#000 55%,transparent 92%)}.head .crumbs{margin-bottom: 22px}.title{font-family: var(--display);font-size: clamp(36px,5.4vw,72px);line-height: 1.02;letter-spacing: -0.025em;font-weight: 600;max-width: 18ch}.title span{color: var(--faint)}html[lang="ar"] .title,[lang="ar"] .title{font-family: var(--arabic);line-height: 1.25;letter-spacing: 0;font-weight: 750}.lede{font-size: clamp(17px,1.6vw,19px);color: var(--soft);max-width: 56ch;margin-top: 20px}.head .badges{margin-top: 28px}.meta{margin-top: 18px;font-size: 14px;color: var(--faint)}.sec{padding-block: 56px 8px}.sec>h2,.h2{font-weight: 600;font-family: var(--display);font-size: clamp(28px,3.6vw,44px);line-height: 1.08;letter-spacing: -0.03em}html[lang="ar"] .sec>h2,html[lang="ar"] .h2,[lang="ar"] .sec>h2{font-weight: 750;font-family: var(--arabic);line-height: 1.35;letter-spacing: 0}.sec>p{margin-top: 14px;font-size: 18px;color: var(--soft);max-width: 62ch}.prose{max-width: 62ch}.prose h2{font-weight: 600;font-family: var(--display);font-size: clamp(24px,2.6vw,32px);line-height: 1.2;letter-spacing: -0.02em;margin-top: 56px;scroll-margin-top: 24px}.prose h3{font-size: 19px;line-height: 1.35;margin-top: 32px;scroll-margin-top: 24px}html[lang="ar"] .prose h2,[lang="ar"] .prose h2{font-weight: 750;font-family: var(--arabic);letter-spacing: 0;line-height: 1.45}.prose p,.prose ul,.prose ol,.prose table{margin-top: 14px}.prose p,.prose li{color: var(--soft)}.prose strong,.prose b{color: var(--ink)}.prose ul,.prose ol{padding-inline-start: 22px}.prose li + li{margin-top: 8px}.prose li::marker{color: var(--gold)}.prose a{color: var(--gold)}.prose code{font-size: 0.92em;padding: 2px 6px;border-radius: 6px;background: color-mix(in srgb,var(--gold) 10%,transparent)}.prose table{width: 100%;border-collapse: collapse;font-size: 15px;font-variant-numeric: tabular-nums}.prose th,.prose td{text-align: start;padding: 12px 14px 12px 0;border-bottom: 1px solid var(--line);vertical-align: top}.prose th{color: var(--ink);font-weight: 650}.panel{background: color-mix(in srgb,var(--panel) 86%,transparent);border: 1px solid var(--line);border-radius: 22px;padding: clamp(20px,3vw,32px);box-shadow: 0 24px 48px -32px rgba(15,29,39,0.4)}.panel>:first-child{margin-top: 0}a[href],button,summary,[role="button"],label[for],select,input[type="checkbox"],input[type="radio"],input[type="submit"]{cursor: pointer}.badges{display: flex;flex-wrap: wrap;align-items: center;gap: 12px}.badges a{display: block;border-radius: 10px;transition: transform 220ms var(--ease);-webkit-tap-highlight-color: transparent}.badges a:hover{transform: translateY(-2px)}.badges a:active{transform: scale(0.97)}.badges .apple img{width: 156px;height: 52px}.badges .play{margin: -12px -10px}.badges .play img{width: 197px;height: 76px}.chips{list-style: none;margin: 24px 0 0;padding: 0;display: flex;flex-wrap: wrap;gap: 10px}.chips a{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;padding: 10px 16px;border-radius: 999px;border: 1px solid var(--line);background: var(--panel);font-weight: 600;font-size: 15px;text-decoration: none;transition: border-color 200ms var(--ease),transform 200ms var(--ease);-webkit-tap-highlight-color: transparent}.chips a:hover{border-color: var(--gold)}.chips a:active{transform: scale(0.97)}.chips small{font-weight: 500;color: var(--faint);font-size: 13px}.chips .all{color: var(--gold)}.band,.faq,.cv{content-visibility: auto;contain-intrinsic-size: auto 640px}.band{margin-block: 48px;margin-inline: calc(50% - 50vw);padding: 64px max(20px,calc(50vw - 50%));background: var(--band);color: var(--band-ink);display: grid;grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);gap: 40px;align-items: center;position: relative;overflow: hidden;isolation: isolate}.band::before{content: "";position: absolute;z-index: -1;inset: auto -10% -60% 40%;height: 120%;background: radial-gradient(closest-side,rgba(224,189,106,0.2),transparent)}.band h2{font-weight: 600;font-family: var(--display);font-size: clamp(28px,3.4vw,42px);line-height: 1.12;letter-spacing: -0.02em}html[lang="ar"] .band h2{font-weight: 750;font-family: var(--arabic);line-height: 1.4;letter-spacing: 0}.band p{margin-top: 14px;color: var(--band-soft);max-width: 48ch}.band ul{margin: 0;padding: 0;list-style: none;display: grid;gap: 14px}.band li{display: flex;gap: 12px;align-items: baseline}.band li::before{content: "";flex: none;width: 12px;height: 7px;border-left: 2px solid var(--gold-2);border-bottom: 2px solid var(--gold-2);transform: translateY(-3px) rotate(-45deg)}.faq{display: grid;grid-template-columns: minmax(0,0.8fr) minmax(0,1.2fr);gap: 40px;padding-block: 32px 40px}.faq h2{font-weight: 600;font-family: var(--display);font-size: clamp(28px,3.4vw,40px);letter-spacing: -0.02em}html[lang="ar"] .faq h2{font-weight: 750;font-family: var(--arabic);letter-spacing: 0}details{border-top: 1px solid var(--line)}details:last-child{border-bottom: 1px solid var(--line)}summary{cursor: pointer;list-style: none;display: flex;justify-content: space-between;gap: 16px;padding-block: 18px;font-weight: 650;font-size: 17px;min-height: 44px}summary::-webkit-details-marker{display: none}summary::after{content: "+";flex: none;align-self: center;width: 18px;height: 18px;margin-inline-end: 4px;overflow: hidden;text-align: center;font-weight: 400;font-size: 24px;line-height: 18px;color: var(--gold);transition: transform 260ms var(--ease)}details[open] summary::after{transform: rotate(45deg)}details p{padding-bottom: 18px;color: var(--soft);max-width: 62ch}.cta{text-align: center;padding-block: 56px 64px;padding-left: max(20px,env(safe-area-inset-left));padding-right: max(20px,env(safe-area-inset-right));display: grid;justify-items: center;gap: 22px}.cta img.ic{width: 88px;height: 88px;border-radius: 22px;box-shadow: 0 24px 40px -14px rgba(15,29,39,0.45)}.cta h2{font-weight: 600;font-family: var(--display);font-size: clamp(32px,4.4vw,54px);letter-spacing: -0.025em;line-height: 1.1}html[lang="ar"] .cta h2{font-weight: 750;font-family: var(--arabic);letter-spacing: 0;line-height: 1.35}.cta p{color: var(--soft);max-width: 52ch}.cta .badges{justify-content: center}.foot{padding-block: 28px max(40px,env(safe-area-inset-bottom));font-size: 14px;color: var(--faint);display: flex;flex-wrap: wrap;gap: 10px 24px;justify-content: space-between;border-top: 1px solid var(--line)}.foot nav{display: flex;gap: 6px 20px;flex-wrap: wrap}.foot a{color: var(--soft);padding-block: 11px}.foot a:hover{color: var(--gold)}.sitefoot{display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 36px 28px;padding-block: 64px max(32px,env(safe-area-inset-bottom));margin-top: 32px;border-top: 1px solid var(--line);font-size: 15px}.sf-brand{grid-column: 1 / -1;display: flex;flex-wrap: wrap;justify-content: space-between;align-items: center;gap: 20px 32px;padding-bottom: 32px;border-bottom: 1px solid var(--line)}.sf-stores{gap: 8px}.sf-brand p{margin-top: 14px;color: var(--soft);max-width: 42ch;font-size: 15px}.sf-h{font-weight: 650;font-size: 13px;letter-spacing: 0.04em;color: var(--ink);margin-bottom: 10px}.sitefoot ul{list-style: none;margin: 0;padding: 0}.sitefoot li a{display: inline-block;padding-block: 11px;color: var(--soft);text-decoration: none;text-wrap: balance;transition: color 160ms var(--ease)}.sitefoot li a:hover,.sitefoot li a[aria-current]{color: var(--gold)}.sf-follow{margin: 22px 0 10px}.sitefoot .sf-social{display: flex;flex-wrap: wrap;gap: 8px}.sitefoot .sf-social a{display: grid;place-items: center;width: 44px;height: 44px;min-width: 0;min-height: 0;padding: 0;border-radius: 12px;border: 1px solid var(--line);background: var(--panel);color: var(--soft);transition: color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}.sf-social svg{fill: currentColor}.sf-social svg .cut{fill: none;stroke: var(--panel);stroke-width: 2.9}@media (hover: hover) and (pointer: fine){.sitefoot .sf-social a:hover{color: var(--b,var(--ink));border-color: color-mix(in srgb,var(--b,var(--ink)) 45%,transparent)}}.sitefoot .sf-social a:focus-visible{color: var(--b,var(--ink))}.sitefoot .sf-social a:active{transform: scale(0.94)}.sf-base{grid-column: 1 / -1;padding-top: 22px;border-top: 1px solid var(--line);font-size: 13px;color: var(--faint)}@media (max-width: 560px){.sitefoot{grid-template-columns: repeat(2,minmax(0,1fr));gap: 28px 20px}.sitefoot>nav:last-of-type{grid-column: 1 / -1}}.topnav{display: flex;gap: 2px;padding: 4px;border-radius: 999px;border: 1px solid var(--line);background: color-mix(in srgb,var(--panel) 70%,transparent)}.topnav a{position: relative;display: inline-flex;align-items: center;min-height: 36px;padding: 6px 16px;border-radius: 999px;color: var(--soft);font: 600 14px var(--ui);text-decoration: none;white-space: nowrap;transition: color 160ms var(--ease),background-color 160ms var(--ease),box-shadow 160ms var(--ease),transform 120ms var(--ease)}.topnav a::after{content: "";position: absolute;inset: -4px 0}@media (hover: hover) and (pointer: fine){.topnav a:hover{color: var(--ink);background: color-mix(in srgb,var(--gold) 8%,transparent)}}.topnav[lang="ar"] a{font-family: var(--arabic);font-size: 15px}.topnav a:active{transform: scale(0.97)}.topnav a[aria-current]{color: color-mix(in srgb,var(--gold) 80%,var(--ink));background: color-mix(in srgb,var(--gold) 14%,var(--panel));box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--gold) 38%,transparent),0 6px 16px -10px color-mix(in srgb,var(--gold) 70%,transparent)}.topnav a[aria-current]::before{content: "";flex: none;width: 6px;height: 6px;margin-inline-end: 8px;border-radius: 50%;background: currentColor;box-shadow: 0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}@media (max-width: 720px){.top-in{flex-wrap: wrap}.topnav{order: 3;width: 100%;justify-content: space-between}.topnav a{flex: 1;justify-content: center}}@media (prefers-reduced-motion: no-preference){html{scroll-behavior: smooth}.rise{animation: rise 760ms var(--ease) both}.rise.d1{animation-delay: 80ms}@keyframes rise{from{transform: translateY(14px)}to{transform: none}}}@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition: none !important;animation: none !important}}@media (max-width: 860px){.band,.faq{grid-template-columns: minmax(0,1fr)}.band{padding-block: 40px;margin-block: 24px}.faq{gap: 16px}.head{padding-block: 16px 36px}.sec{padding-block: 44px 4px}}@media (max-width: 380px){.badges .apple img{width: 138px;height: 46px}.badges .play{margin: -10px -9px}.badges .play img{width: 174px;height: 67px}}@media print{body::before,.head::before,.head::after,.tools,.badges,.cta{display: none}.top{position: static;transform: none}.top::before{display: none}body{background: #fff;color: #000}}.sitefoot .sf-apps{display: grid;gap: 4px}.sitefoot .sf-apps a{display: flex;align-items: center;gap: 12px;min-height: 44px;padding-block: 6px;text-wrap: pretty;transition: transform 120ms var(--ease)}.sitefoot .sf-apps a:active{transform: scale(0.98)}.sf-apps img{flex: none;width: 40px;height: 40px;border-radius: 10px;box-shadow: 0 0 0 1px var(--line)}.sf-apps span{display: grid;gap: 1px;line-height: 1.35}.sf-apps b{color: var(--ink);font-weight: 600;font-size: 15px;transition: color 160ms var(--ease)}.sf-apps small{color: var(--soft);font-size: 13px}@media (hover: hover) and (pointer: fine){.sitefoot .sf-apps a:hover b{color: var(--gold)}}</style><!--/partial:theme.css-->
     <!--partial:lang.css--><style>html:not([lang="ar"]) #doc-ar,html[lang="ar"] #doc-en,html:not([lang="ar"]) #foot-ar,html[lang="ar"] #foot-en{display: none}</style><!--/partial:lang.css-->
-    <!--partial:doc.css--><style>.head .title{max-width: 22ch}.head .lede{max-width: 62ch}.head code{direction: ltr;unicode-bidi: embed;display: inline-block}.prose{font-size: 17px;line-height: 1.75}.prose>:first-child{margin-top: 0}.prose p,.prose ul,.prose ol{max-width: none}.prose code{direction: ltr;unicode-bidi: embed;display: inline-block}.prose td code{white-space: nowrap}.glance{display: grid;grid-template-columns: 1fr 1fr;gap: 14px;margin-top: 8px}.tile{padding: 20px 22px;border-radius: 22px;border: 1px solid var(--line);background: color-mix(in srgb,var(--panel) 86%,transparent)}.tile h2{margin: 0;font-size: 17px;line-height: 1.3;letter-spacing: 0}.tile p{margin-top: 6px;color: var(--soft);font-size: 15px;line-height: 1.65}.tile.lead{grid-column: 1 / -1;background: color-mix(in srgb,var(--gold) 8%,var(--panel));display: grid;grid-template-columns: minmax(0,0.32fr) minmax(0,1fr);gap: 8px 32px;align-items: baseline}.tile.lead h2{font-size: 20px}.tile.lead p{font-size: 17px;margin-top: 0}.glance>.tile:not(.lead):last-child:nth-child(even){grid-column: 1 / -1}@media (max-width: 620px){.glance,.tile.lead{grid-template-columns: minmax(0,1fr)}.tile.lead p{margin-top: 6px}}.toc{margin-top: 32px;padding: 20px 22px;border: 1px solid var(--line);border-radius: 22px;background: color-mix(in srgb,var(--panel) 86%,transparent)}.prose .toc h2{margin: 0 0 8px;font-size: 13px;letter-spacing: 0.08em;text-transform: uppercase;color: var(--faint);font-family: var(--ui);font-weight: 650}html[lang="ar"] .toc h2{letter-spacing: 0;text-transform: none;font-family: var(--arabic);font-size: 15px}.toc ol{margin: 0;padding: 0;padding-inline-start: 24px;font-size: 15px;columns: 2;column-gap: 28px}.toc li{break-inside: avoid;margin: 0}.toc li::marker{color: var(--faint);font-variant-numeric: tabular-nums}.toc a{display: block;padding-block: 10px;color: var(--soft);text-decoration: none}.toc a:hover{color: var(--gold)}@media (max-width: 620px){.toc ol{columns: 1}}.table-scroll{overflow-x: auto;margin-top: 18px;border: 1px solid var(--line);border-radius: 18px;background: color-mix(in srgb,var(--panel) 86%,transparent)}.table-scroll table{margin: 0;min-width: 560px}.prose th,.prose td{padding: 12px 16px}.prose thead th{font-size: 13px;letter-spacing: 0.04em;color: var(--faint);border-bottom: 1px solid var(--line)}.prose tbody tr:last-child td{border-bottom: 0}.prose caption{caption-side: top;text-align: start;color: var(--faint);font-size: 14px;padding: 14px 16px 0}.note{margin-top: 22px;padding: 16px 20px;border-radius: 18px;border: 1px solid color-mix(in srgb,var(--gold) 30%,var(--line));background: color-mix(in srgb,var(--gold) 7%,var(--panel))}.note p{margin: 0}.note p + p{margin-top: 12px}.contact{margin-top: 22px;padding: 20px 22px;border-radius: 22px;border: 1px solid var(--line);background: color-mix(in srgb,var(--panel) 86%,transparent)}.contact p{margin: 0}.contact p + p{margin-top: 10px}footer.page{margin-top: 56px;padding-top: 20px;border-top: 1px solid var(--line);font-size: 14px;color: var(--faint)}footer.page p{margin-top: 8px}footer.page a{color: var(--soft)}.doc-body{margin-top: 40px}@media (min-width: 1100px){.prose{max-width: none;display: grid;grid-template-columns: minmax(0,62ch) minmax(240px,300px);column-gap: 64px;justify-content: space-between}.prose>*{grid-column: 1;min-width: 0}.prose>.toc{grid-column: 2;grid-row: 1 / span 400;align-self: start;position: sticky;top: calc(24px + var(--top-on));margin-top: 0;max-height: calc(100vh - 48px - var(--top-on));transition: top 240ms var(--ease);overflow-y: auto}.toc ol{columns: 1}.toc a{padding-block: 7px}}@media (max-width: 380px){.prose{font-size: 16px}.prose th,.prose td{padding: 10px 12px}}@media print{.switch,.toc,.skip,.top,.sitefoot{display: none}.glance{display: block}.tile{border: 0;padding: 0;margin-bottom: 8pt}.tile.lead{display: block}.prose{max-width: none;font-size: 11pt;line-height: 1.5;color: #000}.prose p,.prose li{color: #000}.table-scroll{overflow: visible;border: 0}.table-scroll table{min-width: 0}.prose a[href^="http"]::after{content: " (" attr(href) ")";font-size: 9pt;word-break: break-all}}</style><!--/partial:doc.css-->
+    <!--partial:doc.css--><style>.head .title{max-width: 22ch}.head .lede{max-width: 62ch}.head code{direction: ltr;unicode-bidi: embed;display: inline-block}.prose{font-size: 17px;line-height: 1.75}.prose>:first-child{margin-top: 0}.prose p,.prose ul,.prose ol{max-width: none}.prose code{direction: ltr;unicode-bidi: embed;display: inline-block}.prose td code{white-space: nowrap}.glance{display: grid;grid-template-columns: 1fr 1fr;gap: 14px;margin-top: 8px}.tile{padding: 20px 22px;border-radius: 22px;border: 1px solid var(--line);background: color-mix(in srgb,var(--panel) 86%,transparent)}.tile h2{margin: 0;font-size: 17px;line-height: 1.3;letter-spacing: 0}.tile p{margin-top: 6px;color: var(--soft);font-size: 15px;line-height: 1.65}.tile.lead{grid-column: 1 / -1;background: color-mix(in srgb,var(--gold) 8%,var(--panel));display: grid;grid-template-columns: minmax(0,0.32fr) minmax(0,1fr);gap: 8px 32px;align-items: baseline}.tile.lead h2{font-size: 20px}.tile.lead p{font-size: 17px;margin-top: 0}.glance>.tile:not(.lead):last-child:nth-child(even){grid-column: 1 / -1}@media (max-width: 620px){.glance,.tile.lead{grid-template-columns: minmax(0,1fr)}.tile.lead p{margin-top: 6px}}.toc{margin-top: 32px;padding: 20px 22px;border: 1px solid var(--line);border-radius: 22px;background: color-mix(in srgb,var(--panel) 86%,transparent)}.prose .toc h2{margin: 0 0 8px;font-size: 13px;letter-spacing: 0.08em;text-transform: uppercase;color: var(--faint);font-family: var(--ui);font-weight: 650}html[lang="ar"] .toc h2{letter-spacing: 0;text-transform: none;font-family: var(--arabic);font-size: 15px}.toc ol{margin: 0;padding: 0;padding-inline-start: 24px;font-size: 15px;columns: 2;column-gap: 28px}.toc li{break-inside: avoid;margin: 0}.toc li::marker{color: var(--faint);font-variant-numeric: tabular-nums}.toc a{display: block;padding-block: 10px;color: var(--soft);text-decoration: none}.toc a:hover{color: var(--gold)}@media (max-width: 620px){.toc ol{columns: 1}}.table-scroll{overflow-x: auto;margin-top: 18px;border: 1px solid var(--line);border-radius: 18px;background: color-mix(in srgb,var(--panel) 86%,transparent)}.table-scroll table{margin: 0;min-width: 560px}.prose th,.prose td{padding: 12px 16px}@media (max-width: 620px){.table-scroll{overflow: visible;border: 0;background: none;margin-top: 14px}.table-scroll table,.table-scroll tbody,.table-scroll tr,.table-scroll td{display: block;min-width: 0}.table-scroll thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}.prose .table-scroll caption{display: block;padding: 0 0 12px}.table-scroll tr{margin-top: 12px;padding: 6px 0;border: 1px solid var(--line);border-radius: 18px;background: color-mix(in srgb,var(--panel) 86%,transparent)}.table-scroll tr:first-child{margin-top: 0}.prose .table-scroll td{padding: 8px 18px;border: 0}.table-scroll td::before{content: attr(data-label);display: block;margin-bottom: 2px;font-size: 12px;font-weight: 600;letter-spacing: 0.04em;color: var(--faint)}.table-scroll td:first-child{color: var(--ink);font-weight: 600}}.prose thead th{font-size: 13px;letter-spacing: 0.04em;color: var(--faint);border-bottom: 1px solid var(--line)}.prose tbody tr:last-child td{border-bottom: 0}.prose caption{caption-side: top;text-align: start;color: var(--faint);font-size: 14px;padding: 14px 16px 0}.note{margin-top: 22px;padding: 16px 20px;border-radius: 18px;border: 1px solid color-mix(in srgb,var(--gold) 30%,var(--line));background: color-mix(in srgb,var(--gold) 7%,var(--panel))}.note p{margin: 0}.note p + p{margin-top: 12px}.contact{margin-top: 22px;padding: 20px 22px;border-radius: 22px;border: 1px solid var(--line);background: color-mix(in srgb,var(--panel) 86%,transparent)}.contact p{margin: 0}.contact p + p{margin-top: 10px}footer.page{margin-top: 56px;padding-top: 20px;border-top: 1px solid var(--line);font-size: 14px;color: var(--faint)}footer.page p{margin-top: 8px}footer.page a{color: var(--soft)}.doc-body{margin-top: 40px}@media (min-width: 1100px){.prose{max-width: none;display: grid;grid-template-columns: minmax(0,62ch) minmax(240px,300px);column-gap: 64px;justify-content: space-between}.prose>*{grid-column: 1;min-width: 0}.prose>.toc{grid-column: 2;grid-row: 1 / span 400;align-self: start;position: sticky;top: calc(24px + var(--top-on));margin-top: 0;max-height: calc(100vh - 48px - var(--top-on));transition: top 240ms var(--ease);overflow-y: auto}.toc ol{columns: 1}.toc a{padding-block: 7px}}@media (max-width: 380px){.prose{font-size: 16px}.prose th,.prose td{padding: 10px 12px}}@media print{.switch,.toc,.skip,.top,.sitefoot{display: none}.glance{display: block}.tile{border: 0;padding: 0;margin-bottom: 8pt}.tile.lead{display: block}.prose{max-width: none;font-size: 11pt;line-height: 1.5;color: #000}.prose p,.prose li{color: #000}.table-scroll{overflow: visible;border: 0}.table-scroll table{min-width: 0}.prose a[href^="http"]::after{content: " (" attr(href) ")";font-size: 9pt;word-break: break-all}}</style><!--/partial:doc.css-->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -736,80 +736,80 @@
             </thead>
             <tbody>
               <tr>
-                <td>Approximate location</td>
-                <td>Asked</td>
-                <td>Prayer times and qibla for where you are. While using the app only</td>
+                <td data-label="Permission">Approximate location</td>
+                <td data-label="Asked?">Asked</td>
+                <td data-label="Why">Prayer times and qibla for where you are. While using the app only</td>
               </tr>
               <tr>
-                <td>Notifications</td>
-                <td>Asked</td>
-                <td>Adhan, pre-adhan and salawat reminders</td>
+                <td data-label="Permission">Notifications</td>
+                <td data-label="Asked?">Asked</td>
+                <td data-label="Why">Adhan, pre-adhan and salawat reminders</td>
               </tr>
               <tr>
-                <td>Exact alarms</td>
-                <td>Automatic</td>
-                <td>
+                <td data-label="Permission">Exact alarms</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">
                   Firing a prayer reminder at the exact minute rather than whenever Android feels
                   like it
                 </td>
               </tr>
               <tr>
-                <td>Foreground service, media playback</td>
-                <td>Automatic</td>
-                <td>Keeping recitation and lectures playing when you leave the app</td>
+                <td data-label="Permission">Foreground service, media playback</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Keeping recitation and lectures playing when you leave the app</td>
               </tr>
               <tr>
-                <td>Modify audio settings</td>
-                <td>Automatic</td>
-                <td>Handling audio focus, so playback ducks and resumes correctly</td>
+                <td data-label="Permission">Modify audio settings</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Handling audio focus, so playback ducks and resumes correctly</td>
               </tr>
               <tr>
-                <td>Internet, network state, Wi-Fi state</td>
-                <td>Automatic</td>
-                <td>Fetching prayer times, Qur'an audio and translations, and detecting offline</td>
+                <td data-label="Permission">Internet, network state, Wi-Fi state</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Fetching prayer times, Qur'an audio and translations, and detecting offline</td>
               </tr>
               <tr>
-                <td>Vibrate</td>
-                <td>Automatic</td>
-                <td>Haptic feedback on counters and taps</td>
+                <td data-label="Permission">Vibrate</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Haptic feedback on counters and taps</td>
               </tr>
               <tr>
-                <td>Wake lock</td>
-                <td>Automatic</td>
-                <td>Finishing a scheduled notification or an audio handoff before the device sleeps</td>
+                <td data-label="Permission">Wake lock</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Finishing a scheduled notification or an audio handoff before the device sleeps</td>
               </tr>
               <tr>
-                <td>Run after restart</td>
-                <td>Automatic</td>
-                <td>Rescheduling your prayer alarms after a reboot</td>
+                <td data-label="Permission">Run after restart</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Rescheduling your prayer alarms after a reboot</td>
               </tr>
               <tr>
-                <td>Do Not Disturb access</td>
-                <td>You grant it</td>
-                <td>Silencing the phone during prayer, only if you turn that on in system settings</td>
+                <td data-label="Permission">Do Not Disturb access</td>
+                <td data-label="Asked?">You grant it</td>
+                <td data-label="Why">Silencing the phone during prayer, only if you turn that on in system settings</td>
               </tr>
               <tr>
-                <td>Play install referrer</td>
-                <td>Automatic</td>
-                <td>Reading the campaign tags of a tagged install link (section 10)</td>
+                <td data-label="Permission">Play install referrer</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Reading the campaign tags of a tagged install link (section 10)</td>
               </tr>
               <tr>
-                <td>Receive push messages</td>
-                <td>Never used</td>
-                <td>
+                <td data-label="Permission">Receive push messages</td>
+                <td data-label="Asked?">Never used</td>
+                <td data-label="Why">
                   Declared by the notification library. Rafiq requests no push token and receives no
                   push messages
                 </td>
               </tr>
               <tr>
-                <td>Launcher badge permissions</td>
-                <td>Automatic</td>
-                <td>Drawing a count on the app icon on launchers that support it. Cosmetic only</td>
+                <td data-label="Permission">Launcher badge permissions</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">Drawing a count on the app icon on launchers that support it. Cosmetic only</td>
               </tr>
               <tr>
-                <td>Draw over other apps</td>
-                <td>Never used</td>
-                <td>
+                <td data-label="Permission">Draw over other apps</td>
+                <td data-label="Asked?">Never used</td>
+                <td data-label="Why">
                   Declared by the React Native tooling the app is built with. Rafiq draws no overlay,
                   and Android grants this only if you switch it on yourself in system settings
                 </td>
@@ -960,147 +960,147 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://aladhan.com" rel="noopener">Aladhan</a></td>
-                <td>Prayer times and the monthly prayer and Hijri calendar</td>
-                <td>Coordinates, date, calculation method</td>
+                <td data-label="Service"><a href="https://aladhan.com" rel="noopener">Aladhan</a></td>
+                <td data-label="Purpose">Prayer times and the monthly prayer and Hijri calendar</td>
+                <td data-label="What is sent">Coordinates, date, calculation method</td>
               </tr>
               <tr>
-                <td><a href="https://www.kacst.gov.sa" rel="noopener">KACST (Umm al-Qura)</a></td>
-                <td>Official prayer times, for places in Saudi Arabia</td>
-                <td>Coordinates, year and month</td>
+                <td data-label="Service"><a href="https://www.kacst.gov.sa" rel="noopener">KACST (Umm al-Qura)</a></td>
+                <td data-label="Purpose">Official prayer times, for places in Saudi Arabia</td>
+                <td data-label="What is sent">Coordinates, year and month</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://www.bigdatacloud.com/privacy-and-cookie-policy" rel="noopener"
                     >BigDataCloud</a
                   >
                 </td>
-                <td>Turning coordinates into a city name</td>
-                <td>Coordinates, only with your permission</td>
+                <td data-label="Purpose">Turning coordinates into a city name</td>
+                <td data-label="What is sent">Coordinates, only with your permission</td>
               </tr>
               <tr>
-                <td><a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a></td>
-                <td>Searching for a city by name, and a found city's time zone</td>
-                <td>The city text you typed, or that city's coordinates</td>
+                <td data-label="Service"><a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a></td>
+                <td data-label="Purpose">Searching for a city by name, and a found city's time zone</td>
+                <td data-label="What is sent">The city text you typed, or that city's coordinates</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener"
                     >OpenStreetMap (Nominatim)</a
                   >
                 </td>
-                <td>Searching for a city by name, when Open-Meteo cannot find it</td>
-                <td>The city text you typed</td>
+                <td data-label="Purpose">Searching for a city by name, when Open-Meteo cannot find it</td>
+                <td data-label="What is sent">The city text you typed</td>
               </tr>
               <tr>
-                <td><a href="https://alquran.cloud" rel="noopener">AlQuran Cloud</a></td>
-                <td>Qur'an translations</td>
-                <td>Surah number and edition id</td>
+                <td data-label="Service"><a href="https://alquran.cloud" rel="noopener">AlQuran Cloud</a></td>
+                <td data-label="Purpose">Qur'an translations</td>
+                <td data-label="What is sent">Surah number and edition id</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://quran.com/privacy" rel="noopener">Quran Foundation</a>
                   (<code>api.quran.com</code>, mushaf fonts)
                 </td>
-                <td>Word-by-word timings and mushaf page fonts</td>
-                <td>Reciter id, surah number, page number</td>
+                <td data-label="Purpose">Word-by-word timings and mushaf page fonts</td>
+                <td data-label="What is sent">Reciter id, surah number, page number</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://islamic.network" rel="noopener">Islamic Network CDN</a> and
                   <a href="https://everyayah.com" rel="noopener">everyayah.com</a>
                 </td>
-                <td>Per-ayah recitation audio</td>
-                <td>The audio file path requested</td>
+                <td data-label="Purpose">Per-ayah recitation audio</td>
+                <td data-label="What is sent">The audio file path requested</td>
               </tr>
               <tr>
-                <td><a href="https://mp3quran.net" rel="noopener">mp3quran.net</a> (<code>cdn.mp3quran.net</code>, <code>backup.qurango.net</code>)</td>
-                <td>Recitation audio and Qur'an radio</td>
-                <td>The audio file or station requested</td>
+                <td data-label="Service"><a href="https://mp3quran.net" rel="noopener">mp3quran.net</a> (<code>cdn.mp3quran.net</code>, <code>backup.qurango.net</code>)</td>
+                <td data-label="Purpose">Recitation audio and Qur'an radio</td>
+                <td data-label="What is sent">The audio file or station requested</td>
               </tr>
               <tr>
-                <td><a href="https://www.radiojar.com" rel="noopener">Radiojar</a></td>
-                <td>Qur'an radio stations</td>
-                <td>The station requested</td>
+                <td data-label="Service"><a href="https://www.radiojar.com" rel="noopener">Radiojar</a></td>
+                <td data-label="Purpose">Qur'an radio stations</td>
+                <td data-label="What is sent">The station requested</td>
               </tr>
               <tr>
-                <td><a href="https://archive.org/about/terms" rel="noopener">Internet Archive</a></td>
-                <td>Audio collections and cover artwork</td>
-                <td>The item and file requested</td>
+                <td data-label="Service"><a href="https://archive.org/about/terms" rel="noopener">Internet Archive</a></td>
+                <td data-label="Purpose">Audio collections and cover artwork</td>
+                <td data-label="What is sent">The item and file requested</td>
               </tr>
               <tr>
-                <td><a href="https://anchor.fm" rel="noopener">Anchor</a>, <a href="https://soundcloud.com" rel="noopener">SoundCloud</a> and <a href="https://www.spreaker.com" rel="noopener">Spreaker</a></td>
-                <td>Podcast-based audio collections</td>
-                <td>The episode file requested</td>
+                <td data-label="Service"><a href="https://anchor.fm" rel="noopener">Anchor</a>, <a href="https://soundcloud.com" rel="noopener">SoundCloud</a> and <a href="https://www.spreaker.com" rel="noopener">Spreaker</a></td>
+                <td data-label="Purpose">Podcast-based audio collections</td>
+                <td data-label="What is sent">The episode file requested</td>
               </tr>
               <tr>
-                <td><a href="https://openfreemap.org/privacy/" rel="noopener">OpenFreeMap</a></td>
-                <td>The map on the Mosques nearby screen</td>
-                <td>The map squares on the screen</td>
+                <td data-label="Service"><a href="https://openfreemap.org/privacy/" rel="noopener">OpenFreeMap</a></td>
+                <td data-label="Purpose">The map on the Mosques nearby screen</td>
+                <td data-label="What is sent">The map squares on the screen</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-cdn.boogado.workers.dev</code>, our own server)
                 </td>
-                <td>Adhkar and du'a audio, Saud Al-Jumah's recitation and the mushaf colour layer. Versions before 1.107.0 fetched them from GitHub Pages, the host of this policy</td>
-                <td>The audio or font file requested</td>
+                <td data-label="Purpose">Adhkar and du'a audio, Saud Al-Jumah's recitation and the mushaf colour layer. Versions before 1.107.0 fetched them from GitHub Pages, the host of this policy</td>
+                <td data-label="What is sent">The audio or font file requested</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-api.boogado.workers.dev</code>, our own server)
                 </td>
-                <td>Cloud sync, only if you turn it on: stores your account and the copy of your app data (section 2)</td>
-                <td>Your account email and name, your app data and your subscription status</td>
+                <td data-label="Purpose">Cloud sync, only if you turn it on: stores your account and the copy of your app data (section 2)</td>
+                <td data-label="What is sent">Your account email and name, your app data and your subscription status</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="Service">
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-api.boogado.workers.dev</code>, our own server)
                 </td>
-                <td>Problem reports and ideas and the replies to them, only when you tap Send, and the check for an answer while a conversation is open (section 2)</td>
-                <td>The report you send: message, screenshots you picked, optional reply email, device line, technical details, random analytics id</td>
+                <td data-label="Purpose">Problem reports and ideas and the replies to them, only when you tap Send, and the check for an answer while a conversation is open (section 2)</td>
+                <td data-label="What is sent">The report you send: message, screenshots you picked, optional reply email, device line, technical details, random analytics id</td>
               </tr>
               <tr>
-                <td><a href="https://telegram.org/privacy" rel="noopener">Telegram</a></td>
-                <td>Delivers each report and reply to a private chat only the developer reads, and stores the pictures. Our server sends them, not your device</td>
-                <td>The same report, and what you write in its conversation</td>
+                <td data-label="Service"><a href="https://telegram.org/privacy" rel="noopener">Telegram</a></td>
+                <td data-label="Purpose">Delivers each report and reply to a private chat only the developer reads, and stores the pictures. Our server sends them, not your device</td>
+                <td data-label="What is sent">The same report, and what you write in its conversation</td>
               </tr>
               <tr>
-                <td><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
-                <td>Subscription status for Support Rafiq</td>
-                <td>Your purchase from the store and a random subscriber id; your account id if you sign in</td>
+                <td data-label="Service"><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
+                <td data-label="Purpose">Subscription status for Support Rafiq</td>
+                <td data-label="What is sent">Your purchase from the store and a random subscriber id; your account id if you sign in</td>
               </tr>
               <tr>
-                <td><a href="https://policies.google.com/privacy" rel="noopener">Google</a> sign-in</td>
-                <td>Signing in to Cloud sync, only if you choose it</td>
-                <td>Google confirms your identity and gives us your email and name</td>
+                <td data-label="Service"><a href="https://policies.google.com/privacy" rel="noopener">Google</a> sign-in</td>
+                <td data-label="Purpose">Signing in to Cloud sync, only if you choose it</td>
+                <td data-label="What is sent">Google confirms your identity and gives us your email and name</td>
               </tr>
               <tr>
-                <td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a> sign-in</td>
-                <td>Signing in to Cloud sync on iPhone, only if you choose it</td>
-                <td>Apple confirms your identity and gives us your email (or a relay address) and name</td>
+                <td data-label="Service"><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a> sign-in</td>
+                <td data-label="Purpose">Signing in to Cloud sync on iPhone, only if you choose it</td>
+                <td data-label="What is sent">Apple confirms your identity and gives us your email (or a relay address) and name</td>
               </tr>
               <tr>
-                <td><a href="https://posthog.com/privacy" rel="noopener">PostHog</a></td>
-                <td>Usage analytics and error tracking, EU region</td>
-                <td>The usage data in section 10</td>
+                <td data-label="Service"><a href="https://posthog.com/privacy" rel="noopener">PostHog</a></td>
+                <td data-label="Purpose">Usage analytics and error tracking, EU region</td>
+                <td data-label="What is sent">The usage data in section 10</td>
               </tr>
               <tr>
-                <td><a href="https://expo.dev/privacy" rel="noopener">Expo</a></td>
-                <td>Over-the-air updates, performance metrics and a copy of the usage events</td>
-                <td>The usage data in section 10, app version, channel and a random per-install id</td>
+                <td data-label="Service"><a href="https://expo.dev/privacy" rel="noopener">Expo</a></td>
+                <td data-label="Purpose">Over-the-air updates, performance metrics and a copy of the usage events</td>
+                <td data-label="What is sent">The usage data in section 10, app version, channel and a random per-install id</td>
               </tr>
               <tr>
-                <td><a href="https://policies.google.com/privacy" rel="noopener">Google Play</a></td>
-                <td>Distribution, in-app updates, the rating dialog, the install referrer</td>
-                <td>Whatever Play needs for a download or an update, on your request</td>
+                <td data-label="Service"><a href="https://policies.google.com/privacy" rel="noopener">Google Play</a></td>
+                <td data-label="Purpose">Distribution, in-app updates, the rating dialog, the install referrer</td>
+                <td data-label="What is sent">Whatever Play needs for a download or an update, on your request</td>
               </tr>
               <tr>
-                <td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a></td>
-                <td>Distribution, the App Store version lookup, the rating dialog, MetricKit diagnostics</td>
-                <td>Whatever Apple needs for a download, and the app's store id for the lookup</td>
+                <td data-label="Service"><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a></td>
+                <td data-label="Purpose">Distribution, the App Store version lookup, the rating dialog, MetricKit diagnostics</td>
+                <td data-label="What is sent">Whatever Apple needs for a download, and the app's store id for the lookup</td>
               </tr>
             </tbody>
           </table>
@@ -1653,74 +1653,74 @@
             </thead>
             <tbody>
               <tr>
-                <td>الموقع التقريبي</td>
-                <td>يُطلب منك</td>
-                <td>مواقيت الصلاة والقبلة في مكانك. أثناء الاستخدام فقط</td>
+                <td data-label="الإذن">الموقع التقريبي</td>
+                <td data-label="يُطلب منك؟">يُطلب منك</td>
+                <td data-label="السبب">مواقيت الصلاة والقبلة في مكانك. أثناء الاستخدام فقط</td>
               </tr>
               <tr>
-                <td>الإشعارات</td>
-                <td>يُطلب منك</td>
-                <td>تنبيهات الأذان وما قبله والصلاة على النبي ﷺ</td>
+                <td data-label="الإذن">الإشعارات</td>
+                <td data-label="يُطلب منك؟">يُطلب منك</td>
+                <td data-label="السبب">تنبيهات الأذان وما قبله والصلاة على النبي ﷺ</td>
               </tr>
               <tr>
-                <td>المنبّهات الدقيقة</td>
-                <td>تلقائي</td>
-                <td>إطلاق تنبيه الصلاة في دقيقته بالضبط، لا وقت ما يشاء النظام</td>
+                <td data-label="الإذن">المنبّهات الدقيقة</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">إطلاق تنبيه الصلاة في دقيقته بالضبط، لا وقت ما يشاء النظام</td>
               </tr>
               <tr>
-                <td>خدمة في المقدمة لتشغيل الوسائط</td>
-                <td>تلقائي</td>
-                <td>استمرار التلاوة والمحاضرات بعد خروجك من التطبيق</td>
+                <td data-label="الإذن">خدمة في المقدمة لتشغيل الوسائط</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">استمرار التلاوة والمحاضرات بعد خروجك من التطبيق</td>
               </tr>
               <tr>
-                <td>تعديل إعدادات الصوت</td>
-                <td>تلقائي</td>
-                <td>إدارة تركيز الصوت، ليخفت التشغيل ويعود بشكل صحيح</td>
+                <td data-label="الإذن">تعديل إعدادات الصوت</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">إدارة تركيز الصوت، ليخفت التشغيل ويعود بشكل صحيح</td>
               </tr>
               <tr>
-                <td>الإنترنت وحالة الشبكة والواي فاي</td>
-                <td>تلقائي</td>
-                <td>جلب المواقيت والتلاوة والترجمات، ومعرفة أنك دون اتصال</td>
+                <td data-label="الإذن">الإنترنت وحالة الشبكة والواي فاي</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">جلب المواقيت والتلاوة والترجمات، ومعرفة أنك دون اتصال</td>
               </tr>
               <tr>
-                <td>الاهتزاز</td>
-                <td>تلقائي</td>
-                <td>الاستجابة اللمسية في العدّادات واللمسات</td>
+                <td data-label="الإذن">الاهتزاز</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">الاستجابة اللمسية في العدّادات واللمسات</td>
               </tr>
               <tr>
-                <td>إبقاء المعالج مستيقظًا</td>
-                <td>تلقائي</td>
-                <td>إتمام إشعار مجدول أو تسليم صوتي قبل أن ينام الجهاز</td>
+                <td data-label="الإذن">إبقاء المعالج مستيقظًا</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">إتمام إشعار مجدول أو تسليم صوتي قبل أن ينام الجهاز</td>
               </tr>
               <tr>
-                <td>التشغيل بعد إعادة التشغيل</td>
-                <td>تلقائي</td>
-                <td>إعادة جدولة منبّهات الصلاة بعد إعادة تشغيل الجهاز</td>
+                <td data-label="الإذن">التشغيل بعد إعادة التشغيل</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">إعادة جدولة منبّهات الصلاة بعد إعادة تشغيل الجهاز</td>
               </tr>
               <tr>
-                <td>إذن عدم الإزعاج</td>
-                <td>تمنحه أنت</td>
-                <td>إسكات الهاتف أثناء الصلاة، إن فعّلت ذلك من إعدادات النظام</td>
+                <td data-label="الإذن">إذن عدم الإزعاج</td>
+                <td data-label="يُطلب منك؟">تمنحه أنت</td>
+                <td data-label="السبب">إسكات الهاتف أثناء الصلاة، إن فعّلت ذلك من إعدادات النظام</td>
               </tr>
               <tr>
-                <td>مصدر التثبيت من جوجل بلاي</td>
-                <td>تلقائي</td>
-                <td>قراءة وسوم الحملة لرابط تثبيت موسوم (القسم ١٠)</td>
+                <td data-label="الإذن">مصدر التثبيت من جوجل بلاي</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">قراءة وسوم الحملة لرابط تثبيت موسوم (القسم ١٠)</td>
               </tr>
               <tr>
-                <td>استقبال رسائل الدفع</td>
-                <td>غير مستخدم</td>
-                <td>تُعلنه مكتبة الإشعارات. رفيق لا يطلب رمز دفع ولا يستقبل رسائل دفع</td>
+                <td data-label="الإذن">استقبال رسائل الدفع</td>
+                <td data-label="يُطلب منك؟">غير مستخدم</td>
+                <td data-label="السبب">تُعلنه مكتبة الإشعارات. رفيق لا يطلب رمز دفع ولا يستقبل رسائل دفع</td>
               </tr>
               <tr>
-                <td>أذونات شارة المشغّل</td>
-                <td>تلقائي</td>
-                <td>رسم عدد على أيقونة التطبيق في المشغّلات التي تدعمه. شكلي فقط</td>
+                <td data-label="الإذن">أذونات شارة المشغّل</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">رسم عدد على أيقونة التطبيق في المشغّلات التي تدعمه. شكلي فقط</td>
               </tr>
               <tr>
-                <td>الرسم فوق التطبيقات الأخرى</td>
-                <td>غير مستخدم</td>
-                <td>
+                <td data-label="الإذن">الرسم فوق التطبيقات الأخرى</td>
+                <td data-label="يُطلب منك؟">غير مستخدم</td>
+                <td data-label="السبب">
                   تُعلنه أدوات React Native التي بُني بها التطبيق. رفيق لا يرسم أي طبقة فوق غيره،
                   وأندرويد لا يمنح هذا الإذن إلا إذا فعّلتَه بنفسك من إعدادات النظام
                 </td>
@@ -1858,147 +1858,147 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="https://aladhan.com" rel="noopener">Aladhan</a></td>
-                <td>مواقيت الصلاة والتقويم الشهري للمواقيت والتاريخ الهجري</td>
-                <td>الإحداثيات والتاريخ وطريقة الحساب</td>
+                <td data-label="الخدمة"><a href="https://aladhan.com" rel="noopener">Aladhan</a></td>
+                <td data-label="الغرض">مواقيت الصلاة والتقويم الشهري للمواقيت والتاريخ الهجري</td>
+                <td data-label="ما يُرسل">الإحداثيات والتاريخ وطريقة الحساب</td>
               </tr>
               <tr>
-                <td><a href="https://www.kacst.gov.sa" rel="noopener">مدينة الملك عبدالعزيز (أم القرى)</a></td>
-                <td>المواقيت الرسمية للأماكن داخل السعودية</td>
-                <td>الإحداثيات والسنة والشهر</td>
+                <td data-label="الخدمة"><a href="https://www.kacst.gov.sa" rel="noopener">مدينة الملك عبدالعزيز (أم القرى)</a></td>
+                <td data-label="الغرض">المواقيت الرسمية للأماكن داخل السعودية</td>
+                <td data-label="ما يُرسل">الإحداثيات والسنة والشهر</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://www.bigdatacloud.com/privacy-and-cookie-policy" rel="noopener"
                     >BigDataCloud</a
                   >
                 </td>
-                <td>تحويل الإحداثيات إلى اسم مدينة</td>
-                <td>الإحداثيات، وبإذنك فقط</td>
+                <td data-label="الغرض">تحويل الإحداثيات إلى اسم مدينة</td>
+                <td data-label="ما يُرسل">الإحداثيات، وبإذنك فقط</td>
               </tr>
               <tr>
-                <td><a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a></td>
-                <td>البحث عن مدينة بالاسم، ومعرفة المنطقة الزمنية لمدينة وُجدت</td>
-                <td>نص المدينة الذي كتبته، أو إحداثيات تلك المدينة</td>
+                <td data-label="الخدمة"><a href="https://open-meteo.com/en/terms" rel="noopener">Open-Meteo</a></td>
+                <td data-label="الغرض">البحث عن مدينة بالاسم، ومعرفة المنطقة الزمنية لمدينة وُجدت</td>
+                <td data-label="ما يُرسل">نص المدينة الذي كتبته، أو إحداثيات تلك المدينة</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener"
                     >OpenStreetMap (Nominatim)</a
                   >
                 </td>
-                <td>البحث عن مدينة بالاسم حين لا يجدها Open-Meteo</td>
-                <td>نص المدينة الذي كتبته</td>
+                <td data-label="الغرض">البحث عن مدينة بالاسم حين لا يجدها Open-Meteo</td>
+                <td data-label="ما يُرسل">نص المدينة الذي كتبته</td>
               </tr>
               <tr>
-                <td><a href="https://alquran.cloud" rel="noopener">AlQuran Cloud</a></td>
-                <td>ترجمات القرآن</td>
-                <td>رقم السورة ومعرّف النسخة</td>
+                <td data-label="الخدمة"><a href="https://alquran.cloud" rel="noopener">AlQuran Cloud</a></td>
+                <td data-label="الغرض">ترجمات القرآن</td>
+                <td data-label="ما يُرسل">رقم السورة ومعرّف النسخة</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://quran.com/privacy" rel="noopener">مؤسسة القرآن</a>
                   (<code>api.quran.com</code> وخطوط المصحف)
                 </td>
-                <td>توقيتات الكلمات وخطوط صفحات المصحف</td>
-                <td>معرّف القارئ ورقم السورة ورقم الصفحة</td>
+                <td data-label="الغرض">توقيتات الكلمات وخطوط صفحات المصحف</td>
+                <td data-label="ما يُرسل">معرّف القارئ ورقم السورة ورقم الصفحة</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://islamic.network" rel="noopener">شبكة Islamic Network</a> و
                   <a href="https://everyayah.com" rel="noopener">everyayah.com</a>
                 </td>
-                <td>صوت التلاوة لكل آية</td>
-                <td>مسار الملف الصوتي المطلوب</td>
+                <td data-label="الغرض">صوت التلاوة لكل آية</td>
+                <td data-label="ما يُرسل">مسار الملف الصوتي المطلوب</td>
               </tr>
               <tr>
-                <td><a href="https://mp3quran.net" rel="noopener">mp3quran.net</a> (<code>cdn.mp3quran.net</code> و<code>backup.qurango.net</code>)</td>
-                <td>صوت التلاوة وإذاعات القرآن</td>
-                <td>الملف أو الإذاعة المطلوبة</td>
+                <td data-label="الخدمة"><a href="https://mp3quran.net" rel="noopener">mp3quran.net</a> (<code>cdn.mp3quran.net</code> و<code>backup.qurango.net</code>)</td>
+                <td data-label="الغرض">صوت التلاوة وإذاعات القرآن</td>
+                <td data-label="ما يُرسل">الملف أو الإذاعة المطلوبة</td>
               </tr>
               <tr>
-                <td><a href="https://www.radiojar.com" rel="noopener">Radiojar</a></td>
-                <td>إذاعات القرآن</td>
-                <td>الإذاعة المطلوبة</td>
+                <td data-label="الخدمة"><a href="https://www.radiojar.com" rel="noopener">Radiojar</a></td>
+                <td data-label="الغرض">إذاعات القرآن</td>
+                <td data-label="ما يُرسل">الإذاعة المطلوبة</td>
               </tr>
               <tr>
-                <td><a href="https://archive.org/about/terms" rel="noopener">أرشيف الإنترنت</a></td>
-                <td>المكتبة الصوتية وصور الأغلفة</td>
-                <td>العنصر والملف المطلوب</td>
+                <td data-label="الخدمة"><a href="https://archive.org/about/terms" rel="noopener">أرشيف الإنترنت</a></td>
+                <td data-label="الغرض">المكتبة الصوتية وصور الأغلفة</td>
+                <td data-label="ما يُرسل">العنصر والملف المطلوب</td>
               </tr>
               <tr>
-                <td><a href="https://anchor.fm" rel="noopener">Anchor</a> و<a href="https://soundcloud.com" rel="noopener">SoundCloud</a> و<a href="https://www.spreaker.com" rel="noopener">Spreaker</a></td>
-                <td>المجموعات الصوتية المأخوذة من البودكاست</td>
-                <td>ملف الحلقة المطلوب</td>
+                <td data-label="الخدمة"><a href="https://anchor.fm" rel="noopener">Anchor</a> و<a href="https://soundcloud.com" rel="noopener">SoundCloud</a> و<a href="https://www.spreaker.com" rel="noopener">Spreaker</a></td>
+                <td data-label="الغرض">المجموعات الصوتية المأخوذة من البودكاست</td>
+                <td data-label="ما يُرسل">ملف الحلقة المطلوب</td>
               </tr>
               <tr>
-                <td><a href="https://openfreemap.org/privacy/" rel="noopener">OpenFreeMap</a></td>
-                <td>خريطة شاشة المساجد القريبة</td>
-                <td>مربّعات الخريطة الظاهرة على الشاشة</td>
+                <td data-label="الخدمة"><a href="https://openfreemap.org/privacy/" rel="noopener">OpenFreeMap</a></td>
+                <td data-label="الغرض">خريطة شاشة المساجد القريبة</td>
+                <td data-label="ما يُرسل">مربّعات الخريطة الظاهرة على الشاشة</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-cdn.boogado.workers.dev</code>، خادمنا)
                 </td>
-                <td>صوت الأذكار والأدعية وتلاوة سعود آل جمعة وطبقة تلوين المصحف. والإصدارات قبل 1.107.0 كانت تجلبها من GitHub Pages، مضيف هذه السياسة</td>
-                <td>الملف الصوتي أو الخط المطلوب</td>
+                <td data-label="الغرض">صوت الأذكار والأدعية وتلاوة سعود آل جمعة وطبقة تلوين المصحف. والإصدارات قبل 1.107.0 كانت تجلبها من GitHub Pages، مضيف هذه السياسة</td>
+                <td data-label="ما يُرسل">الملف الصوتي أو الخط المطلوب</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-api.boogado.workers.dev</code>، خادمنا)
                 </td>
-                <td>المزامنة السحابية، فقط إن فعّلتَها: تحفظ حسابك ونسخة بيانات تطبيقك (القسم ٢)</td>
-                <td>بريد حسابك واسمك وبيانات تطبيقك وحال اشتراكك</td>
+                <td data-label="الغرض">المزامنة السحابية، فقط إن فعّلتَها: تحفظ حسابك ونسخة بيانات تطبيقك (القسم ٢)</td>
+                <td data-label="ما يُرسل">بريد حسابك واسمك وبيانات تطبيقك وحال اشتراكك</td>
               </tr>
               <tr>
-                <td>
+                <td data-label="الخدمة">
                   <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>
                   (<code>rafiq-api.boogado.workers.dev</code>، خادمنا)
                 </td>
-                <td>بلاغات المشكلات والاقتراحات والردود عليها، فقط حين تضغط إرسال، والبحث عن الرد ما دامت المحادثة مفتوحة (القسم ٢)</td>
-                <td>البلاغ الذي ترسله: الرسالة، ولقطات الشاشة التي اخترتها، وبريد الرد إن أضفته، وسطر الجهاز، والتفاصيل التقنية، والمعرّف العشوائي للتحليلات</td>
+                <td data-label="الغرض">بلاغات المشكلات والاقتراحات والردود عليها، فقط حين تضغط إرسال، والبحث عن الرد ما دامت المحادثة مفتوحة (القسم ٢)</td>
+                <td data-label="ما يُرسل">البلاغ الذي ترسله: الرسالة، ولقطات الشاشة التي اخترتها، وبريد الرد إن أضفته، وسطر الجهاز، والتفاصيل التقنية، والمعرّف العشوائي للتحليلات</td>
               </tr>
               <tr>
-                <td><a href="https://telegram.org/privacy" rel="noopener">تيليجرام</a></td>
-                <td>يوصل كل بلاغ وكل رد إلى محادثة خاصة لا يقرؤها إلا المطوّر، ويحفظ الصور. خادمنا يرسلها، لا جهازك</td>
-                <td>البلاغ نفسه، وما تكتبه في محادثته</td>
+                <td data-label="الخدمة"><a href="https://telegram.org/privacy" rel="noopener">تيليجرام</a></td>
+                <td data-label="الغرض">يوصل كل بلاغ وكل رد إلى محادثة خاصة لا يقرؤها إلا المطوّر، ويحفظ الصور. خادمنا يرسلها، لا جهازك</td>
+                <td data-label="ما يُرسل">البلاغ نفسه، وما تكتبه في محادثته</td>
               </tr>
               <tr>
-                <td><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
-                <td>حال الاشتراك في ادعم رفيق</td>
-                <td>مشترياتك من المتجر ومعرّف مشترك عشوائي، ومعرّف حسابك إن سجّلت الدخول</td>
+                <td data-label="الخدمة"><a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a></td>
+                <td data-label="الغرض">حال الاشتراك في ادعم رفيق</td>
+                <td data-label="ما يُرسل">مشترياتك من المتجر ومعرّف مشترك عشوائي، ومعرّف حسابك إن سجّلت الدخول</td>
               </tr>
               <tr>
-                <td>تسجيل الدخول عبر <a href="https://policies.google.com/privacy" rel="noopener">جوجل</a></td>
-                <td>الدخول إلى المزامنة السحابية، فقط إن اخترته</td>
-                <td>تؤكد جوجل هويتك وتعطينا بريدك واسمك</td>
+                <td data-label="الخدمة">تسجيل الدخول عبر <a href="https://policies.google.com/privacy" rel="noopener">جوجل</a></td>
+                <td data-label="الغرض">الدخول إلى المزامنة السحابية، فقط إن اخترته</td>
+                <td data-label="ما يُرسل">تؤكد جوجل هويتك وتعطينا بريدك واسمك</td>
               </tr>
               <tr>
-                <td>تسجيل الدخول عبر <a href="https://www.apple.com/legal/privacy/" rel="noopener">أبل</a></td>
-                <td>الدخول إلى المزامنة السحابية على آيفون، فقط إن اخترته</td>
-                <td>تؤكد أبل هويتك وتعطينا بريدك (أو عنوانًا وسيطًا) واسمك</td>
+                <td data-label="الخدمة">تسجيل الدخول عبر <a href="https://www.apple.com/legal/privacy/" rel="noopener">أبل</a></td>
+                <td data-label="الغرض">الدخول إلى المزامنة السحابية على آيفون، فقط إن اخترته</td>
+                <td data-label="ما يُرسل">تؤكد أبل هويتك وتعطينا بريدك (أو عنوانًا وسيطًا) واسمك</td>
               </tr>
               <tr>
-                <td><a href="https://posthog.com/privacy" rel="noopener">PostHog</a></td>
-                <td>قياسات الاستخدام وتتبّع الأخطاء، منطقة الاتحاد الأوروبي</td>
-                <td>بيانات الاستخدام في القسم ١٠</td>
+                <td data-label="الخدمة"><a href="https://posthog.com/privacy" rel="noopener">PostHog</a></td>
+                <td data-label="الغرض">قياسات الاستخدام وتتبّع الأخطاء، منطقة الاتحاد الأوروبي</td>
+                <td data-label="ما يُرسل">بيانات الاستخدام في القسم ١٠</td>
               </tr>
               <tr>
-                <td><a href="https://expo.dev/privacy" rel="noopener">Expo</a></td>
-                <td>التحديثات الفورية ومقاييس الأداء ونسخة من أحداث الاستخدام</td>
-                <td>بيانات الاستخدام في القسم ١٠ وإصدار التطبيق والقناة ومعرّف عشوائي لكل تثبيت</td>
+                <td data-label="الخدمة"><a href="https://expo.dev/privacy" rel="noopener">Expo</a></td>
+                <td data-label="الغرض">التحديثات الفورية ومقاييس الأداء ونسخة من أحداث الاستخدام</td>
+                <td data-label="ما يُرسل">بيانات الاستخدام في القسم ١٠ وإصدار التطبيق والقناة ومعرّف عشوائي لكل تثبيت</td>
               </tr>
               <tr>
-                <td><a href="https://policies.google.com/privacy" rel="noopener">جوجل بلاي</a></td>
-                <td>التوزيع والتحديث داخل التطبيق ونافذة التقييم ومصدر التثبيت</td>
-                <td>ما يحتاجه بلاي للتنزيل أو التحديث، بناءً على طلبك</td>
+                <td data-label="الخدمة"><a href="https://policies.google.com/privacy" rel="noopener">جوجل بلاي</a></td>
+                <td data-label="الغرض">التوزيع والتحديث داخل التطبيق ونافذة التقييم ومصدر التثبيت</td>
+                <td data-label="ما يُرسل">ما يحتاجه بلاي للتنزيل أو التحديث، بناءً على طلبك</td>
               </tr>
               <tr>
-                <td><a href="https://www.apple.com/legal/privacy/" rel="noopener">أبل</a></td>
-                <td>التوزيع وبحث إصدار App Store ونافذة التقييم وتشخيصات MetricKit</td>
-                <td>ما تحتاجه أبل للتنزيل، ومعرّف التطبيق في المتجر للبحث</td>
+                <td data-label="الخدمة"><a href="https://www.apple.com/legal/privacy/" rel="noopener">أبل</a></td>
+                <td data-label="الغرض">التوزيع وبحث إصدار App Store ونافذة التقييم وتشخيصات MetricKit</td>
+                <td data-label="ما يُرسل">ما تحتاجه أبل للتنزيل، ومعرّف التطبيق في المتجر للبحث</td>
               </tr>
             </tbody>
           </table>

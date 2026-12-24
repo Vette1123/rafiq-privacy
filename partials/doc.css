@@ -38,6 +38,19 @@ html[lang="ar"] .toc h2 { letter-spacing: 0; text-transform: none; font-family: 
 .table-scroll { overflow-x: auto; margin-top: 18px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--panel) 86%, transparent); }
 .table-scroll table { margin: 0; min-width: 560px; }
 .prose th, .prose td { padding: 12px 16px; }
+/* A phone: one labelled card per row. The labels are the header cells, copied onto each cell by
+   scripts/partials.mjs labelCells, so no column hides behind a sideways scroll. */
+@media (max-width: 620px) {
+  .table-scroll { overflow: visible; border: 0; background: none; margin-top: 14px; }
+  .table-scroll table, .table-scroll tbody, .table-scroll tr, .table-scroll td { display: block; min-width: 0; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose .table-scroll caption { display: block; padding: 0 0 12px; }
+  .table-scroll tr { margin-top: 12px; padding: 6px 0; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--panel) 86%, transparent); }
+  .table-scroll tr:first-child { margin-top: 0; }
+  .prose .table-scroll td { padding: 8px 18px; border: 0; }
+  .table-scroll td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--faint); }
+  .table-scroll td:first-child { color: var(--ink); font-weight: 600; }
+}
 .prose thead th { font-size: 13px; letter-spacing: 0.04em; color: var(--faint); border-bottom: 1px solid var(--line); }
 .prose tbody tr:last-child td { border-bottom: 0; }
 .prose caption { caption-side: top; text-align: start; color: var(--faint); font-size: 14px; padding: 14px 16px 0; }

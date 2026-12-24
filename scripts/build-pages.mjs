@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyPartials, css, localImages, SITE } from './partials.mjs';
+import { applyPartials, css, labelCells, localImages, SITE } from './partials.mjs';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = {
@@ -23,7 +23,7 @@ for (const [dir, footer] of [["features", "footer.ar.html"], ["reciters", "foote
 }
 
 const build = (html, require) =>
-  applyPartials(html, { require }).replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => `<style>${css(c)}</style>`);
+  labelCells(applyPartials(html, { require })).replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => `<style>${css(c)}</style>`);
 
 const check = process.argv.includes('--check');
 const stale = [];

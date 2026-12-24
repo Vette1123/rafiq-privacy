@@ -2,6 +2,7 @@
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-25 | [Phone tables are one card per row](2026-12-25-phone-tables-as-cards.md) | A fix in one privacy repo is owed to the other three; open the screenshot, passing checks missed a broken caption. |
 | 2026-12-24 | [The header's Download opened another page](2026-12-24-download-went-to-a-page.md) | 59 of 132 phone visits that tapped it never reached a store; it now takes the page's own badge link. Read the taps that are not conversions. |
 | 2026-12-23 | [Adhkar text pages](2026-12-23-adhkar-text-pages.md) | A new page family gets a link from `/go` and `/go-ar` the day it ships; hand-kept JSON is edited in place |
 | 2026-12-22 | [Policy date in step](2026-12-22-policy-date-in-step.md) | A policy edit moves three dates; `check:legal` in portfolio-v1 compares them. |
