@@ -68,9 +68,9 @@ export function labelCells(html) {
     if (!heads.length) return table;
     return table.replace(/<tr>[\s\S]*?<\/tr>/g, (row) => {
       let i = 0;
-      return row.replace(/<td((?:\s[^>]*)?)>/g, (td, attrs) => {
+      return row.replace(/<t([dh])((?:\s[^>]*)?)>/g, (cell, kind, attrs) => {
         const label = heads[i++];
-        return /data-label/.test(attrs) || !label ? td : `<td${attrs} data-label="${label.replaceAll('"', '&quot;')}">`;
+        return kind === 'h' || /data-label/.test(attrs) || !label ? cell : `<td${attrs} data-label="${label.replaceAll('"', '&quot;')}">`;
       });
     });
   });

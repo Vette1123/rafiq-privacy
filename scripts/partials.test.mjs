@@ -340,6 +340,9 @@ test('labelCells copies each header cell onto the cells under it', async () => {
   assert.match(out, /<td data-label="Data">A<\/td>/);
   assert.match(out, /<td class="x" data-label="Where">B<\/td>/);
   assert.equal(labelCells(out), out, 'idempotent');
+  // A row heading fills the first column: skipped, every label after it named the column before.
+  const headed = labelCells('<table><thead><tr><th scope="col">City</th><th scope="col">Qibla</th></tr></thead><tbody><tr><th scope="row">Cairo</th><td>136</td></tr></tbody></table>');
+  assert.match(headed, /<th scope="row">Cairo<\/th><td data-label="Qibla">136<\/td>/);
 });
 
 test('doc: tables stack into labelled cards on a phone, and every built table carries its labels', async () => {
