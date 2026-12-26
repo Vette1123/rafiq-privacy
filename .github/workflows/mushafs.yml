@@ -40,11 +40,11 @@ jobs:
       matrix:
         book: ${{ fromJSON(inputs.books || '["madani1441","warsh","qaloun","douri","shubah","naskh15","taj16"]') }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: cdn/package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
