@@ -17,7 +17,7 @@ const walk = (d) =>
   });
 const files = [
   ...fs.readdirSync(repo).filter((f) => f.endsWith('.html') && !f.includes('template')),
-  ...['features', 'reciters', 'threads-callback'].flatMap(walk),
+  ...['features', 'ramadan', 'reciters', 'threads-callback'].flatMap(walk),
 ];
 const problems = [];
 const bad = (f, m) => problems.push(`${f}: ${m}`);
@@ -75,18 +75,18 @@ for (const f of files) {
   }
   const flat = types.flat();
   if (/^(go|go-ar)\.html$/.test(f) && !flat.some((t) => /Application/.test(t))) bad(f, 'install page lacks SoftwareApplication JSON-LD');
-  if (/^(features|reciters)\//.test(f) && !f.endsWith('index.html') && !flat.includes('BreadcrumbList')) bad(f, 'deep page lacks BreadcrumbList');
+  if (/^(features|ramadan|reciters)\//.test(f) && !f.endsWith('index.html') && !flat.includes('BreadcrumbList')) bad(f, 'deep page lacks BreadcrumbList');
   if (flat.includes('FAQPage') && !/<details|class="faq/i.test(h)) bad(f, 'FAQPage JSON-LD without a visible FAQ');
   for (const m of h.matchAll(/<link rel="alternate"[^>]*hreflang="([^"]+)"[^>]*>/g)) {
     const href = attr(m[0], 'href');
     if (href) hreflangs.push({ f, lang: m[1], href });
   }
-  // Every feature and reciter page has an English twin (features/en/x) and says so in all three hreflangs.
-  if (/^(features|reciters)\//.test(f)) {
+  // Every feature, Ramadan and reciter page has an English twin (features/en/x) and says so in all three hreflangs.
+  if (/^(features|ramadan|reciters)\//.test(f)) {
     const tags = [...h.matchAll(/<link rel="alternate"[^>]*hreflang="([^"]+)"/g)].map((m) => m[1]);
     for (const l of ['ar', 'en', 'x-default']) if (!tags.includes(l)) bad(f, `no hreflang ${l}`);
-    const en = /^(features|reciters)\/en(\/|$)/.test(f);
-    const twin = en ? f.replace(/^(features|reciters)\/en\//, '$1/') : f.replace(/^(features|reciters)\//, '$1/en/');
+    const en = /^(features|ramadan|reciters)\/en(\/|$)/.test(f);
+    const twin = en ? f.replace(/^(features|ramadan|reciters)\/en\//, '$1/') : f.replace(/^(features|ramadan|reciters)\//, '$1/en/');
     if (!fs.existsSync(path.join(repo, twin))) bad(f, `no twin page ${twin}`);
     if (!new RegExp(`<html[^>]*lang="${en ? 'en' : 'ar'}"`).test(h)) bad(f, `html lang should be ${en ? 'en' : 'ar'}`);
   }

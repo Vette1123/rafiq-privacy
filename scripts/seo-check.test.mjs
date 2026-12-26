@@ -8,6 +8,12 @@ import { fileURLToPath } from 'node:url';
 test('every indexable page passes the SEO and link check', () => {
   const r = spawnSync(process.execPath, [fileURLToPath(new URL('./seo-check.mjs', import.meta.url))], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
+  // The 74 Ramadan pages went unchecked until 26 Dec 2026: their folder was never on the list.
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const pages = fs.readdirSync(root, { recursive: true })
+    .map((f) => f.replaceAll('\\', '/'))
+    .filter((f) => f.endsWith('.html') && !f.includes('template') && !/^(partials|\.claude|node_modules)\//.test(f));
+  assert.equal(Number(r.stdout.match(/(\d+) pages checked/)?.[1]), pages.length, 'seo-check skips a folder of pages');
 });
 
 test('the footer sends sibling apps to their own domain root with the source tag, never /go', () => {
@@ -19,9 +25,9 @@ test('the footer sends sibling apps to their own domain root with the source tag
   }
 });
 
-test('every feature and reciter page has an English twin that names it back', () => {
+test('every feature, Ramadan and reciter page has an English twin that names it back', () => {
   const dir = fileURLToPath(new URL('..', import.meta.url));
-  for (const d of ['features', 'reciters']) {
+  for (const d of ['features', 'ramadan', 'reciters']) {
     const ar = fs.readdirSync(`${dir}${d}`).filter((f) => f.endsWith('.html'));
     const en = fs.readdirSync(`${dir}${d}/en`).filter((f) => f.endsWith('.html'));
     assert.deepEqual(en.sort(), ar.sort(), `${d}/en must mirror ${d}/`);
