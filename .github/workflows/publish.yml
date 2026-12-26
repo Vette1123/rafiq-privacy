@@ -1,0 +1,18 @@
+# Dates the pages in lastmod.json, then publishes GitHub Pages once. The how and why:
+# Vette1123/masareef-privacy .github/workflows/publish-site.yml, shared by the four app sites.
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+# Never cancelled mid-way: a half-finished publish leaves the old site up.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  site:
+    uses: Vette1123/masareef-privacy/.github/workflows/publish-site.yml@main

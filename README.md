@@ -162,7 +162,7 @@ activity recognition, and background location. `ACCESS_FINE_LOCATION`, `RECORD_A
 
 ## Maintaining it
 
-There is no build step. Edit the HTML, commit, push. GitHub Pages serves `main`.
+There is no build step. Edit the HTML, commit, push. `publish.yml` dates the pages and publishes `main` to GitHub Pages.
 
 When the app changes, the policy changes in the same session as the feature, not later:
 
