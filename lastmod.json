@@ -1,6 +1,6 @@
 {
  "404.html": "2026-11-06",
- "delete-account.html": "2026-11-23",
+ "delete-account.html": "2026-12-27",
  "features/adhkar.html": "2026-12-25",
  "features/after-prayer-adhkar.html": "2026-12-23",
  "features/en/adhkar.html": "2026-12-25",
@@ -34,7 +34,7 @@
  "go-ar.html": "2026-12-23",
  "go.html": "2026-12-23",
  "go.template.html": "2026-11-12",
- "index.html": "2026-12-24",
+ "index.html": "2026-12-27",
  "partials/footer.ar.html": "2026-12-17",
  "partials/footer.en.html": "2026-12-17",
  "partials/head.html": "2026-11-06",
