@@ -187,7 +187,7 @@
                 put(box.querySelector(".unit"), x ? word(x) : "");
                 put(box.querySelector(".on"), aim[3]);
               }
-              document.querySelectorAll("[data-day]").forEach(function (td) { var x = left(+td.dataset.day); put(td, cell(x)); td.classList.toggle("gone", x < 0); });
+              document.querySelectorAll("[data-day]").forEach(function (td) { var x = left(+td.dataset.day); if (x < 0 && td.dataset.last && left(+td.dataset.last) >= 0) x = 0; put(td, cell(x)); td.classList.toggle("gone", x < 0); });
               document.querySelectorAll(".hdates").forEach(function (t) { t.classList.add("live"); });
             }
             run();
@@ -274,6 +274,7 @@
           <li><a href="/projects/rafiq/features/hijri-calendar">تذكيرات الصيام</a>: عليك قضاء قبل رمضان؟ اختر أيامك، وينبّهك رفيق قبل الفجر في كل يوم منها.</li>
           <li><a href="/projects/rafiq/features/prayer-times">مواقيت الصلاة والأذان</a> محسوبة على هاتفك دون إنترنت، ومنها موعد الإفطار كل يوم.</li>
           <li><a href="/projects/rafiq/features/quran-khatma">جدول ختم القرآن</a>: كم صفحة كل يوم وبعد كل صلاة لتختم في رمضان أو قبله.</li>
+          <li><a href="/projects/rafiq/features/shaban-countdown">كم باقي على شعبان</a>: وموعد ليلة النصف منه، وأيام البيض فيه.</li>
           <li><a href="/projects/rafiq/reciters">المصحف بصوت من تحب</a>: اختر قارئًا لختمة رمضان، واسمع القرآن كاملًا آيةً بآية.</li>
         </ul>
       </section>

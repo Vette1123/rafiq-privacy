@@ -187,7 +187,7 @@
                 put(box.querySelector(".unit"), x ? word(x) : "");
                 put(box.querySelector(".on"), aim[3]);
               }
-              document.querySelectorAll("[data-day]").forEach(function (td) { var x = left(+td.dataset.day); put(td, cell(x)); td.classList.toggle("gone", x < 0); });
+              document.querySelectorAll("[data-day]").forEach(function (td) { var x = left(+td.dataset.day); if (x < 0 && td.dataset.last && left(+td.dataset.last) >= 0) x = 0; put(td, cell(x)); td.classList.toggle("gone", x < 0); });
               document.querySelectorAll(".hdates").forEach(function (t) { t.classList.add("live"); });
             }
             run();
@@ -274,6 +274,7 @@
           <li><a href="/projects/rafiq/features/en/hijri-calendar">Fasting reminders</a>: days to make up before Ramadan? Pick them, and Rafiq reminds you before Fajr on each one.</li>
           <li><a href="/projects/rafiq/features/en/prayer-times">Prayer times and adhan</a> worked out on your phone without internet, the time of iftar among them.</li>
           <li><a href="/projects/rafiq/features/en/quran-khatma">A plan to finish the Qur'an</a>: the pages for each day and after each prayer, in Ramadan or before it.</li>
+          <li><a href="/projects/rafiq/features/en/shaban-countdown">Days until Sha'ban</a>: with the date of mid-Sha'ban night and its white days.</li>
           <li><a href="/projects/rafiq/reciters/en">The Qur'an in the voice you like</a>: choose a reciter for your Ramadan khatma and hear the whole mushaf, ayah by ayah.</li>
         </ul>
       </section>
