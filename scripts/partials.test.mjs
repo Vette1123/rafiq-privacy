@@ -151,7 +151,7 @@ test('theme: hero layers fade in from their top edge, and nothing in the header 
 // <body>; inside a header-only .wrap it would scroll away like before.
 test('header: every page puts it straight in <body>, sticky, with the Contents clear of it', () => {
   for (const f of PAGES) {
-    assert.match(readPage(f), /<body[^>]*>\s*(<a class="skip"[^>]*>[^<]*<\/a>\s*)?<!--partial:header\.html-->/, `${f}: header is not a direct child of <body>`);
+    assert.match(readPage(f), /<body[^>]*>\s*(<a class="skip"[^>]*>[^<]*<\/a>\s*)*<!--partial:header\.html-->/, `${f}: header is not a direct child of <body>`);
   }
   const theme = readPartial('theme.css');
   assert.match(theme, /\.top \{ position: sticky; top: 0;/);

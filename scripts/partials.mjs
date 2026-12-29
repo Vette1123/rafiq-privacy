@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { oneLanguage } from './one-language.mjs';
 
 export const PARTIALS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'partials');
 // What every page carries, install page included: the look, the one header (both languages) and
@@ -35,7 +36,7 @@ export function applyPartials(html, { dir = PARTIALS, require = [] } = {}) {
   });
   const missing = require.filter((n) => !seen.has(n));
   if (missing.length) throw new Error(`page has no <!--partial:${missing[0]}--> marker (needs: ${missing.join(', ')})`);
-  return markCurrent(out);
+  return markCurrent(oneLanguage(out));
 }
 
 // The shared nav and footer mark the page they sit on, read from its canonical: "page" on
@@ -45,7 +46,7 @@ export function markCurrent(html) {
   const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (!canon || /name="robots" content="[^"]*noindex/.test(html)) return html;
   const mark = (a, href, section) => {
-    if (href === canon) return `${a} aria-current="page"`;
+    if (href === canon || href === `${canon}#ar`) return `${a} aria-current="page"`;
     if (section && canon.startsWith(href + '/')) return `${a} aria-current="true"`;
     return a;
   };

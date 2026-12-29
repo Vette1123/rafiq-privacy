@@ -4,3 +4,4 @@
    The header (both languages, every page) hides its other half in theme.css. */
 html:not([lang="ar"]) #doc-ar, html[lang="ar"] #doc-en,
 html:not([lang="ar"]) #foot-ar, html[lang="ar"] #foot-en { display: none; }
+html:not([lang="ar"]) .skip[lang="ar"], html[lang="ar"] .skip[lang="en"] { display: none; }
