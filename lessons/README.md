@@ -35,3 +35,4 @@
 | 2026-12-09 | [cf CLI migration](2026-12-09-cf-cli-migration.md) | A config.json beside a Worker makes cf run hugo; read what cf deploy delegates to. |
 | 2026-12-14 | [The CDN Worker shares the manifest, never the read](2026-12-14-cdn-orphaned-manifest-promise.md) | Never keep a pending promise in module scope in a Worker; cache the resolved value. |
 | 2026-12-27 | [The weekly recovery copy](2026-12-27-weekly-recovery-copy.md) | Said on the page before the first copy is kept; every page that promises a deletion time says it, in both languages |
+| 2026-12-29 | [One page, one language](2026-12-29-one-page-one-language.md) | The way to the other language is the switch, never a link in a list; a check reads every page for text in the wrong language. |

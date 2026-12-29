@@ -30,7 +30,9 @@
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
-    if (/^#ar-/.test(location.hash)) return "ar";
+    // #ar: the policy link in the Arabic menu and footer. Without it an Arabic page sent a reader whose
+    // browser is in English to the English policy.
+    if (/^#ar(-|$)/.test(location.hash)) return "ar";
     if (/^#en-/.test(location.hash)) return "en";
     var saved = stored();
     if (saved === "ar" || saved === "en") return saved;

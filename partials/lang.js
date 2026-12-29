@@ -37,6 +37,8 @@
       return;
     }
     apply(lang);
+    // The address may still name the other language's section (#ar, #delete-ar): a reload would undo the choice.
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     document.dispatchEvent(new Event("langchange"));
   }
 

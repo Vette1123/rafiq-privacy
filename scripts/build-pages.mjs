@@ -18,12 +18,13 @@ const PAGES = {
 };
 
 // The generated Arabic pages (made in the app repo; the English ones under */en) carry the same footer markers: refresh them too.
-for (const [dir, footer] of [["features", "footer.ar.html"], ["reciters", "footer.ar.html"], ["features/en", "footer.en.html"], ["reciters/en", "footer.en.html"]]) {
+for (const [dir, footer] of [["features", "footer.ar.html"], ["reciters", "footer.ar.html"], ["features/en", "footer.en.html"], ["ramadan", "footer.ar.html"], ["ramadan/en", "footer.en.html"], ["reciters/en", "footer.en.html"]]) {
   for (const f of fs.readdirSync(path.join(repo, dir)).filter((n) => n.endsWith('.html'))) PAGES[`${dir}/${f}`] = [...SITE, footer];
 }
 
-const build = (html, require) =>
-  labelCells(applyPartials(html, { require })).replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => `<style>${css(c)}</style>`);
+// The Ramadan tables have no stacked phone layout, and their generator writes no labels.
+const build = (html, require, label) =>
+  label(applyPartials(html, { require })).replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => `<style>${css(c)}</style>`);
 
 const check = process.argv.includes('--check');
 const stale = [];
@@ -32,7 +33,7 @@ for (const [file, require] of Object.entries(PAGES)) {
   // A Windows checkout holds CRLF (core.autocrlf); compare as git stores it, or every page reads stale.
   const old = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
   // localImages: reciter and feature pages load images from whichever host served them (partials.mjs says why).
-  const next = localImages(build(old, require), file);
+  const next = localImages(build(old, require, file.startsWith('ramadan/') ? (h) => h : labelCells), file);
   if (next === old) continue;
   stale.push(file);
   if (!check) fs.writeFileSync(p, next);
