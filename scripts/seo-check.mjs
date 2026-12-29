@@ -39,7 +39,8 @@ for (const f of files) {
   if (/mohamedgado\.com\/projects\/(masareef|nafis)\/go/.test(h)) bad(f, 'sibling-app link uses /go (use the app domain root + ?s=rafiq-site)');
   if (/(masareef|nafis)\.mohamedgado\.com\/(?!\?s=rafiq-site)/.test(h)) bad(f, 'sibling-app link without ?s=rafiq-site');
   if (/github\.io\/(masareef|nafis)/.test(h)) bad(f, 'sibling-app link on github.io');
-  if (!/<html[^>]*lang="(ar|en)"/.test(h) || !/<html[^>]*dir="(rtl|ltr)"/.test(h)) bad(f, 'html lang/dir missing');
+  // French is served under ramadan/fr/ only.
+  if (!(f.startsWith('ramadan/fr/') ? /<html[^>]*lang="fr"/ : /<html[^>]*lang="(ar|en)"/).test(h) || !/<html[^>]*dir="(rtl|ltr)"/.test(h)) bad(f, 'html lang/dir missing');
   if (!title) bad(f, 'no <title>');
   if (noindex) {
     if (f !== '404.html' && f !== 'threads-callback/index.html') bad(f, 'unexpected noindex');
@@ -85,10 +86,17 @@ for (const f of files) {
   if (/^(features|ramadan|reciters)\//.test(f)) {
     const tags = [...h.matchAll(/<link rel="alternate"[^>]*hreflang="([^"]+)"/g)].map((m) => m[1]);
     for (const l of ['ar', 'en', 'x-default']) if (!tags.includes(l)) bad(f, `no hreflang ${l}`);
-    const en = /^(features|ramadan|reciters)\/en(\/|$)/.test(f);
-    const twin = en ? f.replace(/^(features|ramadan|reciters)\/en\//, '$1/') : f.replace(/^(features|ramadan|reciters)\//, '$1/en/');
-    if (!fs.existsSync(path.join(repo, twin))) bad(f, `no twin page ${twin}`);
-    if (!new RegExp(`<html[^>]*lang="${en ? 'en' : 'ar'}"`).test(h)) bad(f, `html lang should be ${en ? 'en' : 'ar'}`);
+    if (f.startsWith('ramadan/fr/')) {
+      if (!tags.includes('fr')) bad(f, 'no hreflang fr');
+      for (const twin of [f.replace('ramadan/fr/', 'ramadan/'), f.replace('ramadan/fr/', 'ramadan/en/')]) {
+        if (!fs.existsSync(path.join(repo, twin))) bad(f, `no twin page ${twin}`);
+      }
+    } else {
+      const en = /^(features|ramadan|reciters)\/en(\/|$)/.test(f);
+      const twin = en ? f.replace(/^(features|ramadan|reciters)\/en\//, '$1/') : f.replace(/^(features|ramadan|reciters)\//, '$1/en/');
+      if (!fs.existsSync(path.join(repo, twin))) bad(f, `no twin page ${twin}`);
+      if (!new RegExp(`<html[^>]*lang="${en ? 'en' : 'ar'}"`).test(h)) bad(f, `html lang should be ${en ? 'en' : 'ar'}`);
+    }
   }
   for (const m of h.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt="/.test(m[0])) bad(f, `img without alt: ${m[0].slice(0, 80)}`);
