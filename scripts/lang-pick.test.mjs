@@ -67,3 +67,9 @@ test('a crawler gets the served language and never a remembered one', () => {
 test('the language a page resolves is remembered for the next page', () => {
   assert.equal(load({ lang: 'en', locale: 'ar-EG' }).session['rafiq-privacy-shown'], 'ar');
 });
+
+// 29 Dec 2026: the Arabic menu and footer began to link privacy#ar, and nothing on the page had that id.
+test('the policy has the #ar anchor the Arabic links point at', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<[a-z]+[^>]*\sid="ar"/);
+});
