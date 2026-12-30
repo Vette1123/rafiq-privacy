@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-alt="https://www.mohamedgado.com/projects/rafiq/features/last-third-of-night">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Last Third of the Night Tonight: Time Calculator | Rafiq</title>
+    <meta name="description" content="When does the last third of the night start tonight? See the time in your city, with Islamic midnight, Fajr, and how to work it out from Maghrib yourself." />
+    <link rel="canonical" href="https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night" />
+    <link rel="alternate" hreflang="ar" href="https://www.mohamedgado.com/projects/rafiq/features/last-third-of-night" />
+    <link rel="alternate" hreflang="en" href="https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night" />
+    <link rel="alternate" hreflang="x-default" href="https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="apple-itunes-app" content="app-id=6806678979" />
+    <!--partial:head.html--><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07101f" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="twitter:creator" content="@Sadge1996" />
+    <script>
+      // A theme picked with the switch applies before the first paint, so the page never flashes.
+      try {
+        var t = localStorage.getItem('go-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === 'dark' ? '#07101f' : '#f4f6fa'; });
+        }
+      } catch (e) {}
+      // PostHog: on mohamedgado.com (www and the app subdomains) every page loads www's /t.js,
+      // the same tracker the portfolio runs (lib/tracker-entry.ts there): pageviews, time on page
+      // and scroll depth, link and button clicks, store and download clicks, errors. Cookieless,
+      // EU servers, through www's own ingest path. ?s=<source> on a link arrives as
+      // utm_source. The github.io copies load nothing.
+      if (/(^|\.)mohamedgado\.com$/.test(location.hostname)) {
+        var t = document.createElement('script');
+        t.src = 'https://www.mohamedgado.com/t.js';
+        t.async = true;
+        document.head.appendChild(t);
+      }
+    </script><!--/partial:head.html-->
+    <!--partial:lang-pick.js--><script>
+// Resolve the language BEFORE first paint. The whole document flips direction, so deciding
+// after paint moved the header across the viewport: a visible LTR to RTL flash and a layout
+// shift on every Arabic visit. ONE storage key for the whole site, install page included, so a
+// choice made on any page holds on every other.
+//
+// Two kinds of page: most carry both languages and flip in place; the install page is one URL
+// per language (go, go-ar), names the other in <html data-alt>, and is swapped for it instead.
+(function () {
+  var root = document.documentElement;
+  var served = root.lang === "ar" ? "ar" : "en";
+  var alt = root.getAttribute("data-alt");
+  function stored() {
+    try {
+      // go-lang: the install page's own key until 6 Nov 2026, read so an old choice still counts.
+      return localStorage.getItem("rafiq-privacy-lang") || localStorage.getItem("go-lang");
+    } catch (e) {
+      return null; // private browsing can block storage
+    }
+  }
+  // The language this tab last showed. sessionStorage: it ends with the tab, so a fresh visit
+  // later follows the phone again.
+  function shownLang() {
+    try {
+      var v = sessionStorage.getItem("rafiq-privacy-shown");
+      return v === "ar" || v === "en" ? v : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  // A deep link to a section anchor wins over the stored choice, so a shared section link
+  // always lands on the section it names.
+  function pick() {
+    // #ar: the policy link in the Arabic menu and footer. Without it an Arabic page sent a reader whose
+    // browser is in English to the English policy.
+    if (/^#ar(-|$)/.test(location.hash)) return "ar";
+    if (/^#en-/.test(location.hash)) return "en";
+    var saved = stored();
+    if (saved === "ar" || saved === "en") return saved;
+    // A crawler reads the page in the language it is served in: the bank pages earn their
+    // impressions in Arabic, and Googlebot's en-US would otherwise hide that copy.
+    if (/bot|crawl|spider|slurp/i.test(navigator.userAgent || "")) return served;
+    // Someone who opened the Arabic install URL asked for Arabic, whatever their phone's locale.
+    if (alt && served === "ar") return "ar";
+    // The language this tab was last SHOWN carries to the next page, so a link never changes it:
+    // only the toggle (stored above) does. Without this, an English page on an Arabic-locale phone
+    // flipped to Arabic the moment a nav link opened a two-language page.
+    var shown = shownLang();
+    if (shown) return shown;
+    return (navigator.language || "en").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  }
+  var lang = pick();
+  if (alt && lang !== served) {
+    // Nothing paints in the wrong language on the way out.
+    root.style.visibility = "hidden";
+    location.replace(alt + location.search + location.hash);
+    return;
+  }
+  try {
+    sessionStorage.setItem("rafiq-privacy-shown", lang);
+  } catch (e) {
+    // Blocked storage: the next page falls back to the phone language.
+  }
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  root.classList.add("lang-" + lang);
+})();
+</script><!--/partial:lang-pick.js-->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rafiq" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:title" content="Last Third of the Night Tonight: Time Calculator | Rafiq" />
+    <meta property="og:description" content="When does the last third of the night start tonight? See the time in your city, with Islamic midnight, Fajr, and how to work it out from Maghrib yourself." />
+    <meta property="og:url" content="https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night" />
+    <meta property="og:image" content="https://www.mohamedgado.com/projects/rafiq/go-img/site-og.jpg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="When does the last third of the night start tonight?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Last Third of the Night Tonight: Time Calculator | Rafiq" />
+    <meta name="twitter:description" content="When does the last third of the night start tonight? See the time in your city, with Islamic midnight, Fajr, and how to work it out from Maghrib yourself." />
+    <meta name="twitter:image" content="https://www.mohamedgado.com/projects/rafiq/go-img/site-og.jpg" />
+    <link rel="icon" href="https://www.mohamedgado.com/projects/rafiq/go-img/icon-96.webp" type="image/webp" />
+    <link rel="apple-touch-icon" href="https://www.mohamedgado.com/projects/rafiq/go-img/icon.png" />
+    <!-- Generated by scripts/site/rafiq-pages.mjs in the Rafiq app repo, from the app's own
+         data. Edit the generator, not this file: the next run overwrites it. -->
+    <!--partial:theme.css--><style>:root{--bg: #f4f6fa;--bg-2: #e6ebf3;--ink: #0d1a2e;--soft: #44506a;--faint: #4f5a72;--gold: #8a6414;--gold-2: #e0bd6a;--line: rgba(13,26,46,0.1);--panel: #ffffff;--band: #0b1a33;--band-ink: #f4f1e8;--band-soft: #c3cad8;--glow-a: rgba(196,150,52,0.15);--glow-b: rgba(37,99,235,0.1);--grid: rgba(13,26,46,0.06);--fog: rgba(196,150,52,0.16);--ui: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;--display: ui-serif,"New York","Iowan Old Style",Georgia,"Times New Roman",serif;--arabic: "SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--ease: cubic-bezier(0.16,1,0.3,1);color-scheme: light dark}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg: #07101f;--bg-2: #0c1a30;--ink: #f3f1ea;--soft: #bcc5d4;--faint: #9ba6b8;--gold: #e0bd6a;--line: rgba(243,241,234,0.1);--panel: #0f1f38;--band: #0d1f3b;--band-ink: #f4f1e8;--band-soft: #c3cad8;--glow-a: rgba(224,189,106,0.12);--glow-b: rgba(59,130,246,0.17);--grid: rgba(243,241,234,0.05);--fog: rgba(224,189,106,0.22);color-scheme: dark}}:root[data-theme="dark"]{--bg: #07101f;--bg-2: #0c1a30;--ink: #f3f1ea;--soft: #bcc5d4;--faint: #9ba6b8;--gold: #e0bd6a;--line: rgba(243,241,234,0.1);--panel: #0f1f38;--band: #0d1f3b;--band-ink: #f4f1e8;--band-soft: #c3cad8;--glow-a: rgba(224,189,106,0.12);--glow-b: rgba(59,130,246,0.17);--grid: rgba(243,241,234,0.05);--fog: rgba(224,189,106,0.22);color-scheme: dark}:root[data-theme="light"]{color-scheme: light}*{box-sizing: border-box}html{-webkit-text-size-adjust: 100%;text-size-adjust: 100%;overflow-x: clip;scrollbar-color: color-mix(in srgb,var(--gold) 45%,var(--line)) transparent}body{margin: 0;background: var(--bg);color: var(--ink);font: 16px/1.6 var(--ui);-webkit-font-smoothing: antialiased}html[lang="ar"] body,[lang="ar"]{font-family: var(--arabic)}::selection{background: color-mix(in srgb,var(--gold) 30%,transparent);color: var(--ink)}body::before{content: "";position: fixed;inset: 0;z-index: -1;pointer-events: none}body::before{background: radial-gradient(60vmax 45vmax at 88% -8%,var(--glow-a),transparent 62%),radial-gradient(55vmax 40vmax at -12% 38%,var(--glow-b),transparent 62%),radial-gradient(50vmax 38vmax at 70% 115%,var(--glow-a),transparent 62%)}img{max-width: 100%;height: auto;display: block}a{color: inherit;text-underline-offset: 3px;text-decoration-thickness: 1px}h1,h2,h3{margin: 0;text-wrap: balance}p,li,dd,summary,figcaption{text-wrap: pretty}p{margin: 0}:focus-visible{outline: 3px solid var(--gold);outline-offset: 3px;border-radius: 10px}.wrap{width: 100%;max-width: 1180px;margin-inline: auto;padding-left: max(20px,env(safe-area-inset-left));padding-right: max(20px,env(safe-area-inset-right))}.skip{position: absolute;inset-inline-start: 12px;top: -60px;z-index: 10;padding: 10px 16px;border-radius: 999px;background: var(--panel);border: 1px solid var(--gold);text-decoration: none;font-weight: 600}.skip:focus{top: 12px}html:not([lang="ar"]) .top-in>[lang="ar"],html[lang="ar"] .top-in>[lang="en"]{display: none}.top-in{display: flex;justify-content: space-between;align-items: center;gap: 12px;padding-block: max(18px,env(safe-area-inset-top)) 18px}.top{position: sticky;top: 0;z-index: 30;isolation: isolate;transition: transform 240ms var(--ease)}.top::before{content: "";position: absolute;inset: 0;z-index: -1;pointer-events: none;opacity: 0;background: var(--bg);box-shadow: 0 1px 0 var(--line),0 12px 32px -24px rgba(4,10,24,0.5);transition: opacity 200ms var(--ease)}.top-stuck .top::before{opacity: 1}.top-hidden .top{transform: translateY(-100%)}:root{--top-h: 80px;--top-on: 0px}.top-stuck:not(.top-hidden){--top-on: var(--top-h)}.brand{display: inline-flex;align-items: center;gap: 12px;min-height: 44px;font-weight: 700;font-size: 18px;text-decoration: none;white-space: nowrap}.brand img{width: 40px;height: 40px;border-radius: 10px}.brand small{font-weight: 500;color: var(--faint);font-size: 15px}.brand[lang="ar"]{font-family: var(--arabic)}.brand small[lang="en"]{font-family: var(--ui)}.tools{display: flex;align-items: center;gap: 8px}.theme{width: 44px;height: 44px;display: grid;place-items: center;padding: 0;border-radius: 999px;border: 1px solid var(--line);background: var(--panel);color: var(--ink);cursor: pointer;transition: border-color 200ms var(--ease),transform 160ms var(--ease);-webkit-tap-highlight-color: transparent}.theme:active{transform: scale(0.94)}.switch{display: inline-flex;border: 1px solid var(--line);border-radius: 999px;background: var(--panel);overflow: hidden}.switch button{appearance: none;border: 0;background: transparent;color: var(--soft);font: 600 14px var(--ui);min-width: 44px;min-height: 44px;padding: 0 16px;cursor: pointer;transition: background-color 200ms var(--ease),color 200ms var(--ease),transform 160ms var(--ease);-webkit-tap-highlight-color: transparent}.switch button[lang="ar"]{font-family: var(--arabic)}.switch button:active{transform: scale(0.97)}.switch button:focus-visible{outline-offset: -3px;border-radius: 999px}html:not([lang="ar"]) #btn-en,html[lang="ar"] #btn-ar{background: var(--gold);color: var(--bg)}@media (hover: hover) and (pointer: fine){.theme:hover{border-color: var(--gold)}html:not([lang="ar"]) #btn-ar:hover,html[lang="ar"] #btn-en:hover{color: var(--ink)}}@media (max-width: 420px){.top-in{gap: 8px}.brand{gap: 10px}.brand img{width: 36px;height: 36px}.brand small{display: none}.switch button{padding: 0 12px;font-size: 13px}}.theme svg{width: 20px;height: 20px}.theme .sun{display: none}:root[data-theme="dark"] .theme .sun{display: block}:root[data-theme="dark"] .theme .moon{display: none}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .theme .sun{display: block}:root:not([data-theme="light"]) .theme .moon{display: none}}.crumbs ol{list-style: none;margin: 0;padding: 0;display: flex;flex-wrap: wrap;gap: 4px 8px;font-size: 14px;color: var(--faint)}.crumbs li{display: inline-flex;align-items: center;gap: 8px}.crumbs li + li::before{content: "";width: 5px;height: 5px;border-top: 1.5px solid currentColor;border-inline-end: 1.5px solid currentColor;transform: rotate(45deg);opacity: 0.7}[dir="rtl"] .crumbs li + li::before{transform: rotate(-45deg)}.crumbs a{color: var(--soft);text-decoration: none;padding-block: 15px}.crumbs a:hover{color: var(--gold)}.crumbs [aria-current]{color: var(--ink);font-weight: 600}.head{position: relative;isolation: isolate;padding-block: 28px 48px}.head::before,.head::after{content: "";position: absolute;z-index: -1;pointer-events: none;inset-inline: calc(50% - 50vw)}.head::after,.hero::after{top: -140px;bottom: -40px;background-image: linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size: 56px 56px;background-position: center top;-webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 75%),var(--rise);mask-image: radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 75%),var(--rise);-webkit-mask-composite: source-in;mask-composite: intersect}:root{--rise: linear-gradient(transparent,#000 160px)}.head::before{top: -120px;bottom: -160px;background: radial-gradient(min(900px,80vw) 420px at 22% 30%,var(--glow-a),transparent 70%),radial-gradient(min(800px,70vw) 380px at 80% 10%,var(--glow-b),transparent 70%);-webkit-mask-image: linear-gradient(transparent,#000 160px,#000 55%,transparent 92%);mask-image: linear-gradient(transparent,#000 160px,#000 55%,transparent 92%)}.head .crumbs{margin-bottom: 22px}.title{font-family: var(--display);font-size: clamp(36px,5.4vw,72px);line-height: 1.02;letter-spacing: -0.025em;font-weight: 600;max-width: 18ch}.title span{color: var(--faint)}html[lang="ar"] .title,[lang="ar"] .title{font-family: var(--arabic);line-height: 1.25;letter-spacing: 0;font-weight: 750}.lede{font-size: clamp(17px,1.6vw,19px);color: var(--soft);max-width: 56ch;margin-top: 20px}.head .badges{margin-top: 28px}.meta{margin-top: 18px;font-size: 14px;color: var(--faint)}.sec{padding-block: 56px 8px}.sec>h2,.h2{font-weight: 600;font-family: var(--display);font-size: clamp(28px,3.6vw,44px);line-height: 1.08;letter-spacing: -0.03em}html[lang="ar"] .sec>h2,html[lang="ar"] .h2,[lang="ar"] .sec>h2{font-weight: 750;font-family: var(--arabic);line-height: 1.35;letter-spacing: 0}.sec>p{margin-top: 14px;font-size: 18px;color: var(--soft);max-width: 62ch}.prose{max-width: 62ch}.prose h2{font-weight: 600;font-family: var(--display);font-size: clamp(24px,2.6vw,32px);line-height: 1.2;letter-spacing: -0.02em;margin-top: 56px;scroll-margin-top: 24px}.prose h3{font-size: 19px;line-height: 1.35;margin-top: 32px;scroll-margin-top: 24px}html[lang="ar"] .prose h2,[lang="ar"] .prose h2{font-weight: 750;font-family: var(--arabic);letter-spacing: 0;line-height: 1.45}.prose p,.prose ul,.prose ol,.prose table{margin-top: 14px}.prose p,.prose li{color: var(--soft)}.prose strong,.prose b{color: var(--ink)}.prose ul,.prose ol{padding-inline-start: 22px}.prose li + li{margin-top: 8px}.prose li::marker{color: var(--gold)}.prose a{color: var(--gold)}.prose code{font-size: 0.92em;padding: 2px 6px;border-radius: 6px;background: color-mix(in srgb,var(--gold) 10%,transparent)}.prose table{width: 100%;border-collapse: collapse;font-size: 15px;font-variant-numeric: tabular-nums}.prose th,.prose td{text-align: start;padding: 12px 14px 12px 0;border-bottom: 1px solid var(--line);vertical-align: top}.prose th{color: var(--ink);font-weight: 650}.panel{background: color-mix(in srgb,var(--panel) 86%,transparent);border: 1px solid var(--line);border-radius: 22px;padding: clamp(20px,3vw,32px);box-shadow: 0 24px 48px -32px rgba(15,29,39,0.4)}.panel>:first-child{margin-top: 0}a[href],button,summary,[role="button"],label[for],select,input[type="checkbox"],input[type="radio"],input[type="submit"]{cursor: pointer}.badges{display: flex;flex-wrap: wrap;align-items: center;gap: 12px}.badges a{display: block;border-radius: 10px;transition: transform 220ms var(--ease);-webkit-tap-highlight-color: transparent}.badges a:hover{transform: translateY(-2px)}.badges a:active{transform: scale(0.97)}.badges .apple img{width: 156px;height: 52px}.badges .play{margin: -12px -10px}.badges .play img{width: 197px;height: 76px}.chips{list-style: none;margin: 24px 0 0;padding: 0;display: flex;flex-wrap: wrap;gap: 10px}.chips a{display: inline-flex;align-items: center;gap: 8px;min-height: 44px;padding: 10px 16px;border-radius: 999px;border: 1px solid var(--line);background: var(--panel);font-weight: 600;font-size: 15px;text-decoration: none;transition: border-color 200ms var(--ease),transform 200ms var(--ease);-webkit-tap-highlight-color: transparent}.chips a:hover{border-color: var(--gold)}.chips a:active{transform: scale(0.97)}.chips small{font-weight: 500;color: var(--faint);font-size: 13px}.chips .all{color: var(--gold)}.band,.faq,.cv{content-visibility: auto;contain-intrinsic-size: auto 640px}.band{margin-block: 48px;margin-inline: calc(50% - 50vw);padding: 64px max(20px,calc(50vw - 50%));background: var(--band);color: var(--band-ink);display: grid;grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);gap: 40px;align-items: center;position: relative;overflow: hidden;isolation: isolate}.band::before{content: "";position: absolute;z-index: -1;inset: auto -10% -60% 40%;height: 120%;background: radial-gradient(closest-side,rgba(224,189,106,0.2),transparent)}.band h2{font-weight: 600;font-family: var(--display);font-size: clamp(28px,3.4vw,42px);line-height: 1.12;letter-spacing: -0.02em}html[lang="ar"] .band h2{font-weight: 750;font-family: var(--arabic);line-height: 1.4;letter-spacing: 0}.band p{margin-top: 14px;color: var(--band-soft);max-width: 48ch}.band ul{margin: 0;padding: 0;list-style: none;display: grid;gap: 14px}.band li{display: flex;gap: 12px;align-items: baseline}.band li::before{content: "";flex: none;width: 12px;height: 7px;border-left: 2px solid var(--gold-2);border-bottom: 2px solid var(--gold-2);transform: translateY(-3px) rotate(-45deg)}.faq{display: grid;grid-template-columns: minmax(0,0.8fr) minmax(0,1.2fr);gap: 40px;padding-block: 32px 40px}.faq h2{font-weight: 600;font-family: var(--display);font-size: clamp(28px,3.4vw,40px);letter-spacing: -0.02em}html[lang="ar"] .faq h2{font-weight: 750;font-family: var(--arabic);letter-spacing: 0}details{border-top: 1px solid var(--line)}details:last-child{border-bottom: 1px solid var(--line)}summary{cursor: pointer;list-style: none;display: flex;justify-content: space-between;gap: 16px;padding-block: 18px;font-weight: 650;font-size: 17px;min-height: 44px}summary::-webkit-details-marker{display: none}summary::after{content: "+";flex: none;align-self: center;width: 18px;height: 18px;margin-inline-end: 4px;overflow: hidden;text-align: center;font-weight: 400;font-size: 24px;line-height: 18px;color: var(--gold);transition: transform 260ms var(--ease)}details[open] summary::after{transform: rotate(45deg)}details p{padding-bottom: 18px;color: var(--soft);max-width: 62ch}.cta{text-align: center;padding-block: 56px 64px;padding-left: max(20px,env(safe-area-inset-left));padding-right: max(20px,env(safe-area-inset-right));display: grid;justify-items: center;gap: 22px}.cta img.ic{width: 88px;height: 88px;border-radius: 22px;box-shadow: 0 24px 40px -14px rgba(15,29,39,0.45)}.cta h2{font-weight: 600;font-family: var(--display);font-size: clamp(32px,4.4vw,54px);letter-spacing: -0.025em;line-height: 1.1}html[lang="ar"] .cta h2{font-weight: 750;font-family: var(--arabic);letter-spacing: 0;line-height: 1.35}.cta p{color: var(--soft);max-width: 52ch}.cta .badges{justify-content: center}.foot{padding-block: 28px max(40px,env(safe-area-inset-bottom));font-size: 14px;color: var(--faint);display: flex;flex-wrap: wrap;gap: 10px 24px;justify-content: space-between;border-top: 1px solid var(--line)}.foot nav{display: flex;gap: 6px 20px;flex-wrap: wrap}.foot a{color: var(--soft);padding-block: 11px}.foot a:hover{color: var(--gold)}.sitefoot{display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 36px 28px;padding-block: 64px max(32px,env(safe-area-inset-bottom));margin-top: 32px;border-top: 1px solid var(--line);font-size: 15px}.sf-brand{grid-column: 1 / -1;display: flex;flex-wrap: wrap;justify-content: space-between;align-items: center;gap: 20px 32px;padding-bottom: 32px;border-bottom: 1px solid var(--line)}.sf-stores{gap: 8px}.sf-brand p{margin-top: 14px;color: var(--soft);max-width: 42ch;font-size: 15px}.sf-h{font-weight: 650;font-size: 13px;letter-spacing: 0.04em;color: var(--ink);margin-bottom: 10px}.sitefoot ul{list-style: none;margin: 0;padding: 0}.sitefoot li a{display: inline-block;padding-block: 11px;color: var(--soft);text-decoration: none;text-wrap: balance;transition: color 160ms var(--ease)}.sitefoot li a:hover,.sitefoot li a[aria-current]{color: var(--gold)}.sf-follow{margin: 22px 0 10px}.sitefoot .sf-social{display: flex;flex-wrap: wrap;gap: 8px}.sitefoot .sf-social a{display: grid;place-items: center;width: 44px;height: 44px;min-width: 0;min-height: 0;padding: 0;border-radius: 12px;border: 1px solid var(--line);background: var(--panel);color: var(--soft);transition: color 160ms var(--ease),border-color 160ms var(--ease),transform 120ms var(--ease)}.sf-social svg{fill: currentColor}.sf-social svg .cut{fill: none;stroke: var(--panel);stroke-width: 2.9}@media (hover: hover) and (pointer: fine){.sitefoot .sf-social a:hover{color: var(--b,var(--ink));border-color: color-mix(in srgb,var(--b,var(--ink)) 45%,transparent)}}.sitefoot .sf-social a:focus-visible{color: var(--b,var(--ink))}.sitefoot .sf-social a:active{transform: scale(0.94)}.sf-base{grid-column: 1 / -1;padding-top: 22px;border-top: 1px solid var(--line);font-size: 13px;color: var(--faint)}@media (max-width: 560px){.sitefoot{grid-template-columns: repeat(2,minmax(0,1fr));gap: 28px 20px}.sitefoot>nav:last-of-type{grid-column: 1 / -1}}.topnav{display: flex;gap: 2px;padding: 4px;border-radius: 999px;border: 1px solid var(--line);background: color-mix(in srgb,var(--panel) 70%,transparent)}.topnav a{position: relative;display: inline-flex;align-items: center;min-height: 36px;padding: 6px 16px;border-radius: 999px;color: var(--soft);font: 600 14px var(--ui);text-decoration: none;white-space: nowrap;transition: color 160ms var(--ease),background-color 160ms var(--ease),box-shadow 160ms var(--ease),transform 120ms var(--ease)}.topnav a::after{content: "";position: absolute;inset: -4px 0}@media (hover: hover) and (pointer: fine){.topnav a:hover{color: var(--ink);background: color-mix(in srgb,var(--gold) 8%,transparent)}}.topnav[lang="ar"] a{font-family: var(--arabic);font-size: 15px}.topnav a:active{transform: scale(0.97)}.topnav a[aria-current]{color: color-mix(in srgb,var(--gold) 80%,var(--ink));background: color-mix(in srgb,var(--gold) 14%,var(--panel));box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--gold) 38%,transparent),0 6px 16px -10px color-mix(in srgb,var(--gold) 70%,transparent)}.topnav a[aria-current]::before{content: "";flex: none;width: 6px;height: 6px;margin-inline-end: 8px;border-radius: 50%;background: currentColor;box-shadow: 0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}@media (max-width: 720px){.top-in{flex-wrap: wrap}.topnav{order: 3;width: 100%;justify-content: space-between}.topnav a{flex: 1;justify-content: center}}@media (prefers-reduced-motion: no-preference){html{scroll-behavior: smooth}.rise{animation: rise 760ms var(--ease) both}.rise.d1{animation-delay: 80ms}@keyframes rise{from{transform: translateY(14px)}to{transform: none}}}@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition: none !important;animation: none !important}}@media (max-width: 860px){.band,.faq{grid-template-columns: minmax(0,1fr)}.band{padding-block: 40px;margin-block: 24px}.faq{gap: 16px}.head{padding-block: 16px 36px}.sec{padding-block: 44px 4px}}@media (max-width: 380px){.badges .apple img{width: 138px;height: 46px}.badges .play{margin: -10px -9px}.badges .play img{width: 174px;height: 67px}}@media print{body::before,.head::before,.head::after,.tools,.badges,.cta{display: none}.top{position: static;transform: none}.top::before{display: none}body{background: #fff;color: #000}}.sitefoot .sf-apps{display: grid;gap: 4px}.sitefoot .sf-apps a{display: flex;align-items: center;gap: 12px;min-height: 44px;padding-block: 6px;text-wrap: pretty;transition: transform 120ms var(--ease)}.sitefoot .sf-apps a:active{transform: scale(0.98)}.sf-apps img{flex: none;width: 40px;height: 40px;border-radius: 10px;box-shadow: 0 0 0 1px var(--line)}.sf-apps span{display: grid;gap: 1px;line-height: 1.35}.sf-apps b{color: var(--ink);font-weight: 600;font-size: 15px;transition: color 160ms var(--ease)}.sf-apps small{color: var(--soft);font-size: 13px}@media (hover: hover) and (pointer: fine){.sitefoot .sf-apps a:hover b{color: var(--gold)}}</style><!--/partial:theme.css-->
+    <style>.head .title{font-size: clamp(30px,4.4vw,54px);max-width: 26ch}.head .lede{max-width: 56ch}.head.split{display: grid;grid-template-columns: minmax(0,1.2fr) minmax(0,0.8fr);gap: 48px;align-items: center}.shot{justify-self: center;width: min(100%,280px);margin: 0}.shot img{display: block;width: 100%;height: auto}.points{list-style: none;margin: 24px 0 0;padding: 0;display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap: 12px}.points li{padding: 18px 20px;border-radius: 18px;border: 1px solid var(--line);background: var(--panel);color: var(--soft);line-height: 1.8}.points li a{color: var(--gold);font-weight: 700}.steps{margin: 20px 0 0;padding-inline-start: 1.6em;max-width: 62ch;color: var(--soft);line-height: 1.9}.steps li{margin-bottom: 10px}.cards{list-style: none;margin: 24px 0 0;padding: 0;display: grid;grid-template-columns: repeat(auto-fill,minmax(260px,1fr));gap: 12px}.cards a{display: block;height: 100%;padding: 16px 18px;border-radius: 16px;border: 1px solid var(--line);background: var(--panel);text-decoration: none;color: inherit}.cards a:hover{border-color: var(--gold)}.cards b{display: block;font-size: 17px;line-height: 1.5}.cards span{display: block;margin-top: 4px;font-size: 14px;line-height: 1.7;color: var(--soft)}.sec .meta{margin-top: 14px}.listen{margin-top: 22px;max-width: 520px}.listen b{display: block;margin-bottom: 8px;overflow-wrap: anywhere;line-height: 1.7}.listen audio{display: block;width: 100%;min-height: 54px}.listen p{margin: 8px 0 0;font-size: 14px;color: var(--soft)}.sec blockquote{margin: 0;max-width: 62ch;padding: 16px 20px;border-radius: 18px;border: 1px solid color-mix(in srgb,var(--gold) 30%,var(--line));background: color-mix(in srgb,var(--gold) 7%,var(--panel))}.sec h3{margin-top: 32px}@media (max-width: 860px){.head.split{grid-template-columns: minmax(0,1fr);gap: 28px}.points{grid-template-columns: minmax(0,1fr)}}</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night#webpage","url":"https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night","name":"Last Third of the Night Tonight: Time Calculator | Rafiq","description":"When does the last third of the night start tonight? See the time in your city, with Islamic midnight, Fajr, and how to work it out from Maghrib yourself.","inLanguage":"en","breadcrumb":{"@id":"https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night#breadcrumb"},"mainEntity":{"@id":"https://www.mohamedgado.com/projects/rafiq#app"}},{"@type":"MobileApplication","@id":"https://www.mohamedgado.com/projects/rafiq#app","name":"Rafiq","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","url":"https://www.mohamedgado.com/projects/rafiq","inLanguage":"en","publisher":{"@id":"https://www.mohamedgado.com/#person"},"author":{"@id":"https://www.mohamedgado.com/#person"},"image":"https://www.mohamedgado.com/projects/rafiq/go-img/icon.png","downloadUrl":["https://apps.apple.com/app/id6806678979","https://play.google.com/store/apps/details?id=com.mohamedgado.rafiq"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free Islamic app: prayer times and adhan, the Quran with 42 reciters, the qibla, adhkar and the Hijri calendar, with no ads and no account."},{"@type":"BreadcrumbList","@id":"https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Rafiq","item":"https://www.mohamedgado.com/projects/rafiq"},{"@type":"ListItem","position":2,"name":"Features","item":"https://www.mohamedgado.com/projects/rafiq/features/en"},{"@type":"ListItem","position":3,"name":"Last third of the night","item":"https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night"}]},{"@type":"FAQPage","@id":"https://www.mohamedgado.com/projects/rafiq/features/en/last-third-of-night#faq","mainEntity":[{"@type":"Question","name":"What time is the last third of the night?","acceptedAnswer":{"@type":"Answer","text":"It has no fixed hour. In Cairo it starts at 1:20 am in mid-January and at 1:34 am in mid-July. Choose your city at the top of the page for tonight's time."}},{"@type":"Question","name":"When does the last third of the night end?","acceptedAnswer":{"@type":"Answer","text":"At Fajr. Ibn Baz said that it begins once two thirds of the night have passed and lasts until dawn."}},{"@type":"Question","name":"Is the night counted from Maghrib or from Isha?","acceptedAnswer":{"@type":"Answer","text":"From Maghrib to Fajr. Counting from Isha gives a start that is too late."}},{"@type":"Question","name":"When is Islamic midnight?","acceptedAnswer":{"@type":"Answer","text":"Halfway between Maghrib and Fajr, not at 12 o'clock. The time for Isha lasts until half the night, as in Sahih Muslim 612."}},{"@type":"Question","name":"What if I am afraid I will not wake up?","acceptedAnswer":{"@type":"Answer","text":"Pray Witr before you sleep. The Prophet ﷺ said that whoever fears he will not wake at the end of the night should pray Witr at its beginning, and whoever expects to wake should pray it at the end (Muslim)."}}]}]}</script>
+  </head>
+  <body>
+    <!--partial:header.html--><header class="top" data-place="header">
+  <div class="wrap top-in">
+  <a class="brand" lang="en" href="https://www.mohamedgado.com/projects/rafiq/go"><img src="../../go-img/icon-96.webp" width="40" height="40" alt="" />Rafiq</a>
+  <nav class="topnav" lang="en" aria-label="Main menu"><a href="https://www.mohamedgado.com/projects/rafiq/go">Download</a><a href="https://www.mohamedgado.com/projects/rafiq/privacy">Privacy</a></nav>
+  <div class="tools">
+    <button class="theme" type="button" data-dark-en="Switch to dark theme" data-light-en="Switch to light theme" aria-label="Switch to dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+    </button>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" id="btn-en" lang="en" aria-pressed="true">English</button>
+      <button type="button" id="btn-ar" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+  </div>
+</header><!--/partial:header.html-->
+    <main>
+      <div class="wrap">
+      <style>.finder{container-type: inline-size;box-sizing: border-box;width: min(100%,430px);margin: 0 auto;padding: 22px 20px 20px;border-radius: 26px;border: 1px solid var(--line);background: var(--panel)}.finder h2{margin: 0;font-size: 1.2rem;line-height: 1.5;text-align: center}.finder .city{display: none;position: relative;margin-top: 12px}.finder.live .city{display: block}.finder .fixed{margin: 12px 0 0;font-weight: 700;text-align: center}.finder.live .fixed{display: none}.finder .city span{display: block;margin-bottom: 4px;color: var(--soft);font-size: .9rem;line-height: 1.5}.finder select{box-sizing: border-box;width: 100%;height: max(48px,2.8rem);margin: 0;padding: 0 12px;border-radius: 14px;border: 1px solid color-mix(in srgb,var(--soft) 70%,transparent);background: var(--bg);color: var(--ink);font: inherit;font-size: 1.05rem;font-weight: 700}.finder select{appearance: none;-webkit-appearance: none;padding-inline-end: 30px;cursor: pointer;text-overflow: ellipsis}.finder .city::after{content: "";position: absolute;inset-inline-end: 12px;bottom: calc((max(48px,2.8rem) - 12px) / 2);width: 12px;height: 12px;background: var(--soft);pointer-events: none;mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat}.finder select:focus-visible{outline: 2px solid var(--gold);outline-offset: 3px}.finder .guess{margin: 6px 0 0;color: var(--soft);font-size: .88rem;line-height: 1.6}.finder .far{display: flex;flex-wrap: wrap;justify-content: space-between;gap: 0 14px;margin: 14px 0 0;padding: 10px 0;border-block: 1px solid var(--line);line-height: 1.6}.finder .far span{color: var(--soft)}.finder .far b{font-variant-numeric: tabular-nums}.finder [hidden]{display: none}@media (max-width: 860px){.head.split:has(.finder){gap: 12px}.head.split:has(.finder)>div:first-child{display: contents}.head.split .finder{order: 1;margin-top: 8px}.head.split .badges{order: 2}.head.split .meta{order: 3}}.night .big{margin: 16px 0 0;color: var(--gold);font-size: min(3.7rem,19cqi);font-weight: 800;line-height: 1.15;text-align: center;white-space: nowrap}.night .left{min-height: 1.7em;margin: 2px 0 0;line-height: 1.7;text-align: center}.night.on .left{font-weight: 700}.night.old :is(.big,.left,.bar,dl,.far){opacity: .35}.night .own:not([hidden]){display: grid;grid-template-columns: repeat(auto-fit,minmax(min(8rem,100%),1fr));gap: 10px;margin-top: 12px}.night .own span{display: block;margin-bottom: 4px;color: var(--soft);font-size: .9rem;line-height: 1.5}.night .own input{box-sizing: border-box;width: 100%;min-width: 0;height: max(48px,2.8rem);margin: 0;padding: 0 10px;border-radius: 14px;border: 1px solid color-mix(in srgb,var(--soft) 70%,transparent);background: var(--bg);color: var(--ink);font: inherit;font-size: 1.05rem;font-weight: 700}.night .own input:focus-visible{outline: 2px solid var(--gold);outline-offset: 3px}.night .wrong{margin: 8px 0 0;font-size: .92rem;font-weight: 700;line-height: 1.6}.night .bar{position: relative;display: grid;grid-template-columns: repeat(3,minmax(0,1fr));gap: 3px;margin-top: 18px}.night .bar span{height: 12px;background: color-mix(in srgb,var(--soft) 26%,transparent)}.night .bar span:first-child{border-start-start-radius: 6px;border-end-start-radius: 6px}.night .bar span:nth-child(3){border-start-end-radius: 6px;border-end-end-radius: 6px;background: var(--gold)}.night .bar i{position: absolute;top: -4px;width: 4px;height: 20px;margin-inline-start: -2px;border-radius: 2px;background: var(--ink);box-shadow: 0 0 0 2px var(--panel)}.night dl{display: flex;flex-wrap: wrap;justify-content: space-between;gap: 4px 12px;margin: 10px 0 0;line-height: 1.5}.night dl div:nth-child(2){text-align: center}.night dl div:nth-child(3){text-align: end}.night dt{color: var(--soft);font-size: .88rem}.night dd{margin: 0;font-weight: 700;white-space: nowrap}@container (max-width: 14.4rem){.night dl div{display: flex;flex: 1 0 100%;flex-wrap: wrap;justify-content: space-between;gap: 0 12px}}.steps{margin: 12px 0 0;padding-inline-start: 1.4em;line-height: 1.9}.steps li{padding-inline-start: 4px}.hdates{width: 100%;max-width: 46rem;table-layout: fixed;margin-top: 16px;border-collapse: collapse;font-size: 1rem;line-height: 1.6;font-variant-numeric: tabular-nums}.hdates th,.hdates td{padding: 11px 0;border-bottom: 1px solid var(--line);text-align: start;vertical-align: baseline;width: 34.5%;overflow-wrap: break-word}.hdates tr>th:first-child{width: 31%}.hdates :is(th,td) + :is(th,td){padding-inline-start: 14px}.hdates thead th{color: var(--soft);font-size: .92rem}.hdates td b{font-weight: 700}@media (max-width: 360px){.hdates{font-size: .94rem}.hdates :is(th,td) + :is(th,td){padding-inline-start: 10px}}@media (max-width: 17rem){.hdates,.hdates thead th{font-size: .6rem}}.hdates small{display: block;color: var(--soft);font-size: .86em}.nights :is(th,td){width: 23%}.nights td{white-space: nowrap}.nights:not(.live) :is(th,td):nth-child(2){display: none}.nights td:nth-child(2){color: var(--gold);font-weight: 700}@media (max-width: 34rem){.nights thead{position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%)}.nights,.nights tbody{display: block}.nights tbody tr{display: grid;grid-template-columns: repeat(auto-fit,minmax(5.2rem,1fr));gap: 2px 10px;padding: 11px 0;border-bottom: 1px solid var(--line)}.nights tbody :is(th,td):is(th,td){width: auto;padding: 0;border: 0}.nights tbody tr>th:first-child{grid-column: 1 / -1;width: auto}.nights tbody th small{display: inline;margin-inline-start: 6px}.nights td::before{content: attr(data-label);display: block;color: var(--soft);font-size: .8rem;font-weight: 400}}</style>
+      <div class="head split">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://www.mohamedgado.com/projects/rafiq/go">Rafiq</a></li><li><a href="https://www.mohamedgado.com/projects/rafiq/features/en">Features</a></li><li aria-current="page">Last third of the night</li></ol></nav>
+          <h1 class="title rise">When does the last third of the night start tonight?</h1>
+          <p class="lede rise d1">Choose your city to see the time and how long is left. The night is counted from Maghrib to Fajr, so the start moves as the nights grow longer or shorter.</p>
+          <nav class="badges" data-place="hero" aria-label="Get Rafiq">
+          <a class="apple" href="https://apps.apple.com/app/id6806678979?ct=feature_page-last-third-of-night"><img src="../../go-img/app-store-en.svg" width="156" height="52" alt="Download on the App Store" /></a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.mohamedgado.rafiq&amp;referrer=utm_source%3Dsite%26utm_medium%3Dfeature_page%26utm_campaign%3Dlast-third-of-night"><img src="../../go-img/google-play-en.png" width="197" height="76" alt="Get it on Google Play" /></a>
+        </nav>
+          <p class="meta">Free · No ads · No account</p>
+        </div>
+        <form class="finder night" data-rage-ok>
+          <h2>Tonight the last third starts at</h2>
+          <label class="city"><span>City</span><select autocomplete="off"><optgroup label="Egypt"><option value="cairo" data-zone="Africa/Cairo">Cairo</option><option value="alexandria">Alexandria</option><option value="mansoura">Mansoura</option><option value="asyut">Asyut</option><option value="aswan">Aswan</option><option value="tanta">Tanta</option><option value="damanhur">Damanhur</option><option value="damietta">Damietta</option><option value="port-said">Port Said</option><option value="ismailia">Ismailia</option><option value="suez">Suez</option><option value="faiyum">Faiyum</option><option value="minya">Minya</option><option value="sohag">Sohag</option><option value="luxor">Luxor</option><option value="hurghada">Hurghada</option><option value="marsa-matruh">Marsa Matruh</option><option value="arish">Arish</option></optgroup><optgroup label="Saudi Arabia"><option value="makkah">Makkah</option><option value="madinah">Madinah</option><option value="riyadh" data-zone="Asia/Riyadh">Riyadh</option><option value="jeddah">Jeddah</option><option value="dammam">Dammam</option><option value="taif">Taif</option><option value="buraydah">Buraydah</option><option value="tabuk">Tabuk</option><option value="hail">Hail</option><option value="abha">Abha</option><option value="jazan">Jazan</option><option value="najran">Najran</option><option value="hofuf">Hofuf</option><option value="yanbu">Yanbu</option></optgroup><optgroup label="UAE"><option value="dubai" data-zone="Asia/Dubai">Dubai</option><option value="abu-dhabi">Abu Dhabi</option><option value="al-ain">Al Ain</option><option value="ras-al-khaimah">Ras Al Khaimah</option><option value="fujairah">Fujairah</option></optgroup><optgroup label="Kuwait"><option value="kuwait-city" data-zone="Asia/Kuwait">Kuwait City</option></optgroup><optgroup label="Qatar"><option value="doha" data-zone="Asia/Qatar">Doha</option></optgroup><optgroup label="Bahrain"><option value="manama" data-zone="Asia/Bahrain">Manama</option></optgroup><optgroup label="Oman"><option value="muscat" data-zone="Asia/Muscat">Muscat</option><option value="salalah">Salalah</option></optgroup><optgroup label="Jordan"><option value="amman" data-zone="Asia/Amman">Amman</option><option value="aqaba">Aqaba</option></optgroup><optgroup label="Palestine"><option value="jerusalem" data-zone="Asia/Hebron">Jerusalem</option><option value="gaza" data-zone="Asia/Gaza">Gaza</option></optgroup><optgroup label="Lebanon"><option value="beirut" data-zone="Asia/Beirut">Beirut</option></optgroup><optgroup label="Syria"><option value="damascus" data-zone="Asia/Damascus">Damascus</option><option value="aleppo">Aleppo</option></optgroup><optgroup label="Iraq"><option value="baghdad" data-zone="Asia/Baghdad">Baghdad</option><option value="mosul">Mosul</option><option value="basra">Basra</option></optgroup><optgroup label="Yemen"><option value="sanaa">Sanaa</option><option value="aden" data-zone="Asia/Aden">Aden</option></optgroup><optgroup label="Sudan"><option value="khartoum" data-zone="Africa/Khartoum">Khartoum</option><option value="port-sudan">Port Sudan</option></optgroup><optgroup label="Libya"><option value="tripoli" data-zone="Africa/Tripoli">Tripoli</option><option value="benghazi">Benghazi</option></optgroup><optgroup label="Tunisia"><option value="tunis" data-zone="Africa/Tunis">Tunis</option><option value="sfax">Sfax</option></optgroup><optgroup label="Algeria"><option value="algiers" data-zone="Africa/Algiers">Algiers</option><option value="oran">Oran</option><option value="constantine">Constantine</option></optgroup><optgroup label="Morocco"><option value="casablanca" data-zone="Africa/Casablanca">Casablanca</option><option value="rabat">Rabat</option><option value="marrakech">Marrakech</option><option value="fes">Fes</option><option value="tangier">Tangier</option><option value="agadir">Agadir</option></optgroup><optgroup label="Türkiye"><option value="istanbul" data-zone="Europe/Istanbul">Istanbul</option><option value="ankara">Ankara</option><option value="izmir">Izmir</option><option value="gaziantep">Gaziantep</option></optgroup><optgroup label="UK"><option value="london" data-zone="Europe/London" selected>London</option><option value="birmingham">Birmingham</option><option value="manchester">Manchester</option><option value="leeds">Leeds</option><option value="leicester">Leicester</option><option value="liverpool">Liverpool</option><option value="glasgow">Glasgow</option><option value="cardiff">Cardiff</option></optgroup><optgroup label="Ireland"><option value="dublin" data-zone="Europe/Dublin">Dublin</option></optgroup><optgroup label="France"><option value="paris" data-zone="Europe/Paris">Paris</option><option value="marseille">Marseille</option><option value="lyon">Lyon</option><option value="lille">Lille</option><option value="strasbourg">Strasbourg</option></optgroup><optgroup label="Germany"><option value="berlin" data-zone="Europe/Berlin">Berlin</option><option value="hamburg">Hamburg</option><option value="cologne">Cologne</option><option value="frankfurt">Frankfurt</option><option value="munich">Munich</option></optgroup><optgroup label="Belgium"><option value="brussels" data-zone="Europe/Brussels">Brussels</option></optgroup><optgroup label="Netherlands"><option value="amsterdam" data-zone="Europe/Amsterdam">Amsterdam</option><option value="rotterdam">Rotterdam</option></optgroup><optgroup label="Sweden"><option value="stockholm" data-zone="Europe/Stockholm">Stockholm</option><option value="gothenburg">Gothenburg</option><option value="malmo">Malmö</option></optgroup><optgroup label="Denmark"><option value="copenhagen" data-zone="Europe/Copenhagen">Copenhagen</option></optgroup><optgroup label="Norway"><option value="oslo" data-zone="Europe/Oslo">Oslo</option></optgroup><optgroup label="Austria"><option value="vienna" data-zone="Europe/Vienna">Vienna</option></optgroup><optgroup label="Italy"><option value="milan">Milan</option><option value="rome" data-zone="Europe/Rome">Rome</option></optgroup><optgroup label="Spain"><option value="madrid" data-zone="Europe/Madrid">Madrid</option><option value="barcelona">Barcelona</option></optgroup><optgroup label="USA"><option value="new-york" data-zone="America/New_York">New York</option><option value="philadelphia">Philadelphia</option><option value="washington">Washington, DC</option><option value="boston">Boston</option><option value="atlanta">Atlanta</option><option value="detroit">Detroit</option><option value="chicago" data-zone="America/Chicago">Chicago</option><option value="minneapolis">Minneapolis</option><option value="houston">Houston</option><option value="dallas">Dallas</option><option value="los-angeles" data-zone="America/Los_Angeles">Los Angeles</option><option value="san-francisco">San Francisco</option><option value="seattle">Seattle</option></optgroup><optgroup label="Canada"><option value="toronto" data-zone="America/Toronto">Toronto</option><option value="mississauga">Mississauga</option><option value="ottawa">Ottawa</option><option value="montreal">Montreal</option><option value="winnipeg" data-zone="America/Winnipeg">Winnipeg</option><option value="calgary">Calgary</option><option value="edmonton" data-zone="America/Edmonton">Edmonton</option><option value="vancouver" data-zone="America/Vancouver">Vancouver</option></optgroup><optgroup label="Australia"><option value="sydney" data-zone="Australia/Sydney">Sydney</option><option value="melbourne">Melbourne</option><option value="brisbane" data-zone="Australia/Brisbane">Brisbane</option><option value="perth" data-zone="Australia/Perth">Perth</option></optgroup><optgroup label="Nigeria"><option value="lagos" data-zone="Africa/Lagos">Lagos</option><option value="abuja">Abuja</option><option value="kano">Kano</option></optgroup><optgroup label="Malaysia"><option value="kuala-lumpur" data-zone="Asia/Kuala_Lumpur">Kuala Lumpur</option></optgroup><option value="own">Another city: type times</option></select></label>
+          <p class="guess" hidden>Chosen from your device's time zone. Change it if you are somewhere else.</p>
+          <p class="fixed">London, in mid-January</p>
+          <div class="own" hidden><label><span>Maghrib</span><input type="time" autocomplete="off" /></label><label><span>Fajr</span><input type="time" autocomplete="off" /></label></div>
+          <p class="wrong" role="alert" hidden>Check the two times: Maghrib is in the evening, and Fajr is before sunrise.</p>
+          <p class="big" role="status">1:26 am</p>
+          <p class="left"></p>
+          <div class="bar" aria-hidden="true"><span></span><span></span><span></span><i hidden></i></div>
+          <dl><div><dt>Maghrib</dt><dd data-at="maghrib">4:21 pm</dd></div><div><dt>Midnight</dt><dd data-at="midnight">11:10 pm</dd></div><div><dt>Fajr</dt><dd data-at="fajr">5:59 am</dd></div></dl>
+          <p class="far"><span>Length of the night</span><b>13 h 38 min</b></p>
+        </form>
+      </div>
+
+      <section class="sec">
+        <h2>How to calculate the last third of the night</h2>
+        <p>You need two times: Maghrib, and the Fajr that follows it. Here is Cairo in mid-January:</p>
+        <ol class="steps">
+          <li>Maghrib is at 5:17 pm and Fajr at 5:21 am, so the night is about 12 h 4 min.</li>
+          <li>Divide that by three: a third is 4 h 1 min.</li>
+          <li>Take the third away from Fajr: the last third starts at 1:20 am.</li>
+        </ol>
+        <p>Islamic midnight on that night is 11:19 pm, not 12 o'clock, because it is halfway between Maghrib and Fajr.</p>
+      </section>
+
+      <section class="sec">
+        <h2>How many hours before Fajr does it start?</h2>
+        <p>A third of the night before Fajr, so it is further from Fajr in winter and closer in summer. In Cairo it starts about 4 h 1 min before Fajr in mid-January and about 2 h 48 min before it in mid-July. In London that is about 4 h 33 min, then 1 h 50 min.</p>
+      </section>
+
+      <section class="sec">
+        <h2 id="nights">The last third of the night by country</h2>
+        <p>Each time is on that city's own clock, by the calculation method its country usually follows, as in Rafiq. In Saudi Arabia that is the Umm al-Qura method. It can be a few minutes off your mosque's calendar.</p>
+        <table class="hdates nights" aria-labelledby="nights">
+          <thead><tr><th scope="col">Country</th><th scope="col">Tonight</th><th scope="col">Mid-January</th><th scope="col">Mid-July</th></tr></thead>
+          <tbody>
+            <tr data-city="cairo"><th scope="row">Egypt<small>Cairo</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:20 am</td><td data-label="Mid-July">1:34 am</td></tr>
+            <tr data-city="makkah"><th scope="row">Saudi Arabia<small>Makkah</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:47 am</td><td data-label="Mid-July">1:16 am</td></tr>
+            <tr data-city="riyadh"><th scope="row">Saudi Arabia<small>Riyadh</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:20 am</td><td data-label="Mid-July">12:44 am</td></tr>
+            <tr data-city="dubai"><th scope="row">UAE<small>Dubai</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:48 am</td><td data-label="Mid-July">1:12 am</td></tr>
+            <tr data-city="kuwait-city"><th scope="row">Kuwait<small>Kuwait City</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:17 am</td><td data-label="Mid-July">12:34 am</td></tr>
+            <tr data-city="doha"><th scope="row">Qatar<small>Doha</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:02 am</td><td data-label="Mid-July">12:26 am</td></tr>
+            <tr data-city="manama"><th scope="row">Bahrain<small>Manama</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:02 am</td><td data-label="Mid-July">12:23 am</td></tr>
+            <tr data-city="muscat"><th scope="row">Oman<small>Muscat</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:30 am</td><td data-label="Mid-July">12:56 am</td></tr>
+            <tr data-city="amman"><th scope="row">Jordan<small>Amman</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:07 am</td><td data-label="Mid-July">1:19 am</td></tr>
+            <tr data-city="jerusalem"><th scope="row">Palestine<small>Jerusalem</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:04 am</td><td data-label="Mid-July">1:15 am</td></tr>
+            <tr data-city="beirut"><th scope="row">Lebanon<small>Beirut</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:03 am</td><td data-label="Mid-July">1:09 am</td></tr>
+            <tr data-city="damascus"><th scope="row">Syria<small>Damascus</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:59 am</td><td data-label="Mid-July">1:07 am</td></tr>
+            <tr data-city="baghdad"><th scope="row">Iraq<small>Baghdad</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:33 am</td><td data-label="Mid-July">12:42 am</td></tr>
+            <tr data-city="sanaa"><th scope="row">Yemen<small>Sanaa</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:28 am</td><td data-label="Mid-July">1:05 am</td></tr>
+            <tr data-city="khartoum"><th scope="row">Sudan<small>Khartoum</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:11 am</td><td data-label="Mid-July">12:49 am</td></tr>
+            <tr data-city="tripoli"><th scope="row">Libya<small>Tripoli</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:32 am</td><td data-label="Mid-July">1:40 am</td></tr>
+            <tr data-city="tunis"><th scope="row">Tunisia<small>Tunis</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:49 am</td><td data-label="Mid-July">12:49 am</td></tr>
+            <tr data-city="algiers"><th scope="row">Algeria<small>Algiers</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:17 am</td><td data-label="Mid-July">1:18 am</td></tr>
+            <tr data-city="casablanca"><th scope="row">Morocco<small>Casablanca</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:58 am</td><td data-label="Mid-July">1:05 am</td></tr>
+            <tr data-city="istanbul"><th scope="row">Türkiye<small>Istanbul</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:36 am</td><td data-label="Mid-July">1:24 am</td></tr>
+            <tr data-city="london"><th scope="row">UK<small>London</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:26 am</td><td data-label="Mid-July">12:51 am</td></tr>
+            <tr data-city="dublin"><th scope="row">Ireland<small>Dublin</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:50 am</td><td data-label="Mid-July">1:16 am</td></tr>
+            <tr data-city="paris"><th scope="row">France<small>Paris</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:42 am</td><td data-label="Mid-July">2:16 am</td></tr>
+            <tr data-city="berlin"><th scope="row">Germany<small>Berlin</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:31 am</td><td data-label="Mid-July">12:57 am</td></tr>
+            <tr data-city="brussels"><th scope="row">Belgium<small>Brussels</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:08 am</td><td data-label="Mid-July">1:33 am</td></tr>
+            <tr data-city="amsterdam"><th scope="row">Netherlands<small>Amsterdam</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:06 am</td><td data-label="Mid-July">1:31 am</td></tr>
+            <tr data-city="stockholm"><th scope="row">Sweden<small>Stockholm</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:06 am</td><td data-label="Mid-July">12:42 am</td></tr>
+            <tr data-city="copenhagen"><th scope="row">Denmark<small>Copenhagen</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:32 am</td><td data-label="Mid-July">1:01 am</td></tr>
+            <tr data-city="oslo"><th scope="row">Norway<small>Oslo</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:34 am</td><td data-label="Mid-July">1:11 am</td></tr>
+            <tr data-city="vienna"><th scope="row">Austria<small>Vienna</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:22 am</td><td data-label="Mid-July">12:44 am</td></tr>
+            <tr data-city="milan"><th scope="row">Italy<small>Milan</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:51 am</td><td data-label="Mid-July">1:21 am</td></tr>
+            <tr data-city="madrid"><th scope="row">Spain<small>Madrid</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:44 am</td><td data-label="Mid-July">2:35 am</td></tr>
+            <tr data-city="new-york"><th scope="row">USA<small>New York</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:36 am</td><td data-label="Mid-July">1:31 am</td></tr>
+            <tr data-city="toronto"><th scope="row">Canada<small>Toronto</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:57 am</td><td data-label="Mid-July">1:44 am</td></tr>
+            <tr data-city="sydney"><th scope="row">Australia<small>Sydney</small></th><td data-label="Tonight"></td><td data-label="Mid-January">1:36 am</td><td data-label="Mid-July">1:21 am</td></tr>
+            <tr data-city="lagos"><th scope="row">Nigeria<small>Lagos</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:09 am</td><td data-label="Mid-July">1:57 am</td></tr>
+            <tr data-city="kuala-lumpur"><th scope="row">Malaysia<small>Kuala Lumpur</small></th><td data-label="Tonight"></td><td data-label="Mid-January">2:28 am</td><td data-label="Mid-July">2:21 am</td></tr>
+          </tbody>
+        </table>
+        <script>
+          (function () {
+            var C = {"cairo":[30.0444,31.2357,19.5,0,"Africa/Cairo"],"alexandria":[31.2001,29.9187,19.5,0,"Africa/Cairo"],"mansoura":[31.0409,31.3785,19.5,0,"Africa/Cairo"],"asyut":[27.181,31.1837,19.5,0,"Africa/Cairo"],"aswan":[24.0889,32.8998,19.5,0,"Africa/Cairo"],"tanta":[30.7865,31.0004,19.5,0,"Africa/Cairo"],"damanhur":[31.0341,30.4682,19.5,0,"Africa/Cairo"],"damietta":[31.4165,31.8133,19.5,0,"Africa/Cairo"],"port-said":[31.2653,32.3019,19.5,0,"Africa/Cairo"],"ismailia":[30.6043,32.2723,19.5,0,"Africa/Cairo"],"suez":[29.9668,32.5498,19.5,0,"Africa/Cairo"],"faiyum":[29.3084,30.8428,19.5,0,"Africa/Cairo"],"minya":[28.1099,30.7503,19.5,0,"Africa/Cairo"],"sohag":[26.557,31.6948,19.5,0,"Africa/Cairo"],"luxor":[25.6872,32.6396,19.5,0,"Africa/Cairo"],"hurghada":[27.2579,33.8116,19.5,0,"Africa/Cairo"],"marsa-matruh":[31.3543,27.2373,19.5,0,"Africa/Cairo"],"arish":[31.1316,33.7984,19.5,0,"Africa/Cairo"],"makkah":[21.4225,39.8262,18.5,0,"Asia/Riyadh"],"madinah":[24.4672,39.6112,18.5,0,"Asia/Riyadh"],"riyadh":[24.7136,46.6753,18.5,0,"Asia/Riyadh"],"jeddah":[21.4858,39.1925,18.5,0,"Asia/Riyadh"],"dammam":[26.4207,50.0888,18.5,0,"Asia/Riyadh"],"taif":[21.2703,40.4158,18.5,0,"Asia/Riyadh"],"buraydah":[26.326,43.975,18.5,0,"Asia/Riyadh"],"tabuk":[28.3838,36.555,18.5,0,"Asia/Riyadh"],"hail":[27.5114,41.7208,18.5,0,"Asia/Riyadh"],"abha":[18.2164,42.5053,18.5,0,"Asia/Riyadh"],"jazan":[16.8892,42.5511,18.5,0,"Asia/Riyadh"],"najran":[17.4933,44.1277,18.5,0,"Asia/Riyadh"],"hofuf":[25.3647,49.5876,18.5,0,"Asia/Riyadh"],"yanbu":[24.0895,38.0618,18.5,0,"Asia/Riyadh"],"dubai":[25.2048,55.2708,18.2,3,"Asia/Dubai"],"abu-dhabi":[24.4539,54.3773,18.2,3,"Asia/Dubai"],"al-ain":[24.2075,55.7447,18.2,3,"Asia/Dubai"],"ras-al-khaimah":[25.8007,55.9762,18.2,3,"Asia/Dubai"],"fujairah":[25.1288,56.3265,18.2,3,"Asia/Dubai"],"kuwait-city":[29.3759,47.9774,18,0,"Asia/Kuwait"],"doha":[25.2854,51.531,18,0,"Asia/Qatar"],"manama":[26.2285,50.586,19.5,0,"Asia/Bahrain"],"muscat":[23.588,58.3829,19.5,0,"Asia/Muscat"],"salalah":[17.0151,54.0924,19.5,0,"Asia/Muscat"],"amman":[31.9539,35.9106,18,5,"Asia/Amman"],"aqaba":[29.5267,35.0078,18,5,"Asia/Amman"],"jerusalem":[31.7683,35.2137,19.5,0,"Asia/Hebron"],"gaza":[31.5017,34.4668,19.5,0,"Asia/Gaza"],"beirut":[33.8938,35.5018,19.5,0,"Asia/Beirut"],"damascus":[33.5138,36.2765,19.5,0,"Asia/Damascus"],"aleppo":[36.2021,37.1343,19.5,0,"Asia/Damascus"],"baghdad":[33.3152,44.3661,18,3,"Asia/Baghdad"],"mosul":[36.34,43.13,18,3,"Asia/Baghdad"],"basra":[30.5085,47.7804,18,3,"Asia/Baghdad"],"sanaa":[15.3694,44.191,18.5,0,"Asia/Aden"],"aden":[12.7855,45.0187,18.5,0,"Asia/Aden"],"khartoum":[15.5007,32.5599,19.5,0,"Africa/Khartoum"],"port-sudan":[19.6158,37.2164,19.5,0,"Africa/Khartoum"],"tripoli":[32.8872,13.1913,19.5,0,"Africa/Tripoli"],"benghazi":[32.1167,20.0667,19.5,0,"Africa/Tripoli"],"tunis":[36.8065,10.1815,18,0,"Africa/Tunis"],"sfax":[34.7406,10.7603,18,0,"Africa/Tunis"],"algiers":[36.7538,3.0588,18,0,"Africa/Algiers"],"oran":[35.6969,-0.6331,18,0,"Africa/Algiers"],"constantine":[36.365,6.6147,18,0,"Africa/Algiers"],"casablanca":[33.5731,-7.5898,19,5,"Africa/Casablanca"],"rabat":[34.0209,-6.8416,19,5,"Africa/Casablanca"],"marrakech":[31.6295,-7.9811,19,5,"Africa/Casablanca"],"fes":[34.0181,-5.0078,19,5,"Africa/Casablanca"],"tangier":[35.7595,-5.834,19,5,"Africa/Casablanca"],"agadir":[30.4278,-9.5981,19,5,"Africa/Casablanca"],"istanbul":[41.0082,28.9784,18,7,"Europe/Istanbul"],"ankara":[39.9334,32.8597,18,7,"Europe/Istanbul"],"izmir":[38.4237,27.1428,18,7,"Europe/Istanbul"],"gaziantep":[37.0662,37.3833,18,7,"Europe/Istanbul"],"london":[51.5074,-0.1278,18,0,"Europe/London"],"birmingham":[52.4862,-1.8904,18,0,"Europe/London"],"manchester":[53.4808,-2.2426,18,0,"Europe/London"],"leeds":[53.8008,-1.5491,18,0,"Europe/London"],"leicester":[52.6369,-1.1398,18,0,"Europe/London"],"liverpool":[53.4084,-2.9916,18,0,"Europe/London"],"glasgow":[55.8642,-4.2518,18,0,"Europe/London"],"cardiff":[51.4816,-3.1791,18,0,"Europe/London"],"dublin":[53.3498,-6.2603,18,0,"Europe/Dublin"],"paris":[48.8566,2.3522,12,0,"Europe/Paris"],"marseille":[43.2965,5.3698,12,0,"Europe/Paris"],"lyon":[45.764,4.8357,12,0,"Europe/Paris"],"lille":[50.6292,3.0573,12,0,"Europe/Paris"],"strasbourg":[48.5734,7.7521,12,0,"Europe/Paris"],"berlin":[52.52,13.405,18,0,"Europe/Berlin"],"hamburg":[53.5511,9.9937,18,0,"Europe/Berlin"],"cologne":[50.9375,6.9603,18,0,"Europe/Berlin"],"frankfurt":[50.1109,8.6821,18,0,"Europe/Berlin"],"munich":[48.1351,11.582,18,0,"Europe/Berlin"],"brussels":[50.8503,4.3517,18,0,"Europe/Brussels"],"amsterdam":[52.3676,4.9041,18,0,"Europe/Amsterdam"],"rotterdam":[51.9244,4.4777,18,0,"Europe/Amsterdam"],"stockholm":[59.3293,18.0686,18,0,"Europe/Stockholm"],"gothenburg":[57.7089,11.9746,18,0,"Europe/Stockholm"],"malmo":[55.605,13.0038,18,0,"Europe/Stockholm"],"copenhagen":[55.6761,12.5683,18,0,"Europe/Copenhagen"],"oslo":[59.9139,10.7522,18,0,"Europe/Oslo"],"vienna":[48.2082,16.3738,18,0,"Europe/Vienna"],"milan":[45.4642,9.19,18,0,"Europe/Rome"],"rome":[41.9028,12.4964,18,0,"Europe/Rome"],"madrid":[40.4168,-3.7038,18,0,"Europe/Madrid"],"barcelona":[41.3874,2.1686,18,0,"Europe/Madrid"],"new-york":[40.7128,-74.006,15,0,"America/New_York"],"philadelphia":[39.9526,-75.1652,15,0,"America/New_York"],"washington":[38.9072,-77.0369,15,0,"America/New_York"],"boston":[42.3601,-71.0589,15,0,"America/New_York"],"atlanta":[33.749,-84.388,15,0,"America/New_York"],"detroit":[42.3314,-83.0458,15,0,"America/New_York"],"chicago":[41.8781,-87.6298,15,0,"America/Chicago"],"minneapolis":[44.9778,-93.265,15,0,"America/Chicago"],"houston":[29.7604,-95.3698,15,0,"America/Chicago"],"dallas":[32.7767,-96.797,15,0,"America/Chicago"],"los-angeles":[34.0522,-118.2437,15,0,"America/Los_Angeles"],"san-francisco":[37.7749,-122.4194,15,0,"America/Los_Angeles"],"seattle":[47.6062,-122.3321,15,0,"America/Los_Angeles"],"toronto":[43.6532,-79.3832,15,0,"America/Toronto"],"mississauga":[43.589,-79.6441,15,0,"America/Toronto"],"ottawa":[45.4215,-75.6972,15,0,"America/Toronto"],"montreal":[45.5019,-73.5674,15,0,"America/Toronto"],"winnipeg":[49.8951,-97.1384,15,0,"America/Winnipeg"],"calgary":[51.0447,-114.0719,15,0,"America/Edmonton"],"edmonton":[53.5461,-113.4938,15,0,"America/Edmonton"],"vancouver":[49.2827,-123.1207,15,0,"America/Vancouver"],"sydney":[-33.8688,151.2093,18,0,"Australia/Sydney"],"melbourne":[-37.8136,144.9631,18,0,"Australia/Sydney"],"brisbane":[-27.4698,153.0251,18,0,"Australia/Brisbane"],"perth":[-31.9523,115.8613,18,0,"Australia/Perth"],"lagos":[6.5244,3.3792,18,0,"Africa/Lagos"],"abuja":[9.0765,7.3986,18,0,"Africa/Lagos"],"kano":[12.0022,8.592,18,0,"Africa/Lagos"],"kuala-lumpur":[3.139,101.6869,20,0,"Asia/Kuala_Lumpur"]}, W = {"am":"am","pm":"pm","and":" ","hour":["1 h","2 h","h","h"],"minute":["1 min","2 min","min","min"],"left":"In {span}","on":"It has begun, and lasts until Fajr at {fajr}."}, MIN = 60000, DAY = 1440;
+            var nightAt = function nightAt(lat, lng, angle, add, day) {
+  const RAD = Math.PI / 180;
+  const fix = (a, b) => a - b * Math.floor(a / b);
+  const sun = (jd) => {
+    const D = jd - 2451545;
+    const g = (357.529 + 0.98560028 * D) * RAD;
+    const q = fix(280.459 + 0.98564736 * D, 360);
+    const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * RAD;
+    const e = (23.439 - 0.00000036 * D) * RAD;
+    return { tilt: Math.asin(Math.sin(e) * Math.sin(L)), late: q / 15 - fix(Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) / RAD / 15, 24) };
+  };
+  /** Hours past 00:00 UTC of `date` when the sun is `below` degrees under the horizon, before noon or after it. */
+  const when = (date, below, part, side) => {
+    const at = sun(date + 2440587.5 - lng / 360 + part / 24);
+    const cos = (-Math.sin(below * RAD) - Math.sin(at.tilt) * Math.sin(lat * RAD)) / (Math.cos(at.tilt) * Math.cos(lat * RAD));
+    return fix(12 - at.late, 24) - lng / 15 + (side * Math.acos(Math.min(1, Math.max(-1, cos)))) / RAD / 15;
+  };
+  const next = day + 1;
+  const sunrise = when(next, 0.833, 6, -1);
+  // Far north the sky never darkens in summer: Fajr then stays within angle/60 of the night before sunrise.
+  const most = (angle / 60) * fix(sunrise - when(next, 0.833, 18, 1), 24);
+  const dawn = when(next, angle, 5, -1);
+  const fajr = fix(sunrise - dawn, 24) > most ? sunrise - most : dawn;
+  const moment = (date, hours) => date * 86400000 + Math.floor(hours * 60 + 0.5) * 60000;
+  return [moment(day, when(day, 0.833, 18, 1) + add / 60), moment(next, fajr)];
+}, parts = function parts(maghrib, fajr) {
+  return [1 / 2, 2 / 3].map((share) => Math.round((maghrib + (fajr - maghrib) * share) / 60000) * 60000);
+}, wall = function wall(ms, zone) {
+  const f = {};
+  for (const p of new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(ms)) f[p.type] = +p.value;
+  return { day: Date.UTC(f.year, f.month - 1, f.day) / 86400000, min: f.hour * 60 + f.minute };
+}, clockText = function clockText(min, W, num) {
+  return `${num(`${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, "0")}`)} ${min < 720 ? W.am : W.pm}`;
+}, spanText = function spanText(min, W, num) {
+  const count = (x, [one, two, few, many]) => {
+    if (x === 1) return one;
+    if (x === 2) return two;
+    return `${num(x)} ${x < 11 ? few : many}`;
+  };
+  const h = Math.floor(min / 60);
+  return [h && count(h, W.hour), min % 60 && count(min % 60, W.minute)].filter(Boolean).join(W.and);
+};
+            var box = document.querySelector(".night"), table = document.querySelector(".nights");
+            var $ = function (s) { return box.querySelector(s); }, pick = $("select"), own = $(".own"), typed = own.querySelectorAll("input"), here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            function num(x) { return String(x); }
+            // Tonight is the night in progress until its Fajr, then the one that begins this evening.
+            function tonight(key, now) {
+              var c = C[key], day = wall(now, c[4]).day, night = nightAt(c[0], c[1], c[2], c[3], day - 1);
+              return now < night[1] ? night : nightAt(c[0], c[1], c[2], c[3], day);
+            }
+            // The two typed times, on the clock of the device. Nothing when one is missing, false when they cannot be a night.
+            function typedNight(now) {
+              var t = [].map.call(typed, function (i) { var p = i.value.split(":"); return i.value ? p[0] * 60 + +p[1] : null; });
+              if (t[0] === null || t[1] === null) return null;
+              var long = (t[1] - t[0] + DAY) % DAY, min = wall(now, here).min;
+              if (long < 120 || long > 1200) return false;
+              if (min < t[0] + long - DAY) min += DAY;
+              var start = Math.floor(now / MIN) * MIN - (min - t[0]) * MIN;
+              return [start, start + long * MIN];
+            }
+            function put(s, text) { var el = $(s); if (el.textContent !== text) el.textContent = text; }
+            function draw() {
+              var now = Date.now(), mine = pick.value === "own", zone = mine ? here : C[pick.value][4], night = mine ? typedNight(now) : tonight(pick.value, now);
+              $(".wrong").hidden = night !== false;
+              box.classList.toggle("old", !night);
+              if (!night) return;
+              var at = parts(night[0], night[1]), say = function (ms) { return clockText(wall(ms, zone).min, W, num); }, on = now >= at[1];
+              put(".big", say(at[1]));
+              put("[data-at=maghrib]", say(night[0]));
+              put("[data-at=midnight]", say(at[0]));
+              put("[data-at=fajr]", say(night[1]));
+              put(".far b", spanText((night[1] - night[0]) / MIN, W, num));
+              put(".left", on ? W.on.replace("{fajr}", say(night[1])) : W.left.replace("{span}", spanText(Math.ceil((at[1] - now) / MIN), W, num)));
+              box.classList.toggle("on", on);
+              var mark = $(".bar i"), gone = (now - night[0]) / (night[1] - night[0]);
+              mark.hidden = gone < 0;
+              mark.style.insetInlineStart = (gone * 100).toFixed(1) + "%";
+            }
+            function rows() {
+              var now = Date.now();
+              table.querySelectorAll("[data-city]").forEach(function (row) {
+                var night = tonight(row.dataset.city, now);
+                row.children[1].textContent = clockText(wall(parts(night[0], night[1])[1], C[row.dataset.city][4]).min, W, num);
+              });
+              table.classList.add("live");
+            }
+            var guess = $('[data-zone="' + Intl.DateTimeFormat().resolvedOptions().timeZone + '"]');
+            if (guess) { guess.selected = true; $(".guess").hidden = false; }
+            var last = pick.value;
+            pick.addEventListener("change", function () {
+              $(".guess").hidden = true;
+              own.hidden = pick.value !== "own";
+              if (own.hidden) last = pick.value;
+              else tonight(last, Date.now()).forEach(function (ms, i) {
+                var min = wall(ms, C[last][4]).min, two = function (x) { return String(x).padStart(2, "0"); };
+                typed[i].value = two(Math.floor(min / 60)) + ":" + two(min % 60);
+              });
+              draw();
+            });
+            own.addEventListener("input", draw);
+            box.addEventListener("submit", function (e) { e.preventDefault(); });
+            draw();
+            rows();
+            setInterval(function () { draw(); rows(); }, 60000);
+            // A tab left open overnight wakes up on last night's times.
+            document.addEventListener("visibilitychange", function () { if (!document.hidden) { draw(); rows(); } });
+            box.classList.add("live");
+          })();
+        </script>
+      </section>
+
+      <section class="sec">
+        <h2>What the hadith say about it</h2>
+        <p>The Prophet ﷺ said: “Our Lord, Glorified and Exalted, descends every night to the lowest heaven when the last third of the night remains and says: ‘Who supplicates Me so that I may answer him? Who asks Me so that I may give him? Who seeks forgiveness from Me so that I may forgive him?’” Agreed upon by al-Bukhari and Muslim.</p>
+        <p>The prayer most loved by Allah is the prayer of Dawud: “He used to sleep half of the night, stand to pray one third of it, and then sleep one sixth of it.” Agreed upon. To follow it, pray from midnight until a sixth of the night is left.</p>
+      </section>
+
+      <section class="sec">
+        <h2>The last third of the night in Rafiq</h2>
+        <ul class="points">
+          <li><a href="/projects/rafiq/features/en/hijri-calendar">The time on any day</a>: open a day in the calendar to see midnight and the start of the last third where you are.</li>
+          <li><a href="/projects/rafiq/features/en/prayer-times">A “Night prayer” reminder</a>: it comes when the last third begins. It stays off until you turn it on in the notification settings.</li>
+          <li><a href="/projects/rafiq/features/en/fajr-alarm">A Fajr alarm</a>: for when you pray at night and then sleep a little.</li>
+          <li><a href="/projects/rafiq/features/en/quran-khatma">A plan to finish the Qur'an</a>: how many pages a day to finish in the time you choose.</li>
+        </ul>
+      </section>
+      <section class="faq">
+        <h2>Common questions</h2>
+        <div>
+          <details><summary>What time is the last third of the night?</summary><p>It has no fixed hour. In Cairo it starts at 1:20 am in mid-January and at 1:34 am in mid-July. Choose your city at the top of the page for tonight's time.</p></details>
+          <details><summary>When does the last third of the night end?</summary><p>At Fajr. Ibn Baz said that it begins once two thirds of the night have passed and lasts until dawn.</p></details>
+          <details><summary>Is the night counted from Maghrib or from Isha?</summary><p>From Maghrib to Fajr. Counting from Isha gives a start that is too late.</p></details>
+          <details><summary>When is Islamic midnight?</summary><p>Halfway between Maghrib and Fajr, not at 12 o'clock. The time for Isha lasts until half the night, as in Sahih Muslim 612.</p></details>
+          <details><summary>What if I am afraid I will not wake up?</summary><p>Pray Witr before you sleep. The Prophet ﷺ said that whoever fears he will not wake at the end of the night should pray Witr at its beginning, and whoever expects to wake should pray it at the end (Muslim).</p></details>
+        </div>
+      </section>
+      <section class="sec">
+        <h2>Sources</h2>
+        <ul class="points">
+          <li><a href="https://hadeethenc.com/en/browse/hadith/10412" rel="noopener">The hadith of the last third of the night, HadeethEnc</a></li>
+          <li><a href="https://hadeethenc.com/en/browse/hadith/4541" rel="noopener">The hadith on the prayer of Dawud, HadeethEnc</a></li>
+          <li><a href="https://hadeethenc.com/en/browse/hadith/11278" rel="noopener">The hadith on Witr early or late in the night, HadeethEnc</a></li>
+          <li><a href="https://binbaz.org.sa/fatwas/14127/%D9%88%D9%82%D8%AA-%D8%A7%D9%84%D8%AB%D9%84%D8%AB-%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%84%D9%8A%D9%84" rel="noopener">Ibn Baz on when the last third of the night begins and ends (Arabic)</a></li>
+        </ul>
+      </section>
+      </div>
+
+      <section class="cta">
+        <img class="ic" src="../../go-img/icon-192.webp" width="88" height="88" alt="" loading="lazy" decoding="async" />
+        <h2>A night prayer reminder on your phone</h2>
+        <nav class="badges" data-place="cta" aria-label="Get Rafiq">
+          <a class="apple" href="https://apps.apple.com/app/id6806678979?ct=feature_page-last-third-of-night"><img src="../../go-img/app-store-en.svg" width="156" height="52" alt="Download on the App Store" /></a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.mohamedgado.rafiq&amp;referrer=utm_source%3Dsite%26utm_medium%3Dfeature_page%26utm_campaign%3Dlast-third-of-night"><img src="../../go-img/google-play-en.png" width="197" height="76" alt="Get it on Google Play" /></a>
+        </nav>
+        <p class="meta">Free · No ads · No account</p>
+      </section>
+    </main>
+    <!--partial:footer.en.html--><footer class="sitefoot wrap" lang="en" dir="ltr" data-place="footer">
+      <div class="sf-brand">
+        <div>
+          <a class="brand" href="https://www.mohamedgado.com/projects/rafiq/go"><img src="../../go-img/icon-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />Rafiq</a>
+          <p>Prayer times and the adhan, the whole Quran, a qibla compass, adhkar and the Hijri calendar in one calm app.</p>
+          <p class="sf-h sf-follow">Follow, join or message us</p>
+          <ul class="sf-social" aria-label="Follow, join or message us">
+            <li><a href="https://www.instagram.com/rafiq.global/" rel="noopener" style="--b:#E4405F" aria-label="Rafiq on Instagram" title="Rafiq on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" /></svg></a></li>
+            <li><a href="https://www.facebook.com/rafiq.global" rel="noopener" style="--b:#0866FF" aria-label="Rafiq on Facebook" title="Rafiq on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" /></svg></a></li>
+            <li><a href="https://www.facebook.com/groups/rafiqapp" rel="noopener" style="--b:#0866FF" aria-label="Rafiq community group on Facebook" title="Rafiq community group on Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg></a></li>
+            <li><a href="https://m.me/rafiq.global" rel="noopener" style="--b:#0866FF" aria-label="Message us on Messenger" title="Message us on Messenger"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13" /></svg></a></li>
+            <li><a href="https://t.me/rafiqcompanion" rel="noopener" style="--b:#26A5E4" aria-label="Rafiq channel on Telegram" title="Rafiq channel on Telegram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" /></svg></a></li>
+            <li><a href="https://www.tiktok.com/@vetteop" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" /></svg></a></li>
+            <li><a href="https://x.com/Sadge1996" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/mgado" rel="noopener" style="--b:#0A66C2" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a></li>
+            <li><a href="https://www.mohamedgado.com/" rel="noopener" style="--b:#2563EB" aria-label="Mohamed Gado's portfolio" title="Mohamed Gado's portfolio"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11.5" /><path class="cut" d="M16.03 6.23A7.03 7.03 0 1 0 19.03 12H12" /></svg></a></li>
+          </ul>
+        </div>
+        <div class="badges sf-stores">
+          <a class="apple" href="https://apps.apple.com/app/id6806678979?ct=site-footer" rel="noopener"><img src="../../go-img/app-store-en.svg" width="156" height="52" alt="Download on the App Store" loading="lazy" decoding="async" /></a>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.mohamedgado.rafiq&amp;referrer=utm_source%3Dsite%26utm_medium%3Dfooter" rel="noopener"><img src="../../go-img/google-play-en.png" width="197" height="76" alt="Get it on Google Play" loading="lazy" decoding="async" /></a>
+        </div>
+      </div>
+      <nav aria-label="Rafiq">
+        <p class="sf-h">Rafiq</p>
+        <ul>
+          <li><a href="https://www.mohamedgado.com/projects/rafiq/go">Download Rafiq</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/rafiq">About Rafiq</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <p class="sf-h">Legal</p>
+        <ul>
+          <li><a href="https://www.mohamedgado.com/projects/rafiq/privacy">Privacy policy</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="More apps">
+        <p class="sf-h">More apps</p>
+        <ul class="sf-apps">
+          <li><a href="https://masareef.mohamedgado.com/?s=rafiq-site"><img src="../../go-img/app-masareef.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Masareef</b><small>Expense tracker from your bank alerts</small></span></a></li>
+          <li><a href="https://nafis.mohamedgado.com/?s=rafiq-site"><img src="../../go-img/app-nafis.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Nafis</b><small>Gold, silver, currency and crypto prices</small></span></a></li>
+          <li><a href="https://hadeed.mohamedgado.com/?s=rafiq-site"><img src="../../go-img/app-hadeed.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Hadeed</b><small>Gym workout planner and log</small></span></a></li>
+          <li><a href="https://www.mohamedgado.com/"><img src="../../go-img/app-mohamedgado.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Mohamed Gado</b><small>Portfolio: apps, case studies and writing</small></span></a></li>
+        </ul>
+      </nav>
+      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free · No ads · No account needed</p>
+    </footer><!--/partial:footer.en.html-->
+    <!--partial:lang.js--><script>
+// The language pill, the same two buttons on every page. A two-language page flips in place;
+// the install page (one URL per language, <html data-alt>) goes to its other URL. Either way the
+// choice is stored under the one key every page's head script (lang-pick.js) reads.
+(function () {
+  var root = document.documentElement;
+  var en = document.getElementById("btn-en");
+  var ar = document.getElementById("btn-ar");
+  if (!en || !ar) return;
+  var alt = root.getAttribute("data-alt");
+
+  function remember(lang) {
+    try {
+      localStorage.setItem("rafiq-privacy-lang", lang);
+      localStorage.removeItem("go-lang");
+    } catch (e) {
+      // Private browsing can block storage. The switch still works for this visit.
+    }
+  }
+
+  function apply(lang) {
+    root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    root.classList.toggle("lang-ar", lang === "ar");
+    root.classList.toggle("lang-en", lang === "en");
+    en.setAttribute("aria-pressed", String(lang === "en"));
+    ar.setAttribute("aria-pressed", String(lang === "ar"));
+    // A page served under one title (the bank pages: Arabic) names its other one here.
+    var title = root.getAttribute("data-title-" + lang);
+    if (title) document.title = title;
+  }
+
+  function choose(lang) {
+    remember(lang);
+    if (lang === root.lang) return;
+    if (alt) {
+      location.href = alt + location.search;
+      return;
+    }
+    apply(lang);
+    // The address may still name the other language's section (#ar, #delete-ar): a reload would undo the choice.
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    document.dispatchEvent(new Event("langchange"));
+  }
+
+  // The markup ships aria-pressed for English; catch it up to the head's pick.
+  apply(root.lang === "ar" ? "ar" : "en");
+  en.addEventListener("click", function () { choose("en"); });
+  ar.addEventListener("click", function () { choose("ar"); });
+})();
+</script><!--/partial:lang.js-->
+    <!--partial:header.js--><script>
+// The header stays one flick away without covering what is being read: it scrolls away with
+// the page going down and slides back the moment the reader scrolls up. Two classes on <html>,
+// all motion is CSS (theme.css):
+//   top-stuck   scrolled past the top: the header takes its own background
+//   top-hidden  going down, past the header: it is translated out of view
+// --top-h holds the header's height, so pinned things (the policy's Contents) sit below it.
+(function () {
+  var root = document.documentElement;
+  var top = document.querySelector('.top');
+  if (!top) return;
+  var NUDGE = 8; // px of travel before a direction counts: a trackpad's jitter never toggles it
+  var last = scrollY;
+  var hold = 0; // until then an in-page jump keeps the header away
+  var queued = false;
+
+  function measure() { root.style.setProperty('--top-h', top.offsetHeight + 'px'); }
+  function hide(on) { root.classList.toggle('top-hidden', on); }
+
+  function update() {
+    queued = false;
+    var y = Math.max(0, scrollY);
+    root.classList.toggle('top-stuck', y > 0);
+    if (y <= top.offsetHeight) { hide(false); last = y; return; }
+    if (performance.now() < hold) { hide(true); last = y; return; }
+    if (Math.abs(y - last) < NUDGE) return;
+    // Never hide what holds keyboard focus.
+    hide(y > last && !top.contains(document.activeElement));
+    last = y;
+  }
+
+  addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  // A Contents link or a section anchor is a jump to read: the header stays out of the way,
+  // even when the jump goes up the page.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && !top.contains(a)) hold = performance.now() + 1200;
+  });
+  top.addEventListener('focusin', function () { hide(false); });
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(top);
+  measure();
+  update();
+})();
+
+// On a phone, Download is one tap from that phone's store, not a page that asks again. It takes
+// the link of the page's own badge, so the campaign tag stays true. A computer, or an app with no
+// public listing for this phone, keeps the install page.
+(function () {
+  var ua = navigator.userAgent || '';
+  var badge = '';
+  if (/Android/i.test(ua)) badge = '.badges a.play[href^="https://play.google.com/"]';
+  else if (/iPhone|iPad|iPod/.test(ua)) badge = '.badges a.apple[href^="https://apps.apple.com/"]';
+  var store = badge && document.querySelector(badge);
+  if (!store) return;
+  document.querySelectorAll('.topnav a[href$="/go"], .topnav a[href$="/go-ar"]').forEach(function (a) {
+    a.href = store.href;
+    a.removeAttribute('aria-current');
+  });
+})();
+</script><!--/partial:header.js-->
+    <!--partial:switch.js--><script>
+// Light/dark switch, shared by every page. With no choice stored the page follows the
+// system; a click stores the opposite of what is showing now. The choice is one
+// localStorage key for the whole site, so it follows the reader from page to page.
+// The button's label is in the page's current language and follows the language switch.
+(function () {
+  var root = document.documentElement;
+  var sw = document.querySelector('.theme');
+  if (!sw) return;
+  var dark = function () { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  var label = function () { sw.setAttribute('aria-label', sw.getAttribute('data-' + (dark() ? 'light' : 'dark') + '-' + (root.lang === 'ar' ? 'ar' : 'en'))); };
+  label();
+  document.addEventListener('langchange', label);
+  sw.addEventListener('click', function () {
+    var t = dark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('go-theme', t); } catch (e) {}
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === 'dark' ? '#07101f' : '#f4f6fa'; });
+    label();
+  });
+})();
+</script><!--/partial:switch.js-->
+  </body>
+</html>
