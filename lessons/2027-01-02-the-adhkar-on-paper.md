@@ -10,7 +10,7 @@ Ramadan countdowns answer two more ways of asking.
 ## Mistakes
 
 The print style had been on these pages since 23 December and had never been printed: the header, the
-questions and the store badges came out with the adhkar. The full account is in rafiq-app,
+questions and the links came out with the adhkar. The full account is in rafiq-app,
 `lessons/2027-01-02-a-page-nobody-had-printed.md`.
 
 ## What worked
