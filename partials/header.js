@@ -43,8 +43,8 @@
   update();
 })();
 
-// On a phone, Download is one tap from that phone's store, not a page that asks again. It takes
-// the link of the page's own badge, so the campaign tag stays true. A computer, or an app with no
+// On a phone, Download is one tap from that phone's store, not a page that asks again, and so is
+// the phone picture. Both take the link of the page's own badge, so the campaign tag stays true. A computer, or an app with no
 // public listing for this phone, keeps the install page.
 (function () {
   var ua = navigator.userAgent || '';
@@ -53,7 +53,7 @@
   else if (/iPhone|iPad|iPod/.test(ua)) badge = '.badges a.apple[href^="https://apps.apple.com/"]';
   var store = badge && document.querySelector(badge);
   if (!store) return;
-  document.querySelectorAll('.topnav a[href$="/go"], .topnav a[href$="/go-ar"]').forEach(function (a) {
+  document.querySelectorAll('.topnav a[href$="/go"], .topnav a[href$="/go-ar"], .shot a').forEach(function (a) {
     a.href = store.href;
     a.removeAttribute('aria-current');
   });

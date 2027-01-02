@@ -39,3 +39,4 @@
 | 2027-01-02 | [The words people type](2027-01-02-words-people-type.md) | Two pages that give the same date are read side by side; titles under measurement stay, the text under them may change. |
 | 2027-01-02 | [The adhkar on paper](2027-01-02-the-adhkar-on-paper.md) | A page that says it prints is printed before it ships; the white days page says the year people type |
 | 2027-01-02 | [A store button with no reason beside it](2027-01-02-a-button-with-no-reason.md) | The button says what the app adds to this page; a style only some pages need goes only into those |
+| 2027-01-02 | [The picture people tap](2027-01-02-the-picture-people-tap.md) | A large picture of the app is a link; a new way to the install page joins the selector in `partials/header.js`. |
