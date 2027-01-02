@@ -165,7 +165,7 @@
           <p class="lede rise d1">رفيق يجمع مواقيت الصلاة والأذان، والمصحف كاملًا، واتجاه القبلة، والأذكار، والتقويم الهجري في تطبيق واحد هادئ. مجاني، بلا إعلانات ولا حساب.</p>
           <nav class="badges rise d1" data-place="hero" aria-label="تحميل رفيق"><a class="open" id="open" href="#" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>افتحه في رفيق</a><a class="apple" href="https://apps.apple.com/app/id6806678979?ct=card-qr"><img src="https://www.mohamedgado.com/projects/rafiq/go-img/app-store-en.svg" width="156" height="52" alt="حمّل من App Store" /></a><a class="play" href="https://play.google.com/store/apps/details?id=com.mohamedgado.rafiq&amp;referrer=utm_source%3Dcard%26utm_medium%3Dqr"><img src="https://www.mohamedgado.com/projects/rafiq/go-img/google-play-ar.png" width="197" height="76" alt="احصل عليه من Google Play" /></a></nav>
         </div>
-        <div class="demo"><picture><source type="image/avif" srcset="https://www.mohamedgado.com/projects/rafiq/go-img/prayers-480.avif 480w, https://www.mohamedgado.com/projects/rafiq/go-img/prayers-720.avif 720w" sizes="300px" /><img src="https://www.mohamedgado.com/projects/rafiq/go-img/prayers-480.webp" srcset="https://www.mohamedgado.com/projects/rafiq/go-img/prayers-480.webp 480w, https://www.mohamedgado.com/projects/rafiq/go-img/prayers-720.webp 720w" sizes="300px" width="480" height="1002" alt="رفيق: صلاتك في وقتها، أينما كنت" fetchpriority="high" /></picture><div class="card alert" aria-hidden="true"><img class="ic" src="https://www.mohamedgado.com/projects/rafiq/go-img/icon-96.webp" width="40" height="40" alt="" /><div><b>رفيق</b><small>الظهر · حان الآن موعد صلاة الظهر حسب توقيت القاهرة</small></div><time>الآن</time></div><div class="card txn" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><b>العصر</b><small>الصلاة القادمة · القاهرة</small><span class="tag">الأذان مفعّل</span></div><span class="amt">٢:٤٥<span>م</span></span></div></div>
+        <div class="demo"><picture><source type="image/avif" srcset="https://www.mohamedgado.com/projects/rafiq/go-img/prayers-480.avif 480w, https://www.mohamedgado.com/projects/rafiq/go-img/prayers-720.avif 720w" sizes="300px" /><img src="https://www.mohamedgado.com/projects/rafiq/go-img/prayers-480.webp" srcset="https://www.mohamedgado.com/projects/rafiq/go-img/prayers-480.webp 480w, https://www.mohamedgado.com/projects/rafiq/go-img/prayers-720.webp 720w" sizes="300px" width="480" height="1002" alt="رفيق: صلاتك في وقتها، أينما كنت" fetchpriority="high" /></picture><div class="card alert" aria-hidden="true"><img class="ic" src="https://www.mohamedgado.com/projects/rafiq/go-img/icon-96.webp" width="40" height="40" alt="" /><div><b>رفيق</b><small>الظهر · حان الآن موعد صلاة الظهر حسب توقيت القاهرة</small></div><time>الآن</time></div><div class="card txn" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><b>العصر</b><small>الصلاة القادمة · القاهرة</small><span class="tag">الأذان مفعّل</span></div><span class="amt">٢:٤١<span>م</span></span></div></div>
         <a class="cue" href="#how"><span class="mouse" aria-hidden="true"></span>مرّر للمزيد</a>
       </section>
 
@@ -408,8 +408,8 @@
   update();
 })();
 
-// On a phone, Download is one tap from that phone's store, not a page that asks again. It takes
-// the link of the page's own badge, so the campaign tag stays true. A computer, or an app with no
+// On a phone, Download is one tap from that phone's store, not a page that asks again, and so is
+// the phone picture. Both take the link of the page's own badge, so the campaign tag stays true. A computer, or an app with no
 // public listing for this phone, keeps the install page.
 (function () {
   var ua = navigator.userAgent || '';
@@ -418,7 +418,7 @@
   else if (/iPhone|iPad|iPod/.test(ua)) badge = '.badges a.apple[href^="https://apps.apple.com/"]';
   var store = badge && document.querySelector(badge);
   if (!store) return;
-  document.querySelectorAll('.topnav a[href$="/go"], .topnav a[href$="/go-ar"]').forEach(function (a) {
+  document.querySelectorAll('.topnav a[href$="/go"], .topnav a[href$="/go-ar"], .shot a').forEach(function (a) {
     a.href = store.href;
     a.removeAttribute('aria-current');
   });
