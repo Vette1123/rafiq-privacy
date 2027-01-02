@@ -37,3 +37,4 @@
 | 2026-12-27 | [The weekly recovery copy](2026-12-27-weekly-recovery-copy.md) | Said on the page before the first copy is kept; every page that promises a deletion time says it, in both languages |
 | 2026-12-29 | [One page, one language](2026-12-29-one-page-one-language.md) | The way to the other language is the switch, never a link in a list; a check reads every page for text in the wrong language. |
 | 2027-01-02 | [The words people type](2027-01-02-words-people-type.md) | Two pages that give the same date are read side by side; titles under measurement stay, the text under them may change. |
+| 2027-01-02 | [The adhkar on paper](2027-01-02-the-adhkar-on-paper.md) | A page that says it prints is printed before it ships; the white days page says the year people type |
